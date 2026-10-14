@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Filtrieren &amp; Mischen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: kariertes Arbeitsheft – ein Blatt in der Mitte, Sketchnote-Zeichnungen am Rand, Punktetafel oben */
+:root{
+  --paper:#fbfbf8; --grid:#dfe6ec; --ink:#1f2a36; --ink-soft:#4e5b68;
+  --marker:#ffe36e; --blue:#2d6cb5; --good:#2f8a4c; --bad:#c2412d; --line:#c9d2db;
+  --card:#ffffff; --shade:rgba(31,42,54,.08);
+  --hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b2229; --grid:#26313b; --ink:#e8edf2; --ink-soft:#a7b3bf;
+  --marker:#8a7420; --blue:#7fb2ec; --good:#6cc98a; --bad:#f08a76; --line:#3a4753;
+  --card:#222b34; --shade:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b2229; --grid:#26313b; --ink:#e8edf2; --ink-soft:#a7b3bf;
+  --marker:#8a7420; --blue:#7fb2ec; --good:#6cc98a; --bad:#f08a76; --line:#3a4753;
+  --card:#222b34; --shade:rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.5;
+}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--hand);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2.1rem,6vw,3.2rem)}
+h2{font-size:1.7rem}
+h3{font-size:1.3rem}
+.hl{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 90%,transparent 90%);padding:0 .15em}
+.sub{color:var(--ink-soft);margin:.3rem 0 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:6px 10px 7px 12px/10px 6px 12px 7px;
+  box-shadow:4px 5px 0 var(--shade);padding:22px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:8px 12px 9px 13px/12px 8px 13px 9px;padding:.55em 1.1em;
+  font-weight:700;box-shadow:2px 3px 0 var(--shade);transition:transform .08s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn:active{transform:translate(1px,1px);box-shadow:none}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.small{padding:.35em .8em;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Start */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.hero svg{width:100%;height:auto;max-width:100%}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+.setup{display:grid;gap:22px}
+.field-label{font-family:var(--hand);font-size:1.25rem;font-weight:700;margin-bottom:8px;display:block}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:.5em 1em;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--marker)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cat>span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.grp{display:grid;gap:10px;margin-bottom:16px}
+.hero-sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.cheat .divider{font-family:var(--hand);font-size:2rem;font-weight:700;border-top:3px solid var(--ink);padding-top:12px;margin-top:6px}
+.cheat .stack{display:grid;gap:10px}
+.cheat .stack figure{margin:0}
+.cheat .stack figcaption{font-family:var(--hand);font-weight:700;font-size:1.1rem}
+.cat{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:10px;background:var(--card);text-align:left}
+.cat[aria-pressed="true"]{border-style:solid;border-color:var(--ink);background:color-mix(in srgb,var(--marker) 35%,var(--card))}
+.cat svg{flex:0 0 46px;width:46px;height:46px}
+.cat b{display:block;font-size:1rem;line-height:1.2}
+.cat small{color:var(--ink-soft);font-size:.82rem}
+.teamrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{width:5em;padding:.4em .5em;border:2px solid var(--ink);border-radius:8px;background:var(--card);font-weight:700;text-align:center}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.names input{width:100%;padding:.4em .6em;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:22px;height:22px;accent-color:var(--ink)}
+.hint{font-size:.9rem;color:var(--ink-soft)}
+
+/* Spiel */
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.board{display:flex;gap:8px;flex-wrap:wrap}
+.team{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:.25em .8em .25em .35em;background:var(--card);font-weight:700}
+.team .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+.team .pts{font-variant-numeric:tabular-nums}
+.team.active{border-color:var(--ink);box-shadow:0 0 0 3px var(--marker)}
+.progress{font-family:var(--hand);font-size:1.15rem}
+.bar{height:8px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:4px;width:180px;max-width:100%}
+.bar i{display:block;height:100%;background:var(--ink)}
+.qhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.qhead svg{flex:0 0 56px;width:56px;height:56px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.turn{font-family:var(--hand);font-size:1.35rem;margin-bottom:10px}
+.turn .who{padding:0 .3em;border-radius:4px}
+.qtext{font-size:1.35rem;font-weight:700;margin:4px 0 0;line-height:1.35}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--ink);border-radius:10px;padding:.7em .9em;background:var(--card);font-size:1.08rem}
+.opt .k{font-family:var(--hand);font-weight:700;font-size:1.2rem;min-width:1.3em}
+.opt:hover:not(:disabled){background:color-mix(in srgb,var(--marker) 30%,var(--card))}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card));text-decoration:line-through}
+.opt:disabled{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.3rem;font-weight:700}
+.steal{margin-top:14px;border:2px dashed var(--bad);border-radius:10px;padding:10px 14px;font-weight:700}
+.fb{margin-top:16px;border-left:6px solid var(--ink);padding:10px 14px;background:color-mix(in srgb,var(--paper) 70%,var(--card));border-radius:4px}
+.fb.ok{border-color:var(--good)} .fb.no{border-color:var(--bad)}
+.fb h3{margin-bottom:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+
+/* Reihenfolge */
+.order-pool,.order-ans{display:grid;gap:8px;margin-top:12px}
+.order-ans{border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:60px}
+.chip{border:2px solid var(--ink);border-radius:10px;padding:.55em .8em;background:var(--card);text-align:left;font-size:1.02rem;display:flex;gap:10px}
+.chip .n{font-family:var(--hand);font-weight:700;min-width:1.4em}
+.chip.right{border-color:var(--good)} .chip.wrong{border-color:var(--bad)}
+.lbl{font-family:var(--hand);font-size:1.1rem;margin-top:14px}
+
+/* Lückentext */
+.gap{line-height:2.4;font-size:1.15rem;margin-top:12px}
+.gap select{border:2px solid var(--ink);border-radius:8px;padding:.15em .3em;background:var(--card);font-size:1rem;max-width:100%}
+.gap select.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.gap select.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.solution{font-weight:700;color:var(--good)}
+
+/* Ende */
+.rank{display:grid;gap:10px;margin:16px 0}
+.rank li{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:10px;padding:.6em 1em;background:var(--card);font-size:1.15rem}
+.rank .place{font-family:var(--hand);font-size:1.6rem;font-weight:700;min-width:2em}
+.rank .pts{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.rank li:first-child{box-shadow:0 0 0 4px var(--marker)}
+ol.rank{list-style:none;padding:0}
+.wronglist{padding-left:1.2em}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(15,20,25,.55);display:flex;align-items:flex-start;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));overflow:auto;z-index:20}
+.modal .sheet{max-width:860px;width:100%}
+.cheat{display:grid;gap:20px}
+.cheat section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center;border-top:2px dashed var(--line);padding-top:16px}
+.cheat section:first-of-type{border-top:0;padding-top:0}
+@media (max-width:680px){.cheat section{grid-template-columns:1fr}}
+.cheat svg{width:100%;height:auto}
+.cheat ul{margin:.4rem 0 0;padding-left:1.1em}
+.cheat li{margin:.2rem 0}
+
+/* Sketch */
+.sk{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sk-thin{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.sk-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round}
+.fill-blue{fill:var(--blue);opacity:.18}
+.fill-ink{fill:var(--ink)}
+.fill-marker{fill:var(--marker)}
+.fill-blue-solid{fill:var(--blue)}
+.sk-text{font-family:var(--hand);font-size:15px;fill:var(--ink);font-weight:700}
+.sk-text.blue{fill:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body style="margin:0">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+    <pattern id="cake" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" class="fill-ink"/><circle cx="8" cy="7" r="1.6" class="fill-ink"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="sk-thin"/></marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" style="fill:none;stroke:var(--blue);stroke-width:1.8"/></marker>
+  </defs>
+</svg>
+
+<div class="wrap" id="app" lang="de"></div>
+
+<div class="modal" id="cheatModal" hidden>
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2><span class="hl">Spickzettel</span> Filtrieren</h2>
+      <button class="btn small" id="cheatClose">Schließen</button>
+    </div>
+    <div class="cheat" id="cheatBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="sheet" style="max-width:440px">
+    <h2 id="confirmTitle">Spiel beenden?</h2>
+    <p id="confirmText">Der aktuelle Punktestand geht verloren.</p>
+    <div class="actions"><button class="btn" id="confirmNo">Abbrechen</button><button class="btn primary" id="confirmYes">Ja</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- Sketchnotes ---------- */
+const SK = {
+kuchen: (labels=true)=>`<svg viewBox="0 0 360 240" role="img" aria-label="Skizze Kuchenfiltration"><g filter="url(#rough)">
+  <path class="sk" d="M30 20 L30 160 M210 20 L210 160"/>
+  <path class="fill-blue" d="M32 46 Q60 40 90 46 T150 46 T208 46 L208 112 L32 112 Z"/>
+  <path class="sk-blue" d="M32 46 Q60 40 90 46 T150 46 T208 46"/>
+  ${[[50,62],[75,80],[100,58],[130,90],[160,66],[185,85],[60,98],[115,72],[145,104],[90,100],[175,52],[195,102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" class="fill-ink"/>`).join('')}
+  <rect x="32" y="114" width="176" height="26" fill="url(#cake)" />
+  <path class="sk" d="M32 114 L208 114"/>
+  <path class="sk" d="M30 143 L210 143" style="stroke-dasharray:3 4;stroke-width:3.4"/>
+  <path class="sk" d="M30 152 L210 152" style="stroke-dasharray:14 6"/>
+  <path class="sk" d="M30 160 L110 196 L110 214 M210 160 L130 196 L130 214"/>
+  <path class="sk-blue" d="M120 214 L120 226"/><circle cx="120" cy="232" r="4" class="fill-blue-solid"/>
+  </g>
+  ${labels?`<g>
+  <path class="sk-thin" d="M234 50 L200 62" marker-end="url(#arr)"/><text class="sk-text" x="238" y="54">Suspension</text>
+  <path class="sk-thin" d="M234 112 L206 124" marker-end="url(#arr)"/><text class="sk-text" x="238" y="114">Filterkuchen</text>
+  <path class="sk-thin" d="M234 140 L210 143" marker-end="url(#arr)"/><text class="sk-text" x="238" y="142">Filtermittel</text>
+  <path class="sk-thin" d="M234 166 L210 154" marker-end="url(#arr)"/><text class="sk-text" x="238" y="170">Lochblech</text>
+  <path class="sk-thin" d="M200 228 L130 230" marker-end="url(#arr)"/><text class="sk-text blue" x="204" y="232">Filtrat</text></g>`:''}
+</svg>`,
+nutsche: (labels=true)=>`<svg viewBox="0 0 360 250" role="img" aria-label="Skizze Drucknutsche"><g filter="url(#rough)">
+  <path class="sk" d="M30 60 Q30 40 50 40 L210 40 Q230 40 230 60 L230 170 L30 170 Z"/>
+  <path class="fill-blue" d="M32 80 Q80 74 130 80 T228 80 L228 138 L32 138 Z"/>
+  <rect x="32" y="140" width="196" height="20" fill="url(#cake)"/>
+  <path class="sk" d="M30 161 L230 161" style="stroke-dasharray:3 4;stroke-width:3.4"/>
+  <path class="sk" d="M130 14 L130 134 M60 134 L200 134 M70 134 L64 126 M100 134 L94 126 M160 134 L166 126 M190 134 L196 126"/>
+  <path class="sk" d="M120 170 L120 220 M140 170 L140 220"/>
+  <path class="sk-blue" d="M230 160 L262 160 L262 200" marker-end="url(#arrb)"/>
+  <path class="sk" d="M70 4 L70 34" marker-end="url(#arr)"/>
+  <path class="sk-blue" d="M190 4 L190 34" marker-end="url(#arrb)"/>
+  <path class="sk-thin" d="M130 196 L130 236" marker-end="url(#arr)"/>
+  </g>
+  ${labels?`<g>
+  <text class="sk-text" x="6" y="16">Druckgas</text>
+  <text class="sk-text blue" x="200" y="16">Suspension</text>
+  <path class="sk-thin" d="M268 112 L202 130" marker-end="url(#arr)"/><text class="sk-text" x="272" y="112">Rührarm</text>
+  <path class="sk-thin" d="M268 140 L226 150" marker-end="url(#arr)"/><text class="sk-text" x="272" y="142">Filterkuchen</text>
+  <text class="sk-text blue" x="270" y="214">Filtrat</text>
+  <path class="sk-thin" d="M60 214 L116 206" marker-end="url(#arr)"/><text class="sk-text" x="2" y="236">Austragsrohr</text></g>`:''}
+</svg>`,
+presse: (labels=true)=>`<svg viewBox="0 0 360 240" role="img" aria-label="Skizze Kammerfilterpresse"><g filter="url(#rough)">
+  <rect class="sk" x="30" y="56" width="26" height="120"/>
+  <rect class="sk" x="300" y="56" width="26" height="120"/>
+  <path class="sk" d="M20 182 L336 182"/>
+  ${[70,116,162,208,254].map(x=>`<rect class="sk" x="${x}" y="60" width="36" height="112"/><rect x="${x+6}" y="70" width="24" height="92" fill="url(#cake)"/>`).join('')}
+  <path class="sk-blue" d="M0 116 L292 116" marker-start="url(#arrb)" style="stroke-width:3"/>
+  <path class="sk-blue" d="M60 46 L296 46 M60 196 L296 196"/>
+  <path class="sk-blue" d="M296 46 L320 46 L320 30 M296 196 L320 196 L320 214" marker-end="url(#arrb)"/>
+  </g>
+  ${labels?`<g>
+  <text class="sk-text blue" x="2" y="106">Suspension</text>
+  <text class="sk-text blue" x="180" y="226">Filtratsammelleitung</text>
+  <path class="sk-thin" d="M120 22 L132 64" marker-end="url(#arr)"/><text class="sk-text" x="60" y="18">Filterplatte + Tuch</text>
+  <path class="sk-thin" d="M250 22 L226 80" marker-end="url(#arr)"/><text class="sk-text" x="230" y="18">Filterkammer</text></g>`:''}
+</svg>`
+};
+const ICON = {
+  G:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M6 8 L44 8 L28 28 L28 42 L22 42 L22 28 Z"/><circle cx="25" cy="47" r="2.5" class="fill-blue-solid"/><circle cx="16" cy="14" r="2" class="fill-ink"/><circle cx="30" cy="15" r="2" class="fill-ink"/></g></svg>`,
+  K:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M25 4 L25 18 M25 18 L10 32 M25 18 L40 32"/><path class="sk-blue" d="M4 40 Q10 34 16 40"/><rect x="34" y="36" width="12" height="9" fill="url(#cake)" class="sk-thin"/></g></svg>`,
+  F:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><rect x="5" y="10" width="40" height="12" class="fill-blue"/><rect x="5" y="22" width="40" height="12" fill="url(#cake)"/><path class="sk" d="M5 35 L45 35" style="stroke-dasharray:3 3"/><path class="sk" d="M5 42 L45 42"/></g></svg>`,
+  N:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M6 14 L44 14 L44 38 L6 38 Z"/><path class="sk" d="M25 4 L25 32 M12 32 L38 32"/><path class="sk" d="M22 38 L22 47 M28 38 L28 47"/></g></svg>`,
+  P:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><rect class="sk" x="4" y="10" width="9" height="30"/><rect class="sk" x="15" y="10" width="9" height="30"/><rect class="sk" x="26" y="10" width="9" height="30"/><rect class="sk" x="37" y="10" width="9" height="30"/><path class="sk-blue" d="M0 25 L48 25"/></g></svg>`
+};
+
+SK.trommel = (labels=true)=>`<svg viewBox="0 0 360 230" role="img" aria-label="Skizze Freifallmischer"><g filter="url(#rough)">
+  <circle class="sk" cx="120" cy="115" r="82"/>
+  <path class="sk" d="M120 33 L120 52 M178 57 L165 70 M202 115 L183 115 M62 57 L75 70 M38 115 L57 115 M62 173 L75 160 M178 173 L165 160"/>
+  <path class="fill-blue" d="M50 150 Q90 120 150 128 Q190 136 196 150 Q170 196 120 197 Q70 196 50 150 Z"/>
+  ${[[80,165],[100,178],[125,160],[150,172],[170,152],[110,150],[140,186],[90,152]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" class="fill-ink"/>`).join('')}
+  ${[[150,70],[160,90],[145,105],[165,115]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" class="fill-ink"/>`).join('')}
+  <path class="sk-thin" d="M175 92 L172 118" marker-end="url(#arr)"/>
+  <path class="sk-blue" d="M55 60 A90 90 0 0 1 120 22" marker-end="url(#arrb)" style="stroke-width:3"/>
+  </g>
+  ${labels?`<g>
+  <text class="sk-text blue" x="2" y="22">Trommel dreht sich</text>
+  <path class="sk-thin" d="M238 90 L180 100" marker-end="url(#arr)"/><text class="sk-text" x="240" y="86">Mischgut fällt</text><text class="sk-text" x="240" y="104">(Schwerkraft)</text>
+  <path class="sk-thin" d="M238 160 L185 165" marker-end="url(#arr)"/><text class="sk-text" x="240" y="156">Schaufel an</text><text class="sk-text" x="240" y="174">der Trommelwand</text></g>`:''}
+</svg>`;
+SK.zwang = (labels=true)=>`<svg viewBox="0 0 360 230" role="img" aria-label="Skizze Zwangsmischer (Doppelwellenmischer)"><g filter="url(#rough)">
+  <path class="sk" d="M20 40 L20 130 A60 60 0 0 0 140 130 A60 60 0 0 0 260 130 L260 40"/>
+  <path class="fill-blue" d="M22 90 L258 90 L258 130 A58 58 0 0 1 142 130 A58 58 0 0 1 22 130 Z"/>
+  ${[[50,120],[90,150],[120,105],[170,120],[210,150],[240,110],[70,170],[200,175],[140,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" class="fill-ink"/>`).join('')}
+  <circle cx="80" cy="130" r="6" class="fill-ink"/><circle cx="200" cy="130" r="6" class="fill-ink"/>
+  <path class="sk" d="M80 130 L80 80 M80 130 L120 160 M80 130 L40 160 M200 130 L200 80 M200 130 L240 160 M200 130 L160 160"/>
+  <path class="sk" d="M70 80 L90 80 M112 166 L128 154 M32 154 L48 166 M190 80 L210 80 M232 166 L248 154 M152 154 L168 166" style="stroke-width:4"/>
+  <path class="sk-blue" d="M44 108 A40 40 0 0 1 80 88" marker-end="url(#arrb)"/>
+  <path class="sk-blue" d="M236 108 A40 40 0 0 0 200 88" marker-end="url(#arrb)"/>
+  </g>
+  ${labels?`<g>
+  <path class="sk-thin" d="M290 60 L262 70" marker-end="url(#arr)"/><text class="sk-text" x="276" y="44">Mischtrog</text><text class="sk-text" x="276" y="60">steht still</text>
+  <path class="sk-thin" d="M286 132 L210 130" marker-end="url(#arr)"/><text class="sk-text" x="276" y="112">Wellen mit</text><text class="sk-text" x="276" y="128">Schaufeln</text><text class="sk-text blue" x="276" y="146">drehen sich</text>
+  <text class="sk-text" x="20" y="216">Werkzeuge bewegen das Mischgut</text></g>`:''}
+</svg>`;
+SK.gemisch = (labels=true)=>`<svg viewBox="0 0 360 220" role="img" aria-label="Skizze homogenes und heterogenes Gemisch"><g filter="url(#rough)">
+  <path class="sk" d="M30 40 L30 170 Q30 180 40 180 L140 180 Q150 180 150 170 L150 40"/>
+  <rect x="32" y="70" width="116" height="108" class="fill-blue"/>
+  <path class="sk-blue" d="M32 70 L148 70"/>
+  <path class="sk" d="M210 40 L210 170 Q210 180 220 180 L320 180 Q330 180 330 170 L330 40"/>
+  <rect x="212" y="70" width="116" height="108" class="fill-blue"/>
+  <path class="sk-blue" d="M212 70 L328 70"/>
+  ${[[230,160,7],[260,150,9],[300,162,8],[245,120,4],[290,110,5],[270,90,3],[315,130,6],[225,95,3],[300,85,3],[250,170,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" class="fill-ink"/>`).join('')}
+  </g>
+  ${labels?`<g>
+  <text class="sk-text" x="40" y="28">homogen</text>
+  <text class="sk-text" x="220" y="28">heterogen</text>
+  <text class="sk-text" x="30" y="204">nichts erkennbar</text><text class="sk-text" x="44" y="130" style="font-size:13px">z. B. Salzwasser</text>
+  <text class="sk-text" x="214" y="204">Teilchen sichtbar</text><text class="sk-text" x="228" y="60" style="font-size:13px">z. B. Frischbeton</text></g>`:''}
+</svg>`;
+ICON.MG=`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M4 10 L4 42 L22 42 L22 10 M28 10 L28 42 L46 42 L46 10"/><rect x="5" y="22" width="16" height="19" class="fill-blue"/><rect x="29" y="22" width="16" height="19" class="fill-blue"/><circle cx="33" cy="36" r="3" class="fill-ink"/><circle cx="40" cy="30" r="2" class="fill-ink"/><circle cx="38" cy="38" r="2.5" class="fill-ink"/></g></svg>`;
+ICON.MV=`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M8 16 L8 44 L42 44 L42 16"/><rect x="9" y="26" width="32" height="17" class="fill-blue"/><path class="sk" d="M25 4 L25 36 M17 36 L33 36"/><path class="sk-blue" d="M14 30 Q25 24 36 30"/></g></svg>`;
+ICON.MZ=`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><circle class="sk" cx="16" cy="25" r="12"/><path class="sk" d="M16 13 L16 18 M28 25 L23 25 M16 37 L16 32"/><path class="sk" d="M30 14 L30 32 A9 9 0 0 0 48 32 L48 14"/><path class="sk" d="M39 32 L39 22 M39 32 L45 37 M39 32 L33 37"/></g></svg>`;
+ICON.MT=`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><ellipse class="sk" cx="25" cy="30" rx="20" ry="9"/><path class="sk" d="M5 30 L5 20 M45 30 L45 20"/><ellipse class="sk" cx="25" cy="20" rx="20" ry="9"/><rect class="sk" x="33" y="7" width="12" height="9"/><path class="sk" d="M35 7 L35 5 A4 4 0 0 1 43 5 L43 7"/></g></svg>`;
+
+/* ---------- Fragenpool ---------- */
+const GROUPS = [{id:'filt',name:'Filtrieren'},{id:'misch',name:'Mischen'}];
+const CATS = [
+ {id:'G',g:'filt',name:'Grundbegriffe',info:'Suspension, Filtrat, Filterkuchen'},
+ {id:'K',g:'filt',name:'Klär- & Trennfiltration',info:'Was will man gewinnen?'},
+ {id:'F',g:'filt',name:'Kuchenfiltration & Filterhilfsmittel',info:'Filtermittel, Kieselgur & Co.'},
+ {id:'N',g:'filt',name:'Drucknutsche',info:'Ablauf Schritt für Schritt'},
+ {id:'P',g:'filt',name:'Kammerfilterpresse',info:'Platten, Tuch, Kammern'},
+ {id:'MG',g:'misch',name:'Mischen & Gemische',info:'homogen oder heterogen?'},
+ {id:'MV',g:'misch',name:'Mischverfahren',info:'Rühren, Kneten, Versprühen …'},
+ {id:'MZ',g:'misch',name:'Freifall- & Zwangsmischer',info:'Wer mischt wie?'},
+ {id:'MT',g:'misch',name:'Tellermischer & Reinigung',info:'Aufbau, Befüllen, sicher reinigen'}
+];
+const Q = [
+// Grundbegriffe
+{c:'G',t:'mc',q:'Was ist Filtrieren?',o:['Das mechanische Trennen einer Suspension mit einem flüssigkeitsdurchlässigen Filtermittel','Das chemische Trennen eines Stoffes durch Erhitzen','Das Mischen von Feststoff und Flüssigkeit','Das Zerkleinern von Feststoffen in einer Mühle'],a:0,e:'Filtrieren ist ein mechanisches Trennverfahren. Die Suspension wird mit einem flüssigkeitsdurchlässigen Filtermittel in Flüssigkeit und Feststoffteilchen getrennt.'},
+{c:'G',t:'mc',q:'Was ist eine Suspension?',o:['Ein Gemisch aus zwei Gasen','Ein Gemisch aus einer Flüssigkeit und darin verteilten Feststoffteilchen','Eine reine Flüssigkeit ohne Teilchen','Ein Gemisch aus Öl und Wasser'],a:1,e:'Eine Suspension ist eine Flüssigkeit mit Feststoffteilchen darin, z. B. Schlamm. Öl + Wasser ist eine Emulsion.'},
+{c:'G',t:'mc',q:'Wie heißt die Flüssigkeit, die durch das Filtermittel läuft?',o:['Filterkuchen','Suspension','Filtrat','Filterhilfsmittel'],a:2,e:'Die Flüssigkeit nach dem Filter heißt Filtrat.'},
+{c:'G',t:'mc',q:'Wie heißt die Schicht aus Feststoffteilchen auf dem Filtermittel?',o:['Lochblech','Filtrat','Filtertuch','Filterkuchen'],a:3,e:'Die Feststoffe sammeln sich auf dem Filtermittel und bilden den Filterkuchen.'},
+{c:'G',t:'tf',q:'Beim Filtrieren wird eine Suspension in Flüssigkeit und Feststoffteilchen getrennt.',a:true,e:'Richtig. Die Flüssigkeit (Filtrat) läuft durch, die Feststoffe bleiben zurück.'},
+{c:'G',t:'tf',q:'Filtrieren ist ein chemisches Trennverfahren.',a:false,e:'Falsch. Filtrieren ist ein mechanisches Trennverfahren. Die Stoffe verändern sich nicht.'},
+{c:'G',t:'gap',q:'Ergänze den Merksatz.',parts:['Filtrieren ist das ',0,' Trennen einer ',1,'. Das Filtermittel ist ',2,'. Die Flüssigkeit, die durchläuft, heißt ',3,'. Die Feststoffteilchen bilden den ',4,'.'],ans:['mechanische','Suspension','flüssigkeitsdurchlässig','Filtrat','Filterkuchen'],bank:['mechanische','chemische','Suspension','Emulsion','flüssigkeitsdurchlässig','luftdicht','Filtrat','Filterkuchen','Lochblech'],e:'Merksatz: Filtrieren = mechanisches Trennen einer Suspension mit einem flüssigkeitsdurchlässigen Filtermittel in Filtrat und Filterkuchen.'},
+{c:'G',t:'open',q:'Erkläre mit eigenen Worten: Was passiert beim Filtrieren? Benutze die Wörter Suspension, Filtermittel, Filtrat und Filterkuchen.',s:'Eine Suspension (Flüssigkeit mit Feststoffteilchen) wird auf ein Filtermittel gegeben. Die Flüssigkeit läuft durch das Filtermittel. Sie heißt dann Filtrat. Die Feststoffteilchen bleiben auf dem Filtermittel liegen und bilden den Filterkuchen.'},
+// Klär/Trenn
+{c:'K',t:'mc',q:'Bei der Klärfiltration will man …',o:['nur den Filterkuchen gewinnen','nur das Filtrat gewinnen','Filtrat und Filterkuchen gewinnen','das Filtermittel reinigen'],a:1,e:'Klärfiltration: Nur das Filtrat (die saubere Flüssigkeit) ist wichtig, z. B. beim Wasserfiltern.'},
+{c:'K',t:'mc',q:'Bei der Trennfiltration werden weiterverarbeitet:',o:['nur das Filtrat','nur das Filtermittel','Filtrat und Filterkuchen','nur die Suspension'],a:2,e:'Trennfiltration: Filtrat UND Filterkuchen werden weiterverarbeitet.'},
+{c:'K',t:'mc',q:'Wasser wird gefiltert, damit es sauber ist. Die Feststoffe braucht man nicht. Welche Filtration ist das?',o:['Trennfiltration','Kuchenfiltration mit Filterhilfsmittel','Klärfiltration','Kammerfiltration'],a:2,e:'Nur das saubere Wasser (Filtrat) soll gewonnen werden → Klärfiltration.'},
+{c:'K',t:'tf',q:'Bei der Trennfiltration wird der Filterkuchen weggeworfen.',a:false,e:'Falsch. Bei der Trennfiltration werden Filtrat UND Filterkuchen weiterverarbeitet.'},
+{c:'K',t:'tf',q:'Bei der Klärfiltration ist das Filtrat das gewünschte Produkt.',a:true,e:'Richtig. Man will eine klare, saubere Flüssigkeit.'},
+{c:'K',t:'open',q:'Erkläre den Unterschied zwischen Klärfiltration und Trennfiltration. Nenne für die Klärfiltration ein Beispiel.',s:'Klärfiltration: Man will nur das Filtrat gewinnen (z. B. Wasser filtern, damit es sauber ist). Trennfiltration: Man will Filtrat UND Filterkuchen weiterverarbeiten.'},
+// Kuchenfiltration & FHM
+{c:'F',t:'mc',q:'Woraus kann das Filtermittel bei der Kuchenfiltration bestehen?',o:['Beton, Ziegel oder Stahlplatte','Metallgewebe, Nadelfilz oder Nylongewebe','Sand, Kies oder Ton','Glas, Gummi oder Holz'],a:1,e:'Das Filtermittel besteht z. B. aus Metallgewebe, Nadelfilz oder Nylongewebe.'},
+{c:'F',t:'mc',q:'Worauf wird das Filtermittel bei der Kuchenfiltration gelegt?',o:['Auf ein Lochblech','Auf ein Förderband','Auf den Rührarm','Auf eine Glasplatte'],a:0,e:'Das Filtermittel liegt auf einem Lochblech. Das Lochblech stützt das Filtermittel.'},
+{c:'F',t:'mc',q:'Der Filterkuchen wird immer dicker. Was passiert mit dem Filtratvolumenstrom?',o:['Er wird schneller.','Er bleibt gleich.','Er wird langsamer.','Er wird wärmer.'],a:2,e:'Je dicker der Filterkuchen, desto langsamer fließt das Filtrat durch.'},
+{c:'F',t:'tf',q:'Bei der Kuchenfiltration trennt nach einiger Zeit vor allem der Filterkuchen selbst die Feststoffe ab.',a:true,e:'Richtig. Der poröse Filterkuchen baut sich aus den Feststoffteilchen auf und filtert dann selbst.'},
+{c:'F',t:'tf',q:'Der Filterkuchen ist porös und flüssigkeitsdurchlässig.',a:true,e:'Richtig. Er hat kleine Poren. Die Flüssigkeit kann durchfließen.'},
+{c:'F',t:'order',q:'Bringe den Ablauf der Kuchenfiltration in die richtige Reihenfolge.',steps:['Das Filtermittel wird auf das Lochblech gelegt.','Die Suspension wird aufgegeben.','Die Flüssigkeit fließt durch, große Teilchen bleiben liegen.','Die Feststoffteilchen bilden einen porösen Filterkuchen.','Der Filterkuchen wird dicker, das Filtrat fließt langsamer.'],e:'Erst das Filtermittel, dann die Suspension. Die Teilchen bauen den Filterkuchen auf. Je dicker er ist, desto langsamer fließt das Filtrat.'},
+{c:'F',t:'mc',q:'Wann setzt man Filterhilfsmittel ein?',o:['Wenn die Feststoffe sehr grob sind','Wenn die Suspension sehr feine oder schlecht filtrierbare Feststoffe enthält','Wenn das Filtrat zu kalt ist','Wenn kein Filtermittel da ist'],a:1,e:'Sehr feine Teilchen würden das Filtermittel sofort zusetzen. Filterhilfsmittel verhindern das.'},
+{c:'F',t:'mc',q:'Was bewirken Filterhilfsmittel?',o:['Der Filterkuchen wird dichter und undurchlässig.','Der Filterkuchen wird lockerer, durchlässiger und stabiler.','Das Filtrat wird gefärbt.','Die Suspension wird erhitzt.'],a:1,e:'Filterhilfsmittel halten den Filterkuchen locker und durchlässig und machen ihn stabiler.'},
+{c:'F',t:'mc',q:'Welcher Stoff ist ein typisches Filterhilfsmittel?',o:['Zement','Kochsalz','Kieselgur','Bitumen'],a:2,e:'Typische Filterhilfsmittel: Kieselgur, Perlite, Cellulose.'},
+{c:'F',t:'tf',q:'Nach der Filtration bleibt das Filterhilfsmittel zusammen mit den Feststoffen im Filterkuchen.',a:true,e:'Richtig. Das Filterhilfsmittel wird nicht zurückgewonnen, es bleibt im Kuchen.'},
+{c:'F',t:'open',q:'Nenne zwei Arten, wie Filterhilfsmittel eingesetzt werden, und drei typische Filterhilfsmittel.',s:'1. Als zusätzliche poröse Schicht auf dem Filtermittel. 2. Der Suspension beigemischt. Typische Stoffe: Kieselgur, Perlite, Cellulose.'},
+{c:'F',t:'gap',q:'Ergänze den Text über Filterhilfsmittel.',parts:['Filterhilfsmittel verbessern die ',0,' und Stabilität des Filterkuchens. Sie verhindern, dass sich das Filtermittel ',1,'. Ein typisches Filterhilfsmittel ist ',2,'.'],ans:['Durchlässigkeit','zusetzt','Kieselgur'],bank:['Durchlässigkeit','Temperatur','zusetzt','erwärmt','Kieselgur','Zement'],e:'Filterhilfsmittel: mehr Durchlässigkeit + Stabilität, kein Zusetzen. Beispiele: Kieselgur, Perlite, Cellulose.'},
+// Drucknutsche
+{c:'N',t:'order',q:'Bringe den Ablauf in der Drucknutsche in die richtige Reihenfolge.',steps:['Die Suspension wird in die Nutsche gepumpt.','Der Rührarm verteilt die Suspension, der Filterkuchen wächst.','Der Zulauf wird abgeschaltet, das restliche Filtrat wird durchgepresst.','Waschflüssigkeit wird auf den Kuchen gesprüht.','Das Waschfiltrat wird durchgepresst, die Druckgaszufuhr wird abgestellt.','Das Austragsrohr senkt sich, der Austragsarm schiebt den Kuchen hinein.'],e:'Füllen → Filtern → Durchpressen → Waschen → Druckgas aus → Austragen.'},
+{c:'N',t:'mc',q:'Welche Aufgabe hat der umlaufende Rührarm beim Filtrieren?',o:['Er zerkleinert die Feststoffe.','Er erhitzt die Suspension.','Er verteilt die Suspension gleichmäßig.','Er pumpt das Filtrat ab.'],a:2,e:'Der Rührarm verteilt die Suspension gleichmäßig auf der Filterfläche.'},
+{c:'N',t:'mc',q:'Was wird nach dem Durchpressen des Filtrats auf den Filterkuchen gesprüht?',o:['Neue Suspension','Waschflüssigkeit','Öl','Kieselgur'],a:1,e:'Der Kuchen wird mit Waschflüssigkeit gewaschen.'},
+{c:'N',t:'mc',q:'Wie kommt der Filterkuchen aus der Drucknutsche heraus?',o:['Die Filterplatten werden auseinandergezogen.','Er wird mit Wasser herausgespült.','Der rotierende Austragsarm schiebt ihn in das mittige Austragsrohr.','Er wird von Hand herausgeschaufelt.'],a:2,e:'Das mittige Austragsrohr senkt sich ab. Der rotierende Austragsarm schiebt den Kuchen hinein. (Platten auseinanderziehen = Kammerfilterpresse!)'},
+{c:'N',t:'tf',q:'In der Drucknutsche wird das Filtrat mit Druckgas durch den Filterkuchen gepresst.',a:true,e:'Richtig. Deshalb heißt sie DRUCKnutsche.'},
+{c:'N',t:'tf',q:'Das Austragsrohr senkt sich ab, bevor die Druckgaszufuhr abgestellt wird.',a:false,e:'Falsch. Erst wird die Druckgaszufuhr abgestellt. Dann senkt sich das Austragsrohr ab.'},
+{c:'N',t:'tf',q:'In der Drucknutsche wird der Filterkuchen vor dem Austragen gewaschen.',a:true,e:'Richtig. Waschflüssigkeit wird auf den Kuchen gesprüht und durchgepresst.'},
+{c:'N',t:'open',q:'Beschreibe in 3–4 Sätzen, wie die Drucknutsche arbeitet.',s:'Die Suspension wird in die Nutsche gepumpt. Der Rührarm verteilt sie, auf der Filterfläche wächst der Filterkuchen. Das Filtrat wird mit Druckgas durchgepresst, danach wird der Kuchen mit Waschflüssigkeit gewaschen. Zum Schluss senkt sich das Austragsrohr und der Austragsarm schiebt den Kuchen hinein.'},
+// Kammerfilterpresse
+{c:'P',t:'mc',q:'Wodurch wird bei der Kammerfilterpresse der Trennraum gebildet?',o:['Durch einen runden Behälter mit Rührarm','Durch quadratische Vertiefungen in dicken Filterplatten','Durch eine rotierende Trommel','Durch ein Lochblech in einem Trichter'],a:1,e:'Die Filterplatten haben quadratische Vertiefungen. Zwei Platten zusammen bilden eine Filterkammer.'},
+{c:'P',t:'mc',q:'Womit sind die Filterplatten bespannt?',o:['Mit einem Metallblech','Mit einer Gummimatte','Mit einem Filtertuch','Mit Kieselgur'],a:2,e:'Die Filterplatten sind mit einem Filtertuch bespannt.'},
+{c:'P',t:'mc',q:'Wo strömt die Suspension in die Kammerfilterpresse?',o:['Zentral (in der Mitte)','Von unten am Rand','Durch die Filtratsammelleitungen','Von oben durch das Filtertuch'],a:0,e:'Die Suspension strömt zentral zu.'},
+{c:'P',t:'mc',q:'Wie fließt das Filtrat aus der Kammerfilterpresse ab?',o:['Es bleibt in der Kammer.','Es durchdringt das Filtertuch und fließt über die Filtratsammelleitungen ab.','Es fließt durch das zentrale Zulaufrohr zurück.','Es verdunstet.'],a:1,e:'Filtrat → durch das Filtertuch → über die beiden Filtratsammelleitungen nach draußen.'},
+{c:'P',t:'mc',q:'Wo wächst der Filterkuchen in der Kammerfilterpresse?',o:['In der Filtratsammelleitung','Im Zulaufrohr','In der Filterkammer','Auf dem Rührarm'],a:2,e:'Der Filterkuchen wächst in der Filterkammer zwischen den Platten.'},
+{c:'P',t:'tf',q:'Der Filterkuchen fällt heraus, wenn die Filterplatten auseinandergezogen werden.',a:true,e:'Richtig. Die Platten werden auseinandergezogen, der Kuchen fällt nach unten ab.'},
+{c:'P',t:'tf',q:'Die Kammerfilterpresse hat einen rotierenden Austragsarm.',a:false,e:'Falsch. Der Austragsarm gehört zur Drucknutsche. Bei der Kammerfilterpresse fällt der Kuchen ab, wenn die Platten auseinandergezogen werden.'},
+{c:'P',t:'order',q:'Bringe die Arbeitsweise der Kammerfilterpresse in die richtige Reihenfolge.',steps:['Die Suspension strömt zentral zu.','Das Filtrat durchdringt das Filtertuch.','Das Filtrat fließt über die Filtratsammelleitungen ab.','Der Filterkuchen wächst in der Filterkammer.','Die Filterplatten werden auseinandergezogen, der Kuchen fällt ab.'],e:'Zulauf → Filtrat durch das Tuch → Abfluss → Kuchen wächst → Platten auf → Kuchen fällt ab.'},
+{c:'P',t:'gap',q:'Ergänze den Text zur Kammerfilterpresse.',parts:['Der Trennraum wird von ',0,' Vertiefungen in den Filterplatten gebildet. Die Platten sind mit einem ',1,' bespannt. Die Suspension strömt ',2,' zu. Das Filtrat fließt über die ',3,' ab.'],ans:['quadratischen','Filtertuch','zentral','Filtratsammelleitungen'],bank:['quadratischen','runden','Filtertuch','Lochblech','zentral','seitlich','Filtratsammelleitungen','Austragsrohre'],e:'Quadratische Vertiefungen, Filtertuch, zentraler Zulauf, zwei Filtratsammelleitungen.'},
+{c:'P',t:'open',q:'Vergleiche: Wie wird der Filterkuchen bei der Drucknutsche und bei der Kammerfilterpresse ausgetragen?',s:'Drucknutsche: Das mittige Austragsrohr senkt sich ab, der rotierende Austragsarm schiebt den Kuchen in das Rohr. Kammerfilterpresse: Die Filterplatten werden auseinandergezogen, der Kuchen fällt ab.'},
+// ===== MISCHEN =====
+// Mischen & Gemische
+{c:'MG',t:'mc',q:'Was versteht man unter Mischen?',o:['Das Trennen eines Gemisches in seine Bestandteile','Das Vermengen von zwei oder mehreren unterschiedlichen Stoffen','Das Zerkleinern von groben Stoffen','Das Erhitzen eines Stoffes'],a:1,e:'Mischen = zwei oder mehrere unterschiedliche Stoffe werden miteinander vermengt.'},
+{c:'MG',t:'mc',q:'Was ist das Ziel beim Mischen?',o:['Die Stoffe sollen möglichst ungleichmäßig verteilt sein.','Ein Stoff soll aus dem Gemisch entfernt werden.','Die Stoffe sollen möglichst gleichmäßig verteilt sein (homogenisieren).','Die Stoffe sollen sich chemisch verändern.'],a:2,e:'Beim Mischen will man eine möglichst gleichmäßige Verteilung der Stoffe. Man sagt: Das Gemisch wird homogenisiert.'},
+{c:'MG',t:'mc',q:'Was ist typisch für ein homogenes Gemisch?',o:['Die Einzelkomponenten sind nicht erkennbar.','Man sieht einzelne Körner oder Tropfen.','Die Stoffe liegen in Schichten übereinander.','Es besteht nur aus einem einzigen Stoff.'],a:0,e:'Homogen: Atome und Moleküle sind gleichmäßig verteilt. Man kann die einzelnen Stoffe nicht erkennen.'},
+{c:'MG',t:'mc',q:'Was ist typisch für ein heterogenes Gemisch?',o:['Die Einzelkomponenten sind nicht erkennbar.','Die Einzelkomponenten liegen in erkennbarer Größe vor (z. B. Tropfen oder Pulverkorn).','Es ist immer eine klare Flüssigkeit.','Die Moleküle sind gleichmäßig verteilt.'],a:1,e:'Heterogen: Die einzelnen Stoffe sind als Teilchen (Tropfen, Körner) erkennbar.'},
+{c:'MG',t:'mc',q:'Welches Gemisch ist homogen?',o:['Sand in Wasser','Kies und Sand','In Wasser gelöstes Salz','Frischbeton'],a:2,e:'Gelöstes Salz in Wasser: Man sieht kein Salz mehr → homogen.'},
+{c:'MG',t:'tf',q:'Bei einem homogenen Gemisch kann man die einzelnen Stoffe mit bloßem Auge erkennen.',a:false,e:'Falsch. Bei einem homogenen Gemisch sind die Einzelkomponenten NICHT erkennbar.'},
+{c:'MG',t:'tf',q:'Frischbeton aus Kies, Sand, Zement und Wasser ist ein heterogenes Gemisch.',a:true,e:'Richtig. Die Gesteinskörnung (Kies, Sand) ist gut erkennbar.'},
+{c:'MG',t:'gap',q:'Ergänze den Merksatz zum Mischen.',parts:['Beim Mischen werden zwei oder mehrere ',0,' Stoffe vermengt. Ziel ist eine möglichst ',1,' Verteilung. Man sagt auch: Das Gemisch wird ',2,'. Sind die Einzelkomponenten nicht erkennbar, ist das Gemisch ',3,'.'],ans:['unterschiedliche','gleichmäßige','homogenisiert','homogen'],bank:['unterschiedliche','gleiche','gleichmäßige','ungleichmäßige','homogenisiert','gefiltert','homogen','heterogen'],e:'Mischen = unterschiedliche Stoffe gleichmäßig verteilen (homogenisieren). Nichts erkennbar → homogen.'},
+{c:'MG',t:'open',q:'Erkläre den Unterschied zwischen einem homogenen und einem heterogenen Gemisch. Nenne je ein Beispiel.',s:'Homogen: Atome/Moleküle sind gleichmäßig verteilt, die Einzelkomponenten sind nicht erkennbar (z. B. Salzwasser). Heterogen: Die Einzelkomponenten liegen in erkennbarer Größe vor, z. B. als Tropfen oder Pulverkorn (z. B. Frischbeton, Sand in Wasser).'},
+// Mischverfahren
+{c:'MV',t:'mc',q:'Salz wird mit einem Löffel in Wasser verteilt. Welches Mischverfahren ist das?',o:['Kneten','Rühren','Strömungsmischen','Begasen'],a:1,e:'Rühren: Ein Rührelement (hier der Löffel) bewegt sich und verteilt oder löst Stoffe in einer Flüssigkeit.'},
+{c:'MV',t:'mc',q:'Flüssigkeiten oder Gase werden in einem feststehenden Mischrohr, in Düsen oder in Pumpen vermischt. Wie heißt das Verfahren?',o:['Strömungsmischen','Trockenmischen','Kneten','Rühren'],a:0,e:'Strömungsmischen: Die Strömung mischt die Stoffe, das Mischrohr steht fest.'},
+{c:'MV',t:'mc',q:'Die Stoffe liegen beim Mischen in teigigem Zustand vor. Welches Verfahren ist das?',o:['Versprühen','Begasen','Kneten','Strömungsmischen'],a:2,e:'Kneten: Die Stoffe bzw. die Mischung sind teigig.'},
+{c:'MV',t:'mc',q:'Pulverförmige Stoffe werden trocken oder leicht angefeuchtet vermischt. Wie heißt das Verfahren?',o:['Rühren','Trockenmischen','Zerstäuben','Fluidisieren'],a:1,e:'Trockenmischen: pulvrige Stoffe, trocken oder nur leicht feucht.'},
+{c:'MV',t:'mc',q:'Tröpfchen oder Pulver werden in der Luft verteilt. Es entsteht Nebel oder Staub. Welches Verfahren ist das?',o:['Versprühen / Zerstäuben','Kneten','Trockenmischen','Rühren'],a:0,e:'Versprühen / Zerstäuben: Tröpfchen → Nebel, Pulver → Staub.'},
+{c:'MV',t:'mc',q:'Gase werden feinblasig in Flüssigkeiten oder Feststoffpulvern verteilt. Welches Verfahren ist das?',o:['Strömungsmischen','Kneten','Begasen / Fluidisieren','Versprühen'],a:2,e:'Begasen / Fluidisieren: feine Gasblasen werden in Flüssigkeiten oder Pulvern verteilt.'},
+{c:'MV',t:'tf',q:'Beim Strömungsmischen bewegt sich ein Rührelement im Behälter.',a:false,e:'Falsch. Beim Strömungsmischen steht das Mischrohr fest. Die Strömung in Rohr, Düse oder Pumpe mischt.'},
+{c:'MV',t:'tf',q:'Beim Versprühen entsteht Nebel oder Staub.',a:true,e:'Richtig. Tröpfchen ergeben Nebel, Pulver ergibt Staub.'},
+{c:'MV',t:'gap',q:'Welches Mischverfahren passt?',parts:['Ton wird mit wenig Wasser zu einer teigigen Masse verarbeitet → ',0,'. Zement und Sand werden trocken vermengt → ',1,'. Salz wird mit einem Löffel in Wasser verteilt → ',2,'. Farbe kommt als feiner Nebel aus der Sprühdose → ',3,'.'],ans:['Kneten','Trockenmischen','Rühren','Versprühen'],bank:['Kneten','Trockenmischen','Rühren','Versprühen','Strömungsmischen','Begasen'],e:'Teigig = Kneten · Pulver trocken = Trockenmischen · Rührelement = Rühren · Nebel/Staub = Versprühen.'},
+{c:'MV',t:'open',q:'Nenne vier Mischverfahren und erkläre eines davon in einem Satz.',s:'Rühren, Strömungsmischen, Kneten, Trockenmischen, Versprühen/Zerstäuben, Begasen/Fluidisieren. Beispiel: Beim Kneten liegen die Stoffe in teigigem Zustand vor.'},
+// Freifall & Zwang
+{c:'MZ',t:'mc',q:'Wie wird beim Freifallmischer gemischt?',o:['Schaufeln an drehenden Wellen schieben das Mischgut.','Die Trommel dreht sich, das Mischgut wird angehoben und fällt durch die Schwerkraft herunter.','Druckluft wirbelt das Mischgut auf.','Eine Pumpe drückt das Mischgut durch ein Rohr.'],a:1,e:'Freifallmischer: Die Trommel dreht sich. Das Mischgut wird mitgenommen und fällt wieder herunter – es mischt sich durch den freien Fall.'},
+{c:'MZ',t:'mc',q:'Wie wird beim Zwangsmischer gemischt?',o:['Mischwerkzeuge (z. B. Schaufeln) bewegen das Mischgut.','Das Mischgut fällt in einer drehenden Trommel herunter.','Das Mischgut wird nur geschüttelt.','Gas wird feinblasig eingeleitet.'],a:0,e:'Zwangsmischer: Bewegte Mischwerkzeuge (Schaufeln, Wellen) „zwingen“ das Mischgut in Bewegung.'},
+{c:'MZ',t:'mc',q:'Welcher Mischer ist ein Freifallmischer?',o:['Tellermischer','Planetenmischer','Fahrmischer','Doppelwellenmischer'],a:2,e:'Der Fahrmischer (Betonmischer-LKW) hat eine drehende Trommel → Freifallmischer.'},
+{c:'MZ',t:'mc',q:'Welcher Mischer ist ein Zwangsmischer?',o:['Fahrmischer','Doppelwellenmischer','Trommel-Betonmischer','keiner davon'],a:1,e:'Doppelwellenmischer: Zwei Wellen mit Schaufeln bewegen das Mischgut → Zwangsmischer.'},
+{c:'MZ',t:'tf',q:'Der Planetenmischer ist ein Zwangsmischer.',a:true,e:'Richtig. Beim Planetenmischer bewegen sich die Mischwerkzeuge.'},
+{c:'MZ',t:'tf',q:'Der Fahrmischer (Betonmischer-LKW) ist ein Zwangsmischer.',a:false,e:'Falsch. Der Fahrmischer hat eine drehende Trommel → Freifallmischer.'},
+{c:'MZ',t:'tf',q:'Der Tellermischer ist ein Freifallmischer.',a:false,e:'Falsch. Beim Tellermischer bewegen Schaufeln das Mischgut → Zwangsmischer.'},
+{c:'MZ',t:'gap',q:'Ordne zu: Freifallmischer oder Zwangsmischer?',parts:['Tellermischer: ',0,' · Fahrmischer: ',1,' · Planetenmischer: ',2,' · Doppelwellenmischer: ',3,' · Betonmischer (Trommel): ',4],ans:['Zwangsmischer','Freifallmischer','Zwangsmischer','Zwangsmischer','Freifallmischer'],bank:['Freifallmischer','Zwangsmischer'],e:'Trommel dreht sich → Freifall (Fahrmischer, Trommel-Betonmischer). Werkzeuge bewegen sich → Zwang (Teller-, Planeten-, Doppelwellenmischer).'},
+{c:'MZ',t:'open',q:'Erkläre den Unterschied zwischen einem Freifallmischer und einem Zwangsmischer. Nenne je ein Beispiel.',s:'Freifallmischer: Die Trommel dreht sich, das Mischgut wird angehoben und fällt durch die Schwerkraft herunter (z. B. Fahrmischer). Zwangsmischer: Mischwerkzeuge wie Schaufeln oder Wellen bewegen das Mischgut (z. B. Doppelwellen-, Teller- oder Planetenmischer).'},
+// Tellermischer & Reinigung
+{c:'MT',t:'mc',q:'Welche Teile gehören zum Aufbau eines Tellermischers?',o:['Trommel, Fahrgestell, Wassertank','Motor, Getriebe, Lager, Schaufeln (z. B. Seitenabstreifer), Schieber','Filterplatten, Filtertuch, Filtratleitung','Lochblech, Rührarm, Austragsrohr'],a:1,e:'Tellermischer: Motor, Getriebe, Lager, verschiedene Schaufeln (z. B. Seitenabstreifer) und Schieber.'},
+{c:'MT',t:'mc',q:'Wofür wird der Tellermischer zum Beispiel eingesetzt?',o:['Für Transportbeton und Mörtel','Zum Filtrieren von Abwasser','Zum Zerkleinern von Gestein','Zum Trocknen von Sand'],a:0,e:'Einsatzgebiete: Transportbeton und Mörtel.'},
+{c:'MT',t:'order',q:'In welcher Reihenfolge wird der Tellermischer befüllt?',steps:['Gesteinskörnung (Zuschlagstoffe) zugeben','Zement zugeben','Trockenmischzeit abwarten','Wasser (Brauchwasser) zugeben','evtl. Zusatzmittel zugeben'],e:'Erst die trockenen Stoffe (Zuschlag, Zement) trocken mischen, dann Wasser, zum Schluss evtl. Zusatzmittel.'},
+{c:'MT',t:'mc',q:'Welche PSA brauchst du beim Reinigen des Mischers?',o:['Nur Handschuhe','Gehörschutz, Warnweste, Schutzhelm, Schutzbrille, Handschuhe','Keine – der Mischer ist ja aus','Nur eine Warnweste'],a:1,e:'PSA: Gehörschutz, Warnweste, Schutzhelm, Schutzbrille und Handschuhe.'},
+{c:'MT',t:'mc',q:'Warum wird der Hauptschalter mit einem Schloss gesichert?',o:['Damit der Strom billiger wird','Damit niemand den Mischer wieder einschaltet, während jemand darin arbeitet','Damit der Mischer schneller abkühlt','Damit der Deckel nicht aufgeht'],a:1,e:'Die Sicherung gegen Wiedereinschalten schützt Leben: Niemand kann den Mischer starten, solange jemand darin reinigt.'},
+{c:'MT',t:'order',q:'Bringe die Schritte der Mischerreinigung in die richtige Reihenfolge.',steps:['PSA anziehen','Hauptschalter auf „Aus“ und mit Schloss gegen Wiedereinschalten sichern','Warten, bis der Mischer stillsteht','Mischerdeckel öffnen','Mischer mit dem Hochdruckstrahl reinigen, Betonreste abklopfen','Deckel schließen, Anlage einschalten und mit Wasser durchspülen'],e:'Sicherheit zuerst: PSA → Ausschalten + sichern → Stillstand → Deckel auf → reinigen → Deckel zu, durchspülen.'},
+{c:'MT',t:'order',q:'Nach dem Durchspülen wird der Mischer eingeölt. Bringe die Schritte in die richtige Reihenfolge.',steps:['Hauptschalter ausschalten und gegen Wiedereinschalten sichern','Mischerdeckel öffnen und Mischer einölen','Mischerdeckel schließen','Mischer wieder einschalten'],e:'Vor jedem Öffnen des Deckels: ausschalten und sichern!'},
+{c:'MT',t:'tf',q:'Den Mischerdeckel darf man öffnen, sobald der Hauptschalter aus ist.',a:false,e:'Falsch. Erst den Hauptschalter mit einem Schloss sichern und warten, bis der Mischer stillsteht. Dann den Deckel öffnen.'},
+{c:'MT',t:'tf',q:'Nach dem Reinigen wird der Mischer mit Wasser durchgespült, damit Betonreste herausfallen.',a:true,e:'Richtig. Per Handsteuerung wird mit Wasser durchgespült.'},
+{c:'MT',t:'open',q:'Warum ist es gefährlich, einen Mischer zu reinigen, ohne den Hauptschalter gegen Wiedereinschalten zu sichern?',s:'Jemand anderes (oder die Steuerung) könnte den Mischer einschalten, während man darin arbeitet. Die Schaufeln drehen sich dann – das kann zu schweren oder tödlichen Verletzungen führen. Deshalb: Hauptschalter aus, mit Schloss sichern, Stillstand abwarten.'}
+];
+const PTS = {mc:10, tf:10, order:20, gap:20, open:20};
+const TYPE_LABEL = {mc:'Auswahl',tf:'Richtig oder falsch?',order:'Reihenfolge',gap:'Lückentext',open:'Erklär-Aufgabe'};
+const COLORS = ['#e4572e','#2d6cb5','#2f8a4c','#f2b134','#8e5ac8','#17a2a8','#d6458f','#6b7a1f'];
+
+/* ---------- State ---------- */
+const S = {
+  view:'start', mode:'team', teamCount:4, names:[], cats:CATS.map(c=>c.id), count:'all', shuffle:true, cheat:true,
+  queue:[], idx:0, teams:[], turn:0, hist:[], wrong:[], q:null
+};
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L = 'abcdefgh';
+
+function render(){ ({start:renderStart,play:renderPlay,end:renderEnd})[S.view](); }
+
+/* ---------- Start ---------- */
+function renderStart(){
+  const n = Q.filter(q=>S.cats.includes(q.c)).length;
+  while(S.names.length<S.teamCount) S.names.push('Team '+(S.names.length+1));
+  app.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="tag">Förderunterricht · Vorbereitung Klassenarbeit</span>
+      <h1><span class="hl">Filtrieren</span> &amp; <span class="hl">Mischen</span></h1>
+      <p class="sub">${Q.length} Aufgaben zu den Verfahren Trennen und Mischen: Kuchenfiltration, Drucknutsche, Kammerfilterpresse, Gemische, Mischverfahren, Freifall- und Zwangsmischer, Tellermischer.</p>
+      <div class="row" style="margin-top:14px"><button class="btn small" id="openCheat">Spickzettel ansehen</button></div>
+    </div>
+    <div class="hero-sk">${SK.kuchen(false)}${SK.trommel(false)}</div>
+  </div>
+  <div class="sheet setup">
+    <div>
+      <span class="field-label">1. Wer spielt?</span>
+      <div class="seg">
+        <button id="mTeam" aria-pressed="${S.mode==='team'}">Team-Wettkampf</button>
+        <button id="mSolo" aria-pressed="${S.mode==='solo'}">Einzeln / zu zweit üben</button>
+      </div>
+      ${S.mode==='team'?`
+      <div class="teamrow" style="margin-top:12px">
+        <label for="tc">Anzahl Teams (2–8):</label>
+        <button class="btn small" id="tMinus" aria-label="Ein Team weniger">−</button>
+        <input class="num" id="tc" type="number" min="2" max="8" value="${S.teamCount}">
+        <button class="btn small" id="tPlus" aria-label="Ein Team mehr">+</button>
+      </div>
+      <div class="names">${Array.from({length:S.teamCount},(_,i)=>`<label style="display:flex;gap:6px;align-items:center"><span class="dot" style="flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:${COLORS[i]}"></span><input id="tn${i}" data-i="${i}" value="${esc(S.names[i])}" aria-label="Name Team ${i+1}"></label>`).join('')}</div>
+      <p class="hint">Die Teams sind abwechselnd dran. Bei einer falschen Auswahl-Antwort darf das nächste Team klauen (halbe Punkte).</p>`
+      :`<p class="hint" style="margin-top:10px">Am Ende siehst du deine Fehler und kannst sie gezielt wiederholen.</p>`}
+    </div>
+    <div>
+      <span class="field-label">2. Welche Themen?</span>
+      ${GROUPS.map(g=>{const ids=CATS.filter(c=>c.g===g.id).map(c=>c.id);const all=ids.every(i=>S.cats.includes(i));return `
+      <div class="grp"><div class="row" style="justify-content:space-between"><h3>${g.name}</h3><button class="btn small" data-grp="${g.id}">${all?'Keins':'Alle'} auswählen</button></div>
+      <div class="cats">${CATS.filter(c=>c.g===g.id).map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${ICON[c.id]}<span><b>${c.name}</b><small>${c.info} · ${Q.filter(q=>q.c===c.id).length} Aufg.</small></span></button>`).join('')}</div></div>`}).join('')}
+    </div>
+    <div>
+      <span class="field-label">3. Wie viele Aufgaben?</span>
+      <div class="seg">${[['10','10'],['20','20'],['all','Alle ('+n+')']].map(([v,l])=>`<button data-n="${v}" aria-pressed="${S.count===v}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="row" style="gap:22px">
+      <label class="check"><input type="checkbox" id="shuf" ${S.shuffle?'checked':''}> Aufgaben mischen</label>
+      <label class="check"><input type="checkbox" id="cheatOk" ${S.cheat?'checked':''}> Spickzettel im Spiel erlauben</label>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn primary" id="go" ${n===0?'disabled':''}>Los geht's →</button>
+    </div>
+  </div>`;
+  $('#openCheat').onclick=openCheat;
+  $('#mTeam').onclick=()=>{S.mode='team';render()};
+  $('#mSolo').onclick=()=>{S.mode='solo';render()};
+  if(S.mode==='team'){
+    const setTc=v=>{S.teamCount=Math.max(2,Math.min(8,v||2));render()};
+    $('#tMinus').onclick=()=>setTc(S.teamCount-1);
+    $('#tPlus').onclick=()=>setTc(S.teamCount+1);
+    $('#tc').onchange=e=>setTc(parseInt(e.target.value,10));
+    app.querySelectorAll('.names input').forEach(inp=>inp.oninput=e=>{S.names[+e.target.dataset.i]=e.target.value});
+  }
+  app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const c=b.dataset.c;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];render()});
+  app.querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{const ids=CATS.filter(c=>c.g===b.dataset.grp).map(c=>c.id);const all=ids.every(i=>S.cats.includes(i));S.cats=all?S.cats.filter(i=>!ids.includes(i)):[...new Set([...S.cats,...ids])];render()});
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.count=b.dataset.n;render()});
+  $('#shuf').onchange=e=>S.shuffle=e.target.checked;
+  $('#cheatOk').onchange=e=>S.cheat=e.target.checked;
+  $('#go').onclick=()=>startGame();
+}
+
+function startGame(list){
+  let pool = list || Q.filter(q=>S.cats.includes(q.c));
+  if(!list){
+    if(S.shuffle) pool=shuf(pool);
+    else pool=CATS.flatMap(c=>pool.filter(q=>q.c===c.id));
+    if(S.count!=='all') pool=pool.slice(0,+S.count);
+  }
+  S.queue=pool; S.idx=0; S.turn=0; S.hist=[]; S.wrong=[];
+  S.teams = S.mode==='team'
+    ? Array.from({length:S.teamCount},(_,i)=>({name:(S.names[i]||'').trim()||('Team '+(i+1)),color:COLORS[i],score:0}))
+    : [{name:'Du',color:COLORS[1],score:0}];
+  S.view='play'; newQ(); render(); window.scrollTo(0,0);
+}
+
+function newQ(){
+  const q=S.queue[S.idx];
+  S.q={phase:'ask',picked:[],steal:false,stealTeam:null,result:null,
+       order:q.t==='order'?shuf(q.steps.map((_,i)=>i)):null, ans:[], gaps:q.t==='gap'?q.ans.map(()=>''):null,
+       optOrder:q.t==='mc'?shuf(q.o.map((_,i)=>i)):null};
+  if(q.t==='order'){ // ensure not already in correct order
+    while(S.q.order.every((v,i)=>v===i)) S.q.order=shuf(S.q.order);
+  }
+}
+
+/* ---------- Spiel ---------- */
+function award(teamIdx,pts){
+  if(pts<=0) return;
+  S.teams[teamIdx].score+=pts; S.hist.push({t:teamIdx,p:pts});
+}
+function renderPlay(){
+  const q=S.queue[S.idx], st=S.q, team=S.teams[S.turn];
+  const cat=CATS.find(c=>c.id===q.c);
+  const pct=Math.round(S.idx/S.queue.length*100);
+  const actTeam = st.steal? S.teams[st.stealTeam] : team;
+  let body='';
+  if(q.t==='mc'||q.t==='tf'){
+    const opts = q.t==='tf' ? [true,false] : st.optOrder;
+    body=`<div class="opts ${q.t==='tf'?'tf':''}">${opts.map((o,k)=>{
+      const isRight = q.t==='tf' ? o===q.a : o===q.a;
+      const label = q.t==='tf' ? (o?'Richtig':'Falsch') : q.o[o];
+      let cls='';
+      if(st.phase==='reveal'&&isRight) cls='right';
+      if(st.picked.includes(o)&&!isRight) cls='wrong';
+      const dis = st.phase==='reveal'||st.picked.includes(o);
+      return `<button class="opt ${cls}" data-o="${k}" ${dis?'disabled':''}>${q.t==='mc'?`<span class="k">${L[k]})</span>`:''}<span>${esc(label)}</span></button>`;
+    }).join('')}</div>
+    ${st.steal&&st.phase==='ask'?`<div class="steal">Leider falsch. Klau-Chance für <span style="color:${S.teams[st.stealTeam].color}">${esc(S.teams[st.stealTeam].name)}</span> – jetzt gibt es ${PTS.mc/2} Punkte.</div>`:''}`;
+  }
+  if(q.t==='order'){
+    const done=st.phase==='reveal';
+    body=`<div class="lbl">Tippe die Schritte der Reihe nach an:</div>
+    <div class="order-pool">${st.order.filter(i=>!st.ans.includes(i)).map(i=>`<button class="chip" data-s="${i}" ${done?'disabled':''}><span>${esc(q.steps[i])}</span></button>`).join('')||'<span class="hint">Alle Schritte sind eingeordnet.</span>'}</div>
+    <div class="lbl">Eure Reihenfolge${done?'':' (antippen zum Entfernen)'}:</div>
+    <div class="order-ans">${st.ans.map((i,k)=>`<button class="chip ${done?(i===k?'right':'wrong'):''}" data-r="${k}" ${done?'disabled':''}><span class="n">${k+1}.</span><span>${esc(q.steps[i])}</span></button>`).join('')}</div>
+    ${done&&!st.result?`<div class="lbl">Richtige Reihenfolge:</div><ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`;
+  }
+  if(q.t==='gap'){
+    const done=st.phase==='reveal';
+    const bank=q.bank.slice().sort((a,b)=>a.localeCompare(b,'de'));
+    body=`<p class="gap">${q.parts.map(p=>typeof p==='number'
+      ? `<select id="g${p}" data-g="${p}" aria-label="Lücke ${p+1}" ${done?'disabled':''} class="${done?(st.gaps[p]===q.ans[p]?'right':'wrong'):''}"><option value="">– ${p+1} –</option>${bank.map(w=>`<option ${st.gaps[p]===w?'selected':''}>${esc(w)}</option>`).join('')}</select>${done&&st.gaps[p]!==q.ans[p]?` <span class="solution">→ ${esc(q.ans[p])}</span>`:''}`
+      : esc(p)).join('')}</p>`;
+  }
+  if(q.t==='open'){
+    body = st.phase==='ask'
+      ? `<p class="hint" style="margin-top:14px">${S.mode==='team'?'Das Team antwortet mündlich oder schreibt kurz auf.':'Antworte laut oder schreibe deine Antwort auf einen Zettel.'} Dann die Musterlösung aufdecken.</p>`
+      : `<div class="fb"><h3>Musterlösung</h3><p style="margin:0">${esc(q.s)}</p></div>
+         ${st.result===null?`<p class="lbl">Wie gut war die Antwort?</p><div class="row"><button class="btn" data-j="1">Richtig (${PTS.open})</button><button class="btn" data-j="0.5">Teilweise (${PTS.open/2})</button><button class="btn" data-j="0">Falsch (0)</button></div>`:''}`;
+  }
+  let fb='';
+  if(st.phase==='reveal' && q.t!=='open'){
+    const ok=st.result;
+    fb=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(st.stealOk?'Geklaut! ':'')+'Richtig!':'Nicht ganz.'}</h3><p style="margin:0">${esc(q.e)}</p></div>`;
+  }
+  const canNext = st.phase==='reveal' && (q.t!=='open' || st.result!==null);
+  let action='';
+  if(st.phase==='ask'){
+    if(q.t==='order') action=`<button class="btn" id="reset" ${st.ans.length?'':'disabled'}>Zurücksetzen</button><button class="btn primary" id="check" ${st.ans.length===q.steps.length?'':'disabled'}>Prüfen</button>`;
+    if(q.t==='gap') action=`<button class="btn primary" id="check" ${st.gaps.every(Boolean)?'':'disabled'}>Prüfen</button>`;
+    if(q.t==='open') action=`<button class="btn primary" id="reveal">Musterlösung aufdecken</button>`;
+  }
+  if(canNext) action=`<button class="btn primary" id="next">${S.idx+1<S.queue.length?'Nächste Aufgabe →':'Zur Auswertung →'}</button>`;
+
+  app.innerHTML=`
+  <div class="topbar">
+    <div class="board">${S.teams.map((t,i)=>`<span class="team ${S.mode==='team'&&i===(st.steal?st.stealTeam:S.turn)?'active':''}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)} <span class="pts">${t.score}</span></span>`).join('')}</div>
+    <div class="row">
+      <div class="progress">Aufgabe ${S.idx+1} / ${S.queue.length}<div class="bar"><i style="width:${pct}%"></i></div></div>
+    </div>
+  </div>
+  <div class="sheet">
+    ${S.mode==='team'?`<div class="turn">Dran: <span class="who" style="background:${actTeam.color};color:#fff">${esc(actTeam.name)}</span> <span class="hint">· ${st.steal?PTS.mc/2:PTS[q.t]} Punkte</span></div>`:''}
+    <div class="qhead">${ICON[q.c]}<div style="min-width:0"><span class="tag">${cat.name} · ${TYPE_LABEL[q.t]}${S.mode==='solo'?' · '+PTS[q.t]+' P.':''}</span><p class="qtext">${esc(q.q)}</p></div></div>
+    ${body}${fb}
+    <div class="actions">${action}</div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div class="row">${S.cheat?'<button class="btn small" id="openCheat">Spickzettel</button>':''}
+    ${S.hist.length?'<button class="btn small" id="undo">Letzte Punkte zurücknehmen</button>':''}</div>
+    <button class="btn small" id="quit">Spiel beenden</button>
+  </div>`;
+  bindPlay(q);
+}
+
+function bindPlay(q){
+  const st=S.q;
+  if(S.cheat) $('#openCheat').onclick=openCheat;
+  if($('#undo')) $('#undo').onclick=()=>{const h=S.hist.pop(); if(h){S.teams[h.t].score-=h.p} render()};
+  $('#quit').onclick=()=>confirmBox('Spiel beenden?','Ihr kommt zur Startseite. Der Punktestand geht verloren.',()=>{S.view='start';render()});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.o; const o = q.t==='tf' ? [true,false][k] : st.optOrder[k];
+    const right = o===q.a;
+    st.picked.push(o);
+    if(right){
+      if(st.steal){award(st.stealTeam,PTS.mc/2); st.stealOk=true} else award(S.turn,PTS[q.t]);
+      st.result=true; st.phase='reveal';
+    } else if(q.t==='mc' && S.mode==='team' && !st.steal && S.teams.length>1){
+      st.steal=true; st.stealTeam=(S.turn+1)%S.teams.length;
+    } else { st.result=false; st.phase='reveal'; markWrong(q); }
+    render();
+  });
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st.ans.push(+b.dataset.s);render()});
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.ans.splice(+b.dataset.r,1);render()});
+  app.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{st.gaps[+s.dataset.g]=s.value;render()});
+  if($('#reset')) $('#reset').onclick=()=>{st.ans=[];render()};
+  if($('#check')) $('#check').onclick=()=>{
+    const ok = q.t==='order' ? st.ans.every((v,i)=>v===i) : st.gaps.every((g,i)=>g===q.ans[i]);
+    st.result=ok; st.phase='reveal';
+    if(ok) award(S.turn,PTS[q.t]); else markWrong(q);
+    render();
+  };
+  if($('#reveal')) $('#reveal').onclick=()=>{st.phase='reveal';render()};
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{
+    const f=+b.dataset.j; st.result=f; award(S.turn,PTS.open*f); if(f<1) markWrong(q); render();
+  });
+  if($('#next')) $('#next').onclick=()=>{
+    S.idx++;
+    if(S.idx>=S.queue.length){S.view='end'}
+    else { S.turn=(S.turn+1)%S.teams.length; newQ(); }
+    render(); window.scrollTo(0,0);
+  };
+}
+function markWrong(q){ if(!S.wrong.includes(q)) S.wrong.push(q); }
+
+/* ---------- Ende ---------- */
+function renderEnd(){
+  const max = S.queue.reduce((s,q)=>s+PTS[q.t],0);
+  if(S.mode==='team'){
+    const r=S.teams.map(t=>t).sort((a,b)=>b.score-a.score);
+    let place=0,last=null;
+    app.innerHTML=`<div class="sheet">
+      <span class="tag">Auswertung</span>
+      <h1><span class="hl">Endstand</span></h1>
+      <ol class="rank">${r.map((t,i)=>{if(t.score!==last){place=i+1;last=t.score}return `<li><span class="place">${place}.</span><span class="dot" style="width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:${t.color}"></span>${esc(t.name)}<span class="pts">${t.score} P.</span></li>`}).join('')}</ol>
+      ${S.wrong.length?`<h3>Diese Aufgaben waren schwierig (${S.wrong.length}):</h3><ul class="wronglist">${S.wrong.map(q=>`<li>${esc(q.q)}</li>`).join('')}</ul>`:''}
+      <div class="actions">${S.wrong.length?'<button class="btn" id="again">Schwierige Aufgaben wiederholen</button>':''}<button class="btn primary" id="restart">Neues Spiel</button></div>
+    </div>`;
+  } else {
+    const sc=S.teams[0].score, p=Math.round(sc/max*100);
+    app.innerHTML=`<div class="sheet">
+      <span class="tag">Auswertung</span>
+      <h1>Du hast <span class="hl">${sc} von ${max}</span> Punkten</h1>
+      <p class="sub">${p}% · ${p>=85?'Super, du bist gut vorbereitet!':p>=60?'Gut! Schau dir die Fehler noch einmal an.':'Übe die Fehler noch einmal. Der Spickzettel hilft dir.'}</p>
+      ${S.wrong.length?`<h3 style="margin-top:16px">Das solltest du wiederholen (${S.wrong.length}):</h3><ul class="wronglist">${S.wrong.map(q=>`<li>${esc(q.q)}</li>`).join('')}</ul>`:'<p>Keine Fehler – stark!</p>'}
+      <div class="actions"><button class="btn" id="cheatEnd">Spickzettel</button>${S.wrong.length?'<button class="btn" id="again">Fehler wiederholen</button>':''}<button class="btn primary" id="restart">Neues Spiel</button></div>
+    </div>`;
+    $('#cheatEnd').onclick=openCheat;
+  }
+  if($('#again')) $('#again').onclick=()=>startGame(shuf(S.wrong));
+  $('#restart').onclick=()=>{S.view='start';render();window.scrollTo(0,0)};
+}
+
+/* ---------- Spickzettel & Dialog ---------- */
+function openCheat(){
+  $('#cheatBody').innerHTML=`
+  <div class="divider" id="ch-filt">Filtrieren</div>
+  <section><div>${SK.kuchen(true)}</div><div>
+    <h3><span class="hl">Filtrieren</span> = mechanisch trennen</h3>
+    <ul><li><b>Suspension</b> = Flüssigkeit + Feststoffteilchen</li>
+    <li><b>Filtrat</b> = Flüssigkeit, die durchläuft</li>
+    <li><b>Filterkuchen</b> = poröse Schicht aus Feststoffen – filtert selbst mit</li>
+    <li>Filtermittel (Metallgewebe, Nadelfilz, Nylongewebe) liegt auf dem <b>Lochblech</b></li>
+    <li>Kuchen wird dicker → Filtrat fließt <b>langsamer</b></li>
+    <li><b>Klärfiltration:</b> nur Filtrat gewinnen · <b>Trennfiltration:</b> Filtrat + Kuchen</li>
+    <li><b>Filterhilfsmittel</b> (Kieselgur, Perlite, Cellulose): Kuchen locker, durchlässig, stabil – bleiben im Kuchen</li></ul>
+  </div></section>
+  <section><div>${SK.nutsche(true)}</div><div>
+    <h3><span class="hl">Drucknutsche</span></h3>
+    <ol><li>Suspension einpumpen, Rührarm verteilt</li><li>Kuchen wächst, Druckgas presst Filtrat durch</li><li>Zulauf aus, Rest-Filtrat durchpressen</li><li>Waschflüssigkeit aufsprühen + durchpressen</li><li>Druckgas aus</li><li>Austragsrohr senkt sich, Austragsarm schiebt Kuchen hinein</li></ol>
+  </div></section>
+  <section><div>${SK.presse(true)}</div><div>
+    <h3><span class="hl">Kammerfilterpresse</span></h3>
+    <ul><li>Filterplatten mit <b>quadratischen Vertiefungen</b> = Filterkammern</li><li>mit <b>Filtertuch</b> bespannt</li><li>Suspension strömt <b>zentral</b> zu</li><li>Filtrat durch das Tuch → <b>2 Filtratsammelleitungen</b></li><li>Kuchen wächst in der Kammer</li><li>Platten auseinanderziehen → Kuchen fällt ab</li></ul>
+  </div></section>
+  <div class="divider" id="ch-misch">Mischen</div>
+  <section><div>${SK.gemisch(true)}</div><div>
+    <h3><span class="hl">Mischen</span> = unterschiedliche Stoffe vermengen</h3>
+    <ul><li>Ziel: möglichst <b>gleichmäßige Verteilung</b> → homogenisieren</li>
+    <li><b>homogen:</b> Atome/Moleküle gleichmäßig verteilt, Einzelstoffe <b>nicht erkennbar</b></li>
+    <li><b>heterogen:</b> Einzelstoffe in <b>erkennbarer Größe</b> (Tropfen, Pulverkorn)</li></ul>
+    <h3 style="margin-top:12px"><span class="hl">Mischverfahren</span></h3>
+    <ul><li><b>Rühren:</b> Rührelement bewegt sich (Salz + Löffel)</li>
+    <li><b>Strömungsmischen:</b> feststehendes Mischrohr, Düsen, Pumpen</li>
+    <li><b>Kneten:</b> teigiger Zustand</li>
+    <li><b>Trockenmischen:</b> Pulver, trocken oder leicht feucht</li>
+    <li><b>Versprühen/Zerstäuben:</b> → Nebel bzw. Staub</li>
+    <li><b>Begasen/Fluidisieren:</b> Gas feinblasig in Flüssigkeit oder Pulver</li></ul>
+  </div></section>
+  <section><div class="stack"><figure><figcaption>Freifallmischer</figcaption>${SK.trommel(true)}</figure><figure><figcaption>Zwangsmischer (Doppelwelle)</figcaption>${SK.zwang(true)}</figure></div><div>
+    <h3><span class="hl">Freifall</span> oder <span class="hl">Zwang</span>?</h3>
+    <ul><li><b>Freifallmischer:</b> Trommel dreht sich, Mischgut fällt durch Schwerkraft → Fahrmischer, Trommel-Betonmischer</li>
+    <li><b>Zwangsmischer:</b> Werkzeuge (Schaufeln, Wellen) bewegen das Mischgut → Teller-, Planeten-, Doppelwellenmischer</li></ul>
+    <h3 style="margin-top:12px"><span class="hl">Tellermischer</span></h3>
+    <ul><li>Aufbau: Motor, Getriebe, Lager, Schaufeln (Seitenabstreifer), Schieber</li>
+    <li>Befüllen: Zuschlag → Zement → Trockenmischzeit → Wasser → evtl. Zusatzmittel</li>
+    <li>Einsatz: Transportbeton, Mörtel</li></ul>
+    <h3 style="margin-top:12px"><span class="hl">Sicher reinigen</span></h3>
+    <ol><li>PSA (Gehörschutz, Warnweste, Helm, Schutzbrille, Handschuhe)</li><li>Hauptschalter aus + <b>Schloss</b></li><li>Stillstand abwarten</li><li>Deckel auf, Hochdruck reinigen</li><li>Deckel zu, mit Wasser durchspülen</li><li>Wieder aus + sichern, einölen</li></ol>
+  </div></section>`;
+  $('#cheatModal').hidden=false; $('#cheatClose').focus();
+  const cur = S.view==='play' && S.queue[S.idx] ? CATS.find(c=>c.id===S.queue[S.idx].c).g : null;
+  if(cur) document.getElementById('ch-'+cur).scrollIntoView({block:'start'}); else $('#cheatModal').scrollTop=0;
+}
+$('#cheatClose').onclick=()=>$('#cheatModal').hidden=true;
+$('#cheatModal').onclick=e=>{if(e.target.id==='cheatModal')e.currentTarget.hidden=true};
+let confirmCb=null;
+function confirmBox(t,txt,cb){$('#confirmTitle').textContent=t;$('#confirmText').textContent=txt;confirmCb=cb;$('#confirmModal').hidden=false;$('#confirmNo').focus()}
+$('#confirmNo').onclick=()=>$('#confirmModal').hidden=true;
+$('#confirmYes').onclick=()=>{$('#confirmModal').hidden=true; confirmCb&&confirmCb()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#cheatModal').hidden=true;$('#confirmModal').hidden=true}});
+
+render();
+</script>
+</body>
+</html>
