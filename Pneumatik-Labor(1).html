@@ -1,0 +1,1101 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pneumatik-Labor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: kariertes Arbeitsheft – Quiz-Blatt in der Mitte, daneben ein 3D-Labor als Werkbank mit Bedienpult */
+:root{
+  --paper:#fbfbf8; --grid:#dfe6ec; --ink:#1f2a36; --ink-soft:#4e5b68;
+  --marker:#ffe36e; --blue:#2d6cb5; --orange:#d97a1e; --good:#2f8a4c; --bad:#c2412d; --line:#c9d2db;
+  --card:#ffffff; --shade:rgba(31,42,54,.08); --floor:#eef1f3;
+  --hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b2229; --grid:#26313b; --ink:#e8edf2; --ink-soft:#a7b3bf;
+  --marker:#8a7420; --blue:#7fb2ec; --orange:#f0a35a; --good:#6cc98a; --bad:#f08a76; --line:#3a4753;
+  --card:#222b34; --shade:rgba(0,0,0,.35); --floor:#232c35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b2229; --grid:#26313b; --ink:#e8edf2; --ink-soft:#a7b3bf;
+  --marker:#8a7420; --blue:#7fb2ec; --orange:#f0a35a; --good:#6cc98a; --bad:#f08a76; --line:#3a4753;
+  --card:#222b34; --shade:rgba(0,0,0,.35); --floor:#232c35; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.5;
+}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--hand);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2.1rem,6vw,3.2rem)}
+h2{font-size:1.7rem}
+h3{font-size:1.3rem}
+.hl{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 90%,transparent 90%);padding:0 .15em}
+.sub{color:var(--ink-soft);margin:.3rem 0 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:6px 10px 7px 12px/10px 6px 12px 7px;box-shadow:4px 5px 0 var(--shade);padding:22px}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:8px 12px 9px 13px/12px 8px 13px 9px;padding:.55em 1.1em;font-weight:700;box-shadow:2px 3px 0 var(--shade);transition:transform .08s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn:active{transform:translate(1px,1px);box-shadow:none}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.small{padding:.35em .8em;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Start */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;margin-bottom:22px}
+.hero svg{width:100%;height:auto}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+.labcard{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:22px;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.labcard svg{width:84px;height:60px}
+@media (max-width:620px){.labcard{grid-template-columns:1fr}}
+.setup{display:grid;gap:22px}
+.field-label{font-family:var(--hand);font-size:1.25rem;font-weight:700;margin-bottom:8px;display:block}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:.5em 1em;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--marker)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cat{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:10px;background:var(--card);text-align:left}
+.cat[aria-pressed="true"]{border-style:solid;border-color:var(--ink);background:color-mix(in srgb,var(--marker) 35%,var(--card))}
+.cat svg{flex:0 0 46px;width:46px;height:46px}
+.cat>span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.cat b{display:block;font-size:1rem;line-height:1.2}
+.cat small{color:var(--ink-soft);font-size:.82rem}
+.teamrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{width:5em;padding:.4em .5em;border:2px solid var(--ink);border-radius:8px;background:var(--card);font-weight:700;text-align:center}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.names input{width:100%;padding:.4em .6em;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:22px;height:22px;accent-color:var(--ink)}
+.hint{font-size:.9rem;color:var(--ink-soft)}
+
+/* Spiel */
+.topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.board{display:flex;gap:8px;flex-wrap:wrap}
+.team{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:.25em .8em .25em .35em;background:var(--card);font-weight:700}
+.team .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}
+.team .pts{font-variant-numeric:tabular-nums}
+.team.active{border-color:var(--ink);box-shadow:0 0 0 3px var(--marker)}
+.progress{font-family:var(--hand);font-size:1.15rem}
+.bar{height:8px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:4px;width:180px;max-width:100%}
+.bar i{display:block;height:100%;background:var(--ink)}
+.qhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.qhead>svg{flex:0 0 56px;width:56px;height:56px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.turn{font-family:var(--hand);font-size:1.35rem;margin-bottom:10px}
+.turn .who{padding:0 .3em;border-radius:4px}
+.qtext{font-size:1.35rem;font-weight:700;margin:4px 0 0;line-height:1.35}
+.qimg{margin:14px 0 0;border:2px dashed var(--line);border-radius:10px;padding:10px;background:var(--card);max-width:420px}
+.qimg svg{width:100%;height:auto;display:block}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--ink);border-radius:10px;padding:.7em .9em;background:var(--card);font-size:1.08rem}
+.opt .k{font-family:var(--hand);font-weight:700;font-size:1.2rem;min-width:1.3em}
+.opt:hover:not(:disabled){background:color-mix(in srgb,var(--marker) 30%,var(--card))}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card));text-decoration:line-through}
+.opt:disabled{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{justify-content:center;font-size:1.3rem;font-weight:700}
+.steal{margin-top:14px;border:2px dashed var(--bad);border-radius:10px;padding:10px 14px;font-weight:700}
+.fb{margin-top:16px;border-left:6px solid var(--ink);padding:10px 14px;background:color-mix(in srgb,var(--paper) 70%,var(--card));border-radius:4px}
+.fb.ok{border-color:var(--good)} .fb.no{border-color:var(--bad)}
+.fb h3{margin-bottom:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+.order-pool,.order-ans{display:grid;gap:8px;margin-top:12px}
+.order-ans{border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:60px}
+.chip{border:2px solid var(--ink);border-radius:10px;padding:.55em .8em;background:var(--card);text-align:left;font-size:1.02rem;display:flex;gap:10px}
+.chip .n{font-family:var(--hand);font-weight:700;min-width:1.4em}
+.chip.right{border-color:var(--good)} .chip.wrong{border-color:var(--bad)}
+.lbl{font-family:var(--hand);font-size:1.1rem;margin-top:14px}
+.gap{line-height:2.4;font-size:1.15rem;margin-top:12px}
+.gap select{border:2px solid var(--ink);border-radius:8px;padding:.15em .3em;background:var(--card);font-size:1rem;max-width:100%}
+.gap select.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.gap select.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.solution{font-weight:700;color:var(--good)}
+.rank{display:grid;gap:10px;margin:16px 0}
+.rank li{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:10px;padding:.6em 1em;background:var(--card);font-size:1.15rem}
+.rank .place{font-family:var(--hand);font-size:1.6rem;font-weight:700;min-width:2em}
+.rank .pts{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.rank li:first-child{box-shadow:0 0 0 4px var(--marker)}
+ol.rank{list-style:none;padding:0}
+.wronglist{padding-left:1.2em}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(15,20,25,.55);display:flex;align-items:flex-start;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));overflow:auto;z-index:20}
+.modal .sheet{max-width:880px;width:100%}
+.cheat{display:grid;gap:20px}
+.cheat section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;border-top:2px dashed var(--line);padding-top:16px}
+.cheat section:first-child{border-top:0;padding-top:0}
+@media (max-width:680px){.cheat section{grid-template-columns:1fr}}
+.cheat svg{width:100%;height:auto}
+.cheat ul,.cheat ol{margin:.4rem 0 0;padding-left:1.1em}
+.cheat li{margin:.2rem 0}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.symgrid figure{margin:0;border:2px dashed var(--line);border-radius:8px;padding:6px;text-align:center}
+.symgrid figcaption{font-size:.85rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border:1.5px solid var(--ink);padding:4px 8px;text-align:left}
+.tbl th{background:color-mix(in srgb,var(--marker) 40%,var(--card))}
+.tblwrap{overflow-x:auto}
+
+/* Labor */
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){.labgrid{grid-template-columns:1fr}}
+.stage{position:relative;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--floor);aspect-ratio:16/11;max-width:100%}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .overlay{position:absolute;left:10px;bottom:8px;font-size:.8rem;color:var(--ink-soft);background:color-mix(in srgb,var(--card) 80%,transparent);padding:2px 8px;border-radius:6px;pointer-events:none}
+.stage .views{position:absolute;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.stage .views button{border:2px solid var(--ink);background:var(--card);border-radius:8px;padding:.15em .6em;font-size:.82rem;font-weight:700}
+.stage .counter{position:absolute;left:10px;top:8px;font-family:var(--hand);font-weight:700;font-size:1.1rem;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:0 .5em}
+.pult{display:grid;gap:14px}
+.pult .box{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px}
+.pult h3{font-size:1.15rem;margin-bottom:6px}
+.pult .seg button{padding:.3em .7em;font-size:.9rem}
+.tasters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.taster{border:3px solid var(--ink);border-radius:14px;padding:.7em .4em;font-weight:700;font-size:1.05rem;background:var(--card);user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 5px 0 var(--ink);transition:transform .05s,box-shadow .05s}
+.taster small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-soft)}
+.taster.on{transform:translateY(4px);box-shadow:0 1px 0 var(--ink);background:color-mix(in srgb,var(--blue) 30%,var(--card))}
+.taster:disabled{opacity:.35;cursor:not-allowed}
+.status{font-size:.95rem;display:grid;gap:4px}
+.status b{font-family:var(--hand);font-size:1.05rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;margin-top:6px}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.explain{font-size:.98rem;border-left:6px solid var(--blue);padding:8px 12px;background:var(--card);border-radius:4px}
+.pult svg{width:100%;height:auto;display:block}
+input[type=range]{width:100%;accent-color:var(--ink)}
+
+/* Sketch */
+.sk{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sk-thin{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.sk-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round}
+.fill-blue{fill:var(--blue);opacity:.18}
+.fill-ink{fill:var(--ink)}
+.fill-card{fill:var(--card)}
+.fill-marker{fill:var(--marker)}
+.sk-text{font-family:var(--hand);font-size:15px;fill:var(--ink);font-weight:700}
+.sk-text.blue{fill:var(--blue)}
+.sym{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sym-t{font-family:var(--body);font-size:12px;fill:var(--ink);font-weight:700}
+.act-box{fill:var(--marker);opacity:.75}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="sk-thin"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="fill-ink"/></marker>
+  </defs>
+</svg>
+
+<div class="wrap" id="app" lang="de"></div>
+
+<div class="wrap" id="lab" lang="de" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <div><span class="tag">Steuerungstechnik · 3D-Modell</span><h1 style="font-size:clamp(1.8rem,5vw,2.6rem)"><span class="hl">Pneumatik</span>-Labor</h1></div>
+    <button class="btn" id="labBack">← Zurück</button>
+  </div>
+  <div class="labgrid">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv" aria-label="3D-Modell: Wegeventil mit Kolbenschieber, Pneumatikzylinder und Schläuchen"></canvas>
+        <div class="counter" id="counter">Steine geschoben: 0</div>
+        <div class="views"><button data-view="iso">Schräg</button><button data-view="front">Vorne</button><button data-view="top">Oben</button><button data-view="valve">Ventil nah</button></div>
+        <div class="overlay">Ziehen = drehen · Mausrad/Pinch = zoomen</div>
+      </div>
+      <div class="legend"><span><i style="background:#2d6cb5"></i>Druckluft</span><span><i style="background:#e08a2a"></i>Abluft</span><span><i style="background:#9aa3ab"></i>drucklos</span></div>
+      <div class="explain" id="explain" style="margin-top:12px"></div>
+    </div>
+    <div class="pult">
+      <div class="box">
+        <h3>Zylinder & Ventil</h3>
+        <div class="seg" id="segCyl">
+          <button data-cyl="dw">doppeltwirkend · 5/2</button>
+          <button data-cyl="ew">einfachwirkend · 3/2</button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Ansteuerung</h3>
+        <div class="seg" id="segLogic">
+          <button data-logic="direkt">1 Taster</button>
+          <button data-logic="und">UND</button>
+          <button data-logic="oder">ODER</button>
+          <button data-logic="speicher">Speicher S/R</button>
+        </div>
+        <div id="logicSvg" style="margin-top:10px"></div>
+      </div>
+      <div class="box">
+        <h3>Taster</h3>
+        <div class="tasters">
+          <button class="taster" id="t1">SJ1<small id="t1s">gedrückt halten</small></button>
+          <button class="taster" id="t2">SJ2<small id="t2s">gedrückt halten</small></button>
+        </div>
+        <label class="check" style="margin-top:10px;font-size:.92rem"><input type="checkbox" id="latch"> Taster rasten ein (für Maus: zweimal klicken)</label>
+        <p class="hint" style="margin:.4rem 0 0">Tastatur: <b>1</b> und <b>2</b> gedrückt halten.</p>
+      </div>
+      <div class="box">
+        <h3>Schaltzeichen −QM1</h3>
+        <div id="valveSym"></div>
+        <div class="status" id="status" style="margin-top:8px"></div>
+      </div>
+      <div class="box">
+        <h3>Drosselrückschlagventil</h3>
+        <label for="speed" class="hint">Abluft drosseln: links stark gedrosselt (langsam), rechts offen (schnell)</label>
+        <input type="range" id="speed" min="1" max="10" value="5">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="cheatModal" hidden>
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <h2><span class="hl">Spickzettel</span> Pneumatik</h2>
+      <button class="btn small" id="cheatClose">Schließen</button>
+    </div>
+    <div class="cheat" id="cheatBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="sheet" style="max-width:440px">
+    <h2 id="confirmTitle">Spiel beenden?</h2>
+    <p id="confirmText">Der aktuelle Punktestand geht verloren.</p>
+    <div class="actions"><button class="btn" id="confirmNo">Abbrechen</button><button class="btn primary" id="confirmYes">Ja</button></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Schaltzeichen (nach DIN ISO 1219, vereinfacht)
+   ========================================================= */
+const svgWrap = (inner,vb='0 0 200 120',label='Schaltzeichen')=>`<svg viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
+const btnL = x=>`<path class="sym" d="M${x} 60 L${x-12} 60 M${x-12} 50 L${x-12} 70 M${x-12} 50 Q${x-22} 60 ${x-12} 70"/>`;
+const springR = x=>`<path class="sym" d="M${x} 60 L${x+5} 50 L${x+10} 70 L${x+15} 50 L${x+20} 70 L${x+25} 60"/>`;
+const pilotL = x=>`<path class="sym" d="M${x} 60 L${x-8} 60" style="stroke-dasharray:3 3"/><path class="sym" d="M${x-8} 52 L${x-8} 68 L${x-20} 60 Z"/><text class="sym-t" x="${x-26}" y="48">14</text>`;
+const pilotR = x=>`<path class="sym" d="M${x} 60 L${x+8} 60" style="stroke-dasharray:3 3"/><path class="sym" d="M${x+8} 52 L${x+8} 68 L${x+20} 60 Z"/><text class="sym-t" x="${x+14}" y="48">12</text>`;
+const SYM = {
+  dw: ()=>svgWrap(`<rect class="sym" x="20" y="40" width="120" height="40"/><path class="sym" d="M60 40 L60 80"/><rect class="sym fill-card" x="60" y="55" width="120" height="10" style="fill:var(--card)"/><path class="sym" d="M32 80 L32 96 M128 80 L128 96"/>`,'0 0 200 110','Doppeltwirkender Zylinder'),
+  ew: ()=>svgWrap(`<rect class="sym" x="20" y="40" width="120" height="40"/><path class="sym" d="M60 40 L60 80"/><path class="sym" d="M64 60 L72 44 L82 76 L92 44 L102 76 L112 44 L122 76 L132 44 L138 52" /><rect class="sym" x="60" y="56" width="120" height="8" style="fill:var(--card)"/><path class="sym" d="M32 80 L32 96"/>`,'0 0 200 110','Einfachwirkender Zylinder mit Federrückstellung'),
+  v32: (act=null,mode='button')=>svgWrap(`
+    ${act==='a'?'<rect class="act-box" x="50" y="30" width="60" height="60"/>':''}${act==='b'?'<rect class="act-box" x="110" y="30" width="60" height="60"/>':''}
+    <rect class="sym" x="50" y="30" width="60" height="60"/><rect class="sym" x="110" y="30" width="60" height="60"/>
+    <path class="sym" d="M130 32 L150 86" marker-end="url(#ah)"/><path class="sym" d="M130 90 L130 77 M123 77 L137 77"/>
+    <path class="sym" d="M70 88 L70 34" marker-end="url(#ah)"/><path class="sym" d="M90 90 L90 77 M83 77 L97 77"/>
+    <path class="sym" d="M130 90 L130 104 M150 90 L150 104 M130 30 L130 16"/>
+    <text class="sym-t" x="122" y="116">1</text><text class="sym-t" x="146" y="116">3</text><text class="sym-t" x="136" y="16">2</text>
+    ${btnL(50)}${springR(170)}`,'0 0 210 120','3/2-Wegeventil mit Druckknopf und Federrückstellung'),
+  v52: (act=null,mode='button')=>svgWrap(`
+    ${act==='a'?'<rect class="act-box" x="40" y="30" width="60" height="60"/>':''}${act==='b'?'<rect class="act-box" x="100" y="30" width="60" height="60"/>':''}
+    <rect class="sym" x="40" y="30" width="60" height="60"/><rect class="sym" x="100" y="30" width="60" height="60"/>
+    <path class="sym" d="M130 88 L144 34" marker-end="url(#ah)"/><path class="sym" d="M115 32 L110 86" marker-end="url(#ah)"/>
+    <path class="sym" d="M70 88 L56 34" marker-end="url(#ah)"/><path class="sym" d="M85 32 L90 86" marker-end="url(#ah)"/>
+    <path class="sym" d="M110 90 L110 104 M130 90 L130 104 M150 90 L150 104 M115 30 L115 16 M145 30 L145 16"/>
+    <text class="sym-t" x="106" y="116">5</text><text class="sym-t" x="126" y="116">1</text><text class="sym-t" x="146" y="116">3</text>
+    <text class="sym-t" x="121" y="16">4</text><text class="sym-t" x="151" y="16">2</text>
+    ${mode==='pilot'?pilotL(40)+pilotR(160):btnL(40)+springR(160)}`,'0 0 200 120','5/2-Wegeventil'),
+  drossel: ()=>svgWrap(`<path class="sym" d="M20 60 L180 60"/><path class="sym" d="M80 46 Q100 58 120 46 M80 74 Q100 62 120 74"/><path class="sym" d="M78 90 L122 30" marker-end="url(#ah)"/>`,'0 0 200 120','Drosselventil, verstellbar'),
+  rueck: ()=>svgWrap(`<path class="sym" d="M20 60 L82 60"/><circle class="sym" cx="94" cy="60" r="11"/><path class="sym" d="M100 44 L118 60 L100 76 M118 60 L180 60"/>`,'0 0 200 120','Rückschlagventil'),
+  kompr: ()=>svgWrap(`<circle class="sym" cx="100" cy="66" r="32"/><path class="sym" d="M100 36 L89 52 L111 52 Z"/><path class="sym" d="M100 34 L100 10"/>`,'0 0 200 110','Kompressor'),
+  drrue: ()=>svgWrap(`<rect class="sym" x="40" y="14" width="120" height="96" style="stroke-dasharray:6 5"/><path class="sym" d="M10 62 L60 62 M140 62 L190 62 M60 34 L60 90 M140 34 L140 90 M60 34 L140 34 M60 90 L82 90"/><path class="sym" d="M84 22 Q100 32 116 22 M84 46 Q100 36 116 46"/><path class="sym" d="M86 52 L114 16" marker-end="url(#ah)"/><circle class="sym" cx="92" cy="90" r="9"/><path class="sym" d="M98 77 L114 90 L98 103 M114 90 L140 90"/>`,'0 0 200 124','Drosselrückschlagventil'),
+  und: ()=>svgWrap(`<rect class="sym" x="70" y="25" width="60" height="70"/><text x="100" y="68" text-anchor="middle" style="font:700 26px var(--body);fill:var(--ink)">&amp;</text><path class="sym" d="M20 42 L70 42 M20 78 L70 78 M130 60 L180 60"/>`,'0 0 200 120','Logikzeichen UND'),
+  oder: ()=>svgWrap(`<rect class="sym" x="70" y="25" width="60" height="70"/><text x="100" y="68" text-anchor="middle" style="font:700 24px var(--body);fill:var(--ink)">≥1</text><path class="sym" d="M20 42 L70 42 M20 78 L70 78 M130 60 L180 60"/>`,'0 0 200 120','Logikzeichen ODER')
+};
+
+/* Sketchnote-Icons */
+const ICON = {
+  GR:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><circle class="sk" cx="20" cy="28" r="14"/><path class="sk" d="M20 16 L14 24 L26 24 Z"/><path class="sk-blue" d="M34 28 L48 28" marker-end="url(#arr)"/></g></svg>`,
+  WV:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><rect class="sk" x="4" y="14" width="20" height="22"/><rect class="sk" x="24" y="14" width="20" height="22"/><path class="sk-thin" d="M12 34 L12 18 M32 18 L40 34"/></g></svg>`,
+  ZY:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><rect class="sk" x="3" y="16" width="30" height="18"/><path class="sk" d="M14 16 L14 34 M14 25 L47 25"/></g></svg>`,
+  LO:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><rect class="sk" x="16" y="8" width="20" height="34"/><text x="26" y="31" text-anchor="middle" style="font:700 13px var(--body);fill:var(--ink)">&amp;</text><path class="sk" d="M2 16 L16 16 M2 34 L16 34 M36 25 L48 25"/></g></svg>`,
+  SZ:`<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M4 25 L46 25"/><path class="sk" d="M18 16 Q25 23 32 16 M18 34 Q25 27 32 34"/><path class="sk-thin" d="M16 40 L34 10"/></g></svg>`
+};
+
+/* =========================================================
+   Fragenpool
+   ========================================================= */
+const CATS = [
+ {id:'GR',name:'Grundlagen & Regelung',info:'Pneumatik, Druckluft, Steuerung/Regelung'},
+ {id:'WV',name:'Wegeventile',info:'3/2, 5/2, Anschlüsse 1–14'},
+ {id:'ZY',name:'Zylinder & Drossel',info:'einfach-/doppeltwirkend, Drosselrückschlag'},
+ {id:'LO',name:'Logik & Speicher',info:'UND, ODER, Setzen/Rücksetzen'},
+ {id:'SZ',name:'Schaltzeichen',info:'Symbole erkennen'}
+];
+const Q = [
+// --- Grundlagen
+{c:'GR',t:'mc',q:'Was versteht man unter Pneumatik?',o:['Die Technik, bei der Druckluft zur Übertragung von Energie genutzt wird','Die Technik, bei der Öl unter Druck Energie überträgt','Die Technik, bei der nur elektrischer Strom Maschinen antreibt','Die Lehre von der Wasserkraft'],a:0,e:'Pneumatik = Energieübertragung mit Druckluft. (Mit Öl = Hydraulik.)'},
+{c:'GR',t:'mc',q:'Welches Medium wird in der Pneumatik verwendet?',o:['Hydrauliköl','Wasser','Druckluft','Dampf'],a:2,e:'Das Arbeitsmedium der Pneumatik ist Druckluft.'},
+{c:'GR',t:'mc',q:'Welche Aufgabe hat ein Ventil in einer pneumatischen Anlage?',o:['Es erzeugt die Druckluft.','Es steuert oder regelt den Luftstrom.','Es bewegt die Last.','Es speichert die Druckluft.'],a:1,e:'Ventile steuern oder regeln den Luftstrom (Richtung, Druck, Menge). Druckluft erzeugt der Kompressor, die Last bewegt der Zylinder.'},
+{c:'GR',t:'mc',q:'Wozu dient ein Schaltplan in der Pneumatik?',o:['Er zeigt den Aufbau und die Funktion einer pneumatischen Anlage.','Er zeigt die Preise der Bauteile.','Er zeigt nur die Maße des Zylinders.','Er ersetzt die Betriebsanweisung.'],a:0,e:'Der Schaltplan zeigt mit Schaltzeichen, wie die Anlage aufgebaut ist und wie sie funktioniert.'},
+{c:'GR',t:'mc',q:'Was ist der wesentliche Unterschied zwischen einer Steuerung und einer Regelung?',o:['Bei der Steuerung wird die Ausgangsgröße gemessen und mit der Führungsgröße verglichen.','Bei der Regelung wirkt die Ausgangsgröße nicht auf den Eingang zurück.','Bei der Steuerung gibt es einen geschlossenen Wirkungskreis.','Bei der Regelung wird die Ausgangsgröße kontinuierlich gemessen und zurückgeführt.','Steuerung und Regelung sind identische Begriffe.'],a:3,keep:true,e:'Regelung = geschlossener Regelkreis: Der Istwert wird ständig gemessen, mit dem Sollwert verglichen und nachgeregelt. Steuerung = offener Wirkungsablauf ohne Rückführung.'},
+{c:'GR',t:'tf',q:'Bei einer Regelung gibt es einen geschlossenen Wirkungskreis.',a:true,e:'Richtig. Die gemessene Größe wird zurückgeführt (Regelkreis).'},
+{c:'GR',t:'tf',q:'Bei einer Steuerung wird die Ausgangsgröße gemessen und zurückgeführt.',a:false,e:'Falsch. Das ist eine Regelung. Die Steuerung hat einen offenen Wirkungsablauf.'},
+{c:'GR',t:'mc',q:'Welches Bauteil erzeugt die Druckluft?',o:['Der Zylinder','Das Wegeventil','Der Kompressor','Der Schalldämpfer'],a:2,e:'Der Kompressor verdichtet die Umgebungsluft zu Druckluft.'},
+{c:'GR',t:'mc',q:'Welche Aufgabe hat die Wartungseinheit?',o:['Sie bereitet die Druckluft auf: filtern, Druck einstellen, evtl. ölen.','Sie zählt die Zylinderhübe.','Sie dämpft den Lärm der Abluft.','Sie schaltet den Zylinder ein und aus.'],a:0,e:'Wartungseinheit = Filter (mit Wasserabscheider), Druckregelventil mit Manometer, evtl. Öler.'},
+{c:'GR',t:'open',q:'Erkläre den Unterschied zwischen Steuerung und Regelung. Nenne für die Regelung ein Beispiel.',s:'Steuerung: offener Wirkungsablauf, es wird nicht gemessen, ob das Ergebnis stimmt (z. B. Taster drücken → Zylinder fährt aus). Regelung: geschlossener Regelkreis – der Istwert wird ständig gemessen, mit dem Sollwert verglichen und bei Abweichung nachgestellt (z. B. Druckregelventil hält den Druck konstant).'},
+// --- Wegeventile
+{c:'WV',t:'mc',q:'Was ist die Aufgabe eines 5/2-Wegeventils?',o:['Es erzeugt Druckluft für den Zylinder.','Es steuert die Bewegungsrichtung eines doppeltwirkenden Zylinders.','Es misst den Druck im Zylinder.','Es drosselt die Abluft.'],a:1,e:'Das 5/2-Wegeventil steuert, ob der doppeltwirkende Zylinder aus- oder einfährt. 5 Anschlüsse, 2 Schaltstellungen.'},
+{c:'WV',t:'mc',q:'Was bedeutet die Bezeichnung 3/2-Wegeventil?',o:['3 Schaltstellungen und 2 Anschlüsse','3 Anschlüsse und 2 Schaltstellungen','3 bar Druck und 2 Zylinder','3 Taster und 2 Ausgänge'],a:1,e:'Erste Zahl = Anzahl der Anschlüsse, zweite Zahl = Anzahl der Schaltstellungen.'},
+{c:'WV',t:'mc',q:'Woran erkennt man im Schaltzeichen die Anzahl der Schaltstellungen?',o:['An der Anzahl der Pfeile','An der Anzahl der Rechtecke (Kästchen)','An der Länge der Leitungen','An der Anzahl der Zahlen'],a:1,e:'Anzahl der Rechtecke = Anzahl der Schaltstellungen.'},
+{c:'WV',t:'mc',q:'Was bedeutet Anschluss 1 an einem Wegeventil?',o:['Entlüftung','Arbeitsanschluss','Zufluss / Druckanschluss (P)','Steueranschluss'],a:2,e:'1 = Zufluss, Druckluftversorgung (früher P).'},
+{c:'WV',t:'mc',q:'Wofür stehen die Anschlüsse 2 und 4?',o:['Arbeitsanschlüsse zum Zylinder (B und A)','Entlüftung (R und S)','Steueranschlüsse','Druckluftversorgung'],a:0,e:'2 und 4 = Arbeitsanschlüsse, sie führen zum Zylinder (früher B und A).'},
+{c:'WV',t:'mc',q:'Wofür stehen die Anschlüsse 3 und 5?',o:['Arbeitsanschlüsse','Entlüftung / Abluft (S und R)','Druckluftversorgung','Leckölanschluss'],a:1,e:'3 und 5 = Entlüftung, dort strömt die Abluft (meist über Schalldämpfer) ins Freie.'},
+{c:'WV',t:'mc',q:'Wofür stehen die Anschlüsse 12 und 14?',o:['Arbeitsanschlüsse','Entlüftung','Steueranschlüsse','Druckmessanschlüsse'],a:2,e:'12 und 14 = Steueranschlüsse. Die Zahl sagt, welche Anschlüsse verbunden werden: 14 → 1 mit 4, 12 → 1 mit 2.'},
+{c:'WV',t:'mc',q:'Ein Impuls am Steueranschluss 12 bewirkt eine Verbindung von …',o:['1 und 4','1 und 2','2 und 3','4 und 5'],a:1,e:'12 = „1 wird mit 2 verbunden“. 14 = „1 wird mit 4 verbunden“.'},
+{c:'WV',t:'tf',q:'Ein 3/2-Wegeventil hat drei Schaltstellungen.',a:false,e:'Falsch. Es hat 3 Anschlüsse und 2 Schaltstellungen.'},
+{c:'WV',t:'tf',q:'Bei einem 5/2-Wegeventil verbindet der Kolbenschieber je nach Stellung Anschluss 1 mit 2 oder mit 4.',a:true,e:'Richtig. Der Schieber verschiebt sich und gibt jeweils einen Weg frei. Im 3D-Labor kannst du das sehen.'},
+{c:'WV',t:'gap',q:'Ergänze die Anschlussbezeichnungen (DIN ISO 5599).',parts:['Anschluss 1 = ',0,' · Anschlüsse 2 und 4 = ',1,' · Anschlüsse 3 und 5 = ',2,' · Anschlüsse 12 und 14 = ',3,'.'],ans:['Druckluftversorgung','Arbeitsanschlüsse','Entlüftung','Steueranschlüsse'],bank:['Druckluftversorgung','Arbeitsanschlüsse','Entlüftung','Steueranschlüsse','Schalldämpfer','Kompressor'],e:'1 = Versorgung (P) · 2/4 = Arbeit (B/A) · 3/5 = Entlüftung (S/R) · 12/14 = Steuerung.'},
+{c:'WV',t:'order',q:'Bringe die Bauteile in die Reihenfolge, in der die Druckluft durch die Anlage strömt.',steps:['Kompressor','Wartungseinheit','5/2-Wegeventil','Drosselrückschlagventil','Zylinder'],e:'Erzeugen → aufbereiten → steuern → Geschwindigkeit einstellen → arbeiten.'},
+{c:'WV',t:'open',q:'Was bedeuten die Anschlüsse 1, 2, 3, 4 und 5 an einem 5/2-Wegeventil?',s:'1 = Druckluftversorgung (P). 2 und 4 = Arbeitsanschlüsse zum Zylinder (B und A). 3 und 5 = Abluftanschlüsse / Entlüftung (S und R).'},
+// --- Zylinder
+{c:'ZY',t:'mc',q:'Wie arbeitet ein einfachwirkender Zylinder?',o:['Er wird in beide Richtungen mit Druckluft bewegt.','Er wird nur in eine Richtung mit Druckluft bewegt und durch eine Feder oder äußere Kraft zurückgestellt.','Er arbeitet ganz ohne Druckluft.','Er braucht immer ein 5/2-Wegeventil.'],a:1,e:'Einfachwirkend: eine Richtung mit Druckluft, zurück durch Feder oder äußere Kraft.'},
+{c:'ZY',t:'mc',q:'Wie arbeitet ein doppeltwirkender Zylinder?',o:['Er wird in beide Richtungen mit Druckluft bewegt.','Er fährt durch eine Feder aus.','Er fährt nur durch die Schwerkraft ein.','Er hat nur einen Anschluss.'],a:0,e:'Doppeltwirkend: Ausfahren UND Einfahren mit Druckluft – er hat zwei Anschlüsse.'},
+{c:'ZY',t:'mc',q:'Welches Wegeventil steuert typischerweise einen doppeltwirkenden Zylinder?',o:['3/2-Wegeventil','2/2-Wegeventil','5/2-Wegeventil','Rückschlagventil'],a:2,e:'Der doppeltwirkende Zylinder braucht zwei Arbeitsanschlüsse → 5/2-Wegeventil.'},
+{c:'ZY',t:'mc',q:'Welches Wegeventil reicht für einen einfachwirkenden Zylinder?',o:['3/2-Wegeventil','5/2-Wegeventil','5/3-Wegeventil','Zweidruckventil'],a:0,e:'Ein Arbeitsanschluss genügt → 3/2-Wegeventil (1 = Druck, 2 = Zylinder, 3 = Entlüftung).'},
+{c:'ZY',t:'tf',q:'Ein einfachwirkender Zylinder fährt meist durch eine eingebaute Feder zurück.',a:true,e:'Richtig. Die Feder (oder eine äußere Kraft) stellt den Kolben zurück.'},
+{c:'ZY',t:'mc',q:'Was macht ein Drosselrückschlagventil?',o:['Es drosselt den Luftstrom in beide Richtungen gleich.','Es drosselt den Luftstrom in einer Richtung und lässt ihn in der Gegenrichtung nahezu ungehindert durch.','Es sperrt den Luftstrom komplett.','Es erhöht den Druck.'],a:1,e:'Drossel und Rückschlagventil parallel: In einer Richtung muss die Luft durch die Drossel, in der anderen öffnet das Rückschlagventil.'},
+{c:'ZY',t:'mc',q:'Warum drosselt man beim Pneumatikzylinder häufig die Abluft?',o:['Damit der Kompressor weniger arbeitet','Damit die Bewegung gleichmäßiger wird und der Stick-Slip-Effekt vermindert wird','Damit der Zylinder mehr Kraft hat','Damit die Luft wärmer wird'],a:1,e:'Abluftdrosselung: Der Kolben ist zwischen zwei Luftpolstern „eingespannt“ → gleichmäßige Bewegung, weniger Ruckeln.'},
+{c:'ZY',t:'mc',q:'Was ist der Stick-Slip-Effekt?',o:['Ein ruckartiges Bewegen durch den Wechsel von Haften und Gleiten','Ein Leck im Schlauch','Das Einfrieren des Ventils','Das Überhitzen des Kompressors'],a:0,e:'Stick-Slip = „Haften-Gleiten“: Der Kolben bleibt kurz hängen und springt dann weiter → ruckelige Bewegung.'},
+{c:'ZY',t:'tf',q:'Ein Drosselrückschlagventil drosselt den Luftstrom in beide Richtungen gleich stark.',a:false,e:'Falsch. Nur in einer Richtung wird gedrosselt, in der Gegenrichtung strömt die Luft über das Rückschlagventil fast frei.'},
+{c:'ZY',t:'open',q:'Was ist der Unterschied zwischen einem einfachwirkenden und einem doppeltwirkenden Zylinder?',s:'Ein einfachwirkender Zylinder wird in der Regel nur in eine Richtung mit Druckluft bewegt und durch eine Feder oder äußere Kraft zurückgestellt. Ein doppeltwirkender Zylinder wird in beide Richtungen mit Druckluft bewegt.'},
+{c:'ZY',t:'open',q:'Warum verwendet man ein Drosselrückschlagventil vor dem Pneumatikzylinder?',s:'Es drosselt den Luftstrom in einer Richtung und lässt ihn in der Gegenrichtung nahezu ungehindert durch. So kann man die Geschwindigkeit einstellen. Häufig wird die Abluft gedrosselt, damit die Bewegung gleichmäßiger wird und der Stick-Slip-Effekt vermindert wird.'},
+// --- Logik
+{c:'LO',t:'mc',q:'Wann liefert eine UND-Verknüpfung das Signal 1?',o:['Wenn mindestens ein Eingang 1 ist','Nur wenn alle Eingänge 1 sind','Wenn alle Eingänge 0 sind','Immer'],a:1,e:'UND: Nur wenn ALLE Eingänge 1 sind, ist der Ausgang 1. Beispiel: SF1 = 1 und SF2 = 1 → MM1 = 1.'},
+{c:'LO',t:'mc',q:'Wann liefert eine ODER-Verknüpfung das Signal 1?',o:['Nur wenn alle Eingänge 1 sind','Wenn mindestens ein Eingang 1 ist','Nur wenn genau ein Eingang 0 ist','Nie'],a:1,e:'ODER: Es reicht, wenn mindestens EIN Eingang 1 ist.'},
+{c:'LO',t:'mc',q:'UND-Verknüpfung: SF1 = 1, SF2 = 0. Welches Signal hat der Ausgang?',o:['1','0'],a:1,keep:true,e:'Bei UND müssen beide Eingänge 1 sein. SF2 = 0 → Ausgang = 0.'},
+{c:'LO',t:'mc',q:'ODER-Verknüpfung: SF1 = 0, SF2 = 1. Welches Signal hat der Ausgang?',o:['1','0'],a:0,keep:true,e:'Bei ODER reicht ein Eingang mit 1 → Ausgang = 1.'},
+{c:'LO',t:'mc',q:'Ein Zylinder soll ausfahren, wenn Taster SJ1 ODER SJ2 gedrückt wird. Welche Logikverknüpfung brauchst du?',o:['UND-Verknüpfung (&)','ODER-Verknüpfung (≥1)','Speicher (S/R)','NICHT-Verknüpfung'],a:1,e:'ODER, Logikzeichen ≥1: Es genügt, wenn SJ1 oder SJ2 betätigt wird.'},
+{c:'LO',t:'mc',q:'Welches Logikzeichen steht für ODER?',o:['&','≥1','=1','S'],a:1,keep:true,e:'≥1 bedeutet: mindestens ein Eingang muss 1 sein → ODER.'},
+{c:'LO',t:'mc',q:'Welches Logikzeichen steht für UND?',o:['&','≥1','=1','R'],a:0,keep:true,e:'& steht für UND.'},
+{c:'LO',t:'mc',q:'Welches Ventil ist ein ODER-Glied?',o:['Zweidruckventil','Wechselventil','Drosselventil','Rückschlagventil'],a:1,e:'Das Wechselventil leitet das Signal von einem der beiden Eingänge zum Ausgang → ODER-Glied.'},
+{c:'LO',t:'mc',q:'Welches Ventil ist ein UND-Glied?',o:['Zweidruckventil','Wechselventil','Schnellentlüftungsventil','Drosselrückschlagventil'],a:0,e:'Das Zweidruckventil gibt nur ein Signal, wenn an beiden Eingängen Druck anliegt → UND-Glied.'},
+{c:'LO',t:'mc',q:'Für eine Zweihandbedienung (Schutz der Hände) verwendet man …',o:['ein Wechselventil','ein Zweidruckventil','ein Drosselventil','einen Schalldämpfer'],a:1,e:'Zweihandbedienung: Beide Taster müssen gedrückt sein → UND → Zweidruckventil.'},
+{c:'LO',t:'mc',q:'Was macht die Setzfunktion (S) bei einem Speicher?',o:['Sie setzt den gespeicherten Zustand auf 0.','Sie setzt den gespeicherten Zustand auf 1.','Sie löscht den Taster.','Sie misst den Druck.'],a:1,e:'S = Setzen → Zustand 1. R = Rücksetzen → Zustand 0.'},
+{c:'LO',t:'tf',q:'Bei einer Speichersteuerung fährt der Zylinder sofort wieder ein, wenn man den Taster loslässt.',a:false,e:'Falsch. Der Zustand bleibt gespeichert, bis das Gegensignal (Rücksetzen) kommt. Probier es im 3D-Labor mit „Speicher S/R“.'},
+{c:'LO',t:'gap',q:'Ergänze die Wertetabelle.',parts:['UND: SF1 = 1, SF2 = 1 → ',0,' · UND: SF1 = 1, SF2 = 0 → ',1,' · ODER: SF1 = 0, SF2 = 0 → ',2,' · ODER: SF1 = 1, SF2 = 0 → ',3],ans:['1','0','0','1'],bank:['0','1'],e:'UND braucht alle Einsen. ODER braucht mindestens eine Eins.'},
+{c:'LO',t:'open',q:'Was ist der Unterschied zwischen Setzfunktion und Rücksetzfunktion?',s:'Die Setzfunktion (S) setzt einen gespeicherten Zustand auf 1. Die Rücksetzfunktion (R) setzt ihn auf 0. Bei einer Speichersteuerung bleibt der Zustand auch nach Loslassen des Tasters erhalten, bis das Gegensignal kommt.'},
+{c:'LO',t:'open',q:'Was macht ein Wechselventil, was ein Zweidruckventil? Nenne je ein Einsatzbeispiel.',s:'Wechselventil (ODER-Glied): leitet das Signal von einem der beiden Eingänge zum Ausgang – z. B. Zylinder soll von zwei Stellen aus mit Taster SJ1 oder SJ2 ausfahren. Zweidruckventil (UND-Glied): gibt nur ein Signal, wenn an beiden Eingängen Druck anliegt – z. B. Zweihandbedienung.'},
+// --- Schaltzeichen
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.dw(),o:['Einfachwirkender Zylinder','Doppeltwirkender Zylinder','Schalldämpfer','Druckbehälter'],a:1,e:'Zwei Anschlüsse, keine Feder → doppeltwirkender Zylinder.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.ew(),o:['Doppeltwirkender Zylinder','Einfachwirkender Zylinder mit Federrückstellung','Drosselventil','Elektromotor'],a:1,e:'Ein Anschluss und eine Feder → einfachwirkender Zylinder.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.v32(),o:['3/2-Wegeventil mit Druckknopf und Federrückstellung','5/2-Wegeventil','2/2-Wegeventil','Zweidruckventil'],a:0,e:'2 Kästchen, 3 Anschlüsse (1, 2, 3), links Druckknopf, rechts Feder.'},
+{c:'SZ',t:'mc',q:'Wie viele Anschlüsse und Schaltstellungen hat dieses Ventil?',img:SYM.v52(),o:['3 Anschlüsse, 2 Schaltstellungen','5 Anschlüsse, 2 Schaltstellungen','2 Anschlüsse, 5 Schaltstellungen','5 Anschlüsse, 3 Schaltstellungen'],a:1,e:'Anschlüsse 1–5 und zwei Kästchen → 5/2-Wegeventil.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.drossel(),o:['Rückschlagventil','Drosselventil, verstellbar','Filter','Kompressor'],a:1,e:'Die Engstelle mit dem schrägen Pfeil (= verstellbar) ist ein einstellbares Drosselventil.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.rueck(),o:['Drosselventil','Rückschlagventil','Wechselventil','Manometer'],a:1,e:'Kugel und Ventilsitz → Rückschlagventil: lässt Luft nur in eine Richtung durch.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.kompr(),o:['Kompressor (Druckluft erzeugen)','Hydropumpe','Elektromotor','Schalldämpfer'],a:0,e:'Kreis mit offenem (nicht ausgefülltem) Dreieck = pneumatisch → Kompressor. Ausgefülltes Dreieck wäre hydraulisch.'},
+{c:'SZ',t:'mc',q:'Was zeigt dieses Schaltzeichen?',img:SYM.drrue(),o:['Zweidruckventil','Drosselrückschlagventil','Wartungseinheit','5/2-Wegeventil'],a:1,e:'Drossel und Rückschlagventil parallel in einem gestrichelten Rahmen → Drosselrückschlagventil.'},
+{c:'SZ',t:'mc',q:'Welche Verknüpfung zeigt dieses Logikzeichen?',img:SYM.oder(),o:['UND','ODER','NICHT','Speicher'],a:1,e:'≥1 = ODER.'},
+{c:'SZ',t:'tf',q:'Bei Schaltzeichen gilt: Ein offenes Dreieck steht für Pneumatik, ein ausgefülltes Dreieck für Hydraulik.',a:true,e:'Richtig. Offen = Druckluft (pneumatisch), ausgefüllt = Öl (hydraulisch).'}
+];
+const PTS = {mc:10, tf:10, order:20, gap:20, open:20};
+const TYPE_LABEL = {mc:'Auswahl',tf:'Richtig oder falsch?',order:'Reihenfolge',gap:'Lückentext',open:'Erklär-Aufgabe'};
+const COLORS = ['#e4572e','#2d6cb5','#2f8a4c','#f2b134','#8e5ac8','#17a2a8','#d6458f','#6b7a1f'];
+
+/* =========================================================
+   Quiz-Logik
+   ========================================================= */
+const S = {view:'start', mode:'team', teamCount:4, names:[], cats:CATS.map(c=>c.id), count:'all', shuffle:true, cheat:true,
+  queue:[], idx:0, teams:[], turn:0, hist:[], wrong:[], q:null};
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L = 'abcdefgh';
+function render(){ ({start:renderStart,play:renderPlay,end:renderEnd})[S.view](); }
+
+function heroSketch(){
+  return `<svg viewBox="0 0 360 200" role="img" aria-label="Skizze: Wegeventil steuert Zylinder"><g filter="url(#rough)">
+  <rect class="sk" x="150" y="30" width="190" height="60"/><path class="sk" d="M190 30 L190 90"/>
+  <rect class="sk" x="190" y="52" width="160" height="16" style="fill:var(--card)"/>
+  <rect class="sk" x="20" y="130" width="60" height="44"/><rect class="sk" x="80" y="130" width="60" height="44"/>
+  <path class="sk-thin" d="M40 172 L52 134 M100 134 L112 172"/>
+  <path class="sk-blue" d="M45 130 C45 100 160 110 160 92" marker-end="url(#arr)"/>
+  <path class="sk" d="M310 92 C310 120 120 110 120 130"/>
+  <path class="sk" d="M20 152 L6 152 M140 152 L150 146 L156 160 L162 146 L168 152"/>
+  </g>
+  <text class="sk-text blue" x="200" y="20">Kolben fährt aus</text>
+  <text class="sk-text" x="170" y="190">5/2-Wegeventil</text></svg>`;
+}
+
+function renderStart(){
+  const n = Q.filter(q=>S.cats.includes(q.c)).length;
+  while(S.names.length<S.teamCount) S.names.push('Team '+(S.names.length+1));
+  app.innerHTML = `
+  <div class="hero">
+    <div>
+      <span class="tag">Steuerungs- und Regelungstechnik · AM / VM</span>
+      <h1><span class="hl">Pneumatik</span>-Labor</h1>
+      <p class="sub">${Q.length} Prüfungsaufgaben zu Wegeventilen, Zylindern, Logik und Schaltzeichen – plus ein 3D-Modell zum Ausprobieren.</p>
+      <div class="row" style="margin-top:14px"><button class="btn small" id="openCheat">Spickzettel ansehen</button></div>
+    </div>
+    <div>${heroSketch()}</div>
+  </div>
+  <div class="sheet labcard">
+    <svg viewBox="0 0 84 60" aria-hidden="true"><g filter="url(#rough)"><path class="sk" d="M10 20 L42 6 L74 20 L74 44 L42 58 L10 44 Z M10 20 L42 34 L74 20 M42 34 L42 58"/></g></svg>
+    <div><h2 style="font-size:1.45rem">3D-Labor: Ventil & Zylinder live</h2><p class="hint" style="margin:.2rem 0 0">Taster drücken und zusehen, wie der Kolbenschieber im Ventil wandert und der Zylinder einen Stein schiebt. Mit UND, ODER, Speicher und Drossel.</p></div>
+    <button class="btn primary" id="openLab">Labor öffnen</button>
+  </div>
+  <div class="sheet setup">
+    <div>
+      <span class="field-label">1. Wer spielt?</span>
+      <div class="seg">
+        <button id="mTeam" aria-pressed="${S.mode==='team'}">Team-Wettkampf</button>
+        <button id="mSolo" aria-pressed="${S.mode==='solo'}">Einzeln / zu zweit üben</button>
+      </div>
+      ${S.mode==='team'?`
+      <div class="teamrow" style="margin-top:12px">
+        <label for="tc">Anzahl Teams (2–8):</label>
+        <button class="btn small" id="tMinus" aria-label="Ein Team weniger">−</button>
+        <input class="num" id="tc" type="number" min="2" max="8" value="${S.teamCount}">
+        <button class="btn small" id="tPlus" aria-label="Ein Team mehr">+</button>
+      </div>
+      <div class="names">${Array.from({length:S.teamCount},(_,i)=>`<label style="display:flex;gap:6px;align-items:center"><span style="flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:${COLORS[i]}"></span><input id="tn${i}" data-i="${i}" value="${esc(S.names[i])}" aria-label="Name Team ${i+1}"></label>`).join('')}</div>
+      <p class="hint">Die Teams sind abwechselnd dran. Bei einer falschen Auswahl-Antwort darf das nächste Team klauen (halbe Punkte).</p>`
+      :`<p class="hint" style="margin-top:10px">Am Ende siehst du deine Fehler und kannst sie gezielt wiederholen.</p>`}
+    </div>
+    <div>
+      <span class="field-label">2. Welche Themen?</span>
+      <div class="cats">${CATS.map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${ICON[c.id]}<span><b>${c.name}</b><small>${c.info} · ${Q.filter(q=>q.c===c.id).length} Aufg.</small></span></button>`).join('')}</div>
+    </div>
+    <div>
+      <span class="field-label">3. Wie viele Aufgaben?</span>
+      <div class="seg">${[['10','10'],['20','20'],['all','Alle ('+n+')']].map(([v,l])=>`<button data-n="${v}" aria-pressed="${S.count===v}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="row" style="gap:22px">
+      <label class="check"><input type="checkbox" id="shuf" ${S.shuffle?'checked':''}> Aufgaben mischen</label>
+      <label class="check"><input type="checkbox" id="cheatOk" ${S.cheat?'checked':''}> Spickzettel im Spiel erlauben</label>
+    </div>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" id="go" ${n===0?'disabled':''}>Los geht's →</button></div>
+  </div>`;
+  $('#openCheat').onclick=openCheat;
+  $('#openLab').onclick=openLab;
+  $('#mTeam').onclick=()=>{S.mode='team';render()};
+  $('#mSolo').onclick=()=>{S.mode='solo';render()};
+  if(S.mode==='team'){
+    const setTc=v=>{S.teamCount=Math.max(2,Math.min(8,v||2));render()};
+    $('#tMinus').onclick=()=>setTc(S.teamCount-1);
+    $('#tPlus').onclick=()=>setTc(S.teamCount+1);
+    $('#tc').onchange=e=>setTc(parseInt(e.target.value,10));
+    app.querySelectorAll('.names input').forEach(inp=>inp.oninput=e=>{S.names[+e.target.dataset.i]=e.target.value});
+  }
+  app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const c=b.dataset.c;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];render()});
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.count=b.dataset.n;render()});
+  $('#shuf').onchange=e=>S.shuffle=e.target.checked;
+  $('#cheatOk').onchange=e=>S.cheat=e.target.checked;
+  $('#go').onclick=()=>startGame();
+}
+
+function startGame(list){
+  let pool = list || Q.filter(q=>S.cats.includes(q.c));
+  if(!list){
+    if(S.shuffle) pool=shuf(pool); else pool=CATS.flatMap(c=>pool.filter(q=>q.c===c.id));
+    if(S.count!=='all') pool=pool.slice(0,+S.count);
+  }
+  S.queue=pool; S.idx=0; S.turn=0; S.hist=[]; S.wrong=[];
+  S.teams = S.mode==='team'
+    ? Array.from({length:S.teamCount},(_,i)=>({name:(S.names[i]||'').trim()||('Team '+(i+1)),color:COLORS[i],score:0}))
+    : [{name:'Du',color:COLORS[1],score:0}];
+  S.view='play'; newQ(); render(); window.scrollTo(0,0);
+}
+function newQ(){
+  const q=S.queue[S.idx];
+  S.q={phase:'ask',picked:[],steal:false,stealTeam:null,result:null,stealOk:false,
+       order:q.t==='order'?shuf(q.steps.map((_,i)=>i)):null, ans:[], gaps:q.t==='gap'?q.ans.map(()=>''):null,
+       optOrder:q.t==='mc'?(q.keep?q.o.map((_,i)=>i):shuf(q.o.map((_,i)=>i))):null};
+  if(q.t==='order'){ while(S.q.order.every((v,i)=>v===i)) S.q.order=shuf(S.q.order); }
+}
+function award(t,p){ if(p<=0) return; S.teams[t].score+=p; S.hist.push({t,p}); }
+function stealPts(q){ return PTS[q.t]/2; }
+
+function renderPlay(){
+  const q=S.queue[S.idx], st=S.q, team=S.teams[S.turn];
+  const cat=CATS.find(c=>c.id===q.c);
+  const pct=Math.round(S.idx/S.queue.length*100);
+  const actTeam = st.steal? S.teams[st.stealTeam] : team;
+  let body='';
+  if(q.t==='mc'||q.t==='tf'){
+    const opts = q.t==='tf' ? [true,false] : st.optOrder;
+    const two = q.t==='tf' || q.o.length===2;
+    body=`<div class="opts ${two?'tf':''}">${opts.map((o,k)=>{
+      const isRight = o===q.a;
+      const label = q.t==='tf' ? (o?'Richtig':'Falsch') : q.o[o];
+      let cls='';
+      if(st.phase==='reveal'&&isRight) cls='right';
+      if(st.picked.includes(o)&&!isRight) cls='wrong';
+      const dis = st.phase==='reveal'||st.picked.includes(o);
+      return `<button class="opt ${cls}" data-o="${k}" ${dis?'disabled':''}>${!two?`<span class="k">${L[k]})</span>`:''}<span>${esc(label)}</span></button>`;
+    }).join('')}</div>
+    ${st.steal&&st.phase==='ask'?`<div class="steal">Leider falsch. Klau-Chance für <span style="color:${S.teams[st.stealTeam].color}">${esc(S.teams[st.stealTeam].name)}</span> – jetzt gibt es ${stealPts(q)} Punkte.</div>`:''}`;
+  }
+  if(q.t==='order'){
+    const done=st.phase==='reveal';
+    body=`<div class="lbl">Tippe die Schritte der Reihe nach an:</div>
+    <div class="order-pool">${st.order.filter(i=>!st.ans.includes(i)).map(i=>`<button class="chip" data-s="${i}" ${done?'disabled':''}><span>${esc(q.steps[i])}</span></button>`).join('')||'<span class="hint">Alle Schritte sind eingeordnet.</span>'}</div>
+    <div class="lbl">Eure Reihenfolge${done?'':' (antippen zum Entfernen)'}:</div>
+    <div class="order-ans">${st.ans.map((i,k)=>`<button class="chip ${done?(i===k?'right':'wrong'):''}" data-r="${k}" ${done?'disabled':''}><span class="n">${k+1}.</span><span>${esc(q.steps[i])}</span></button>`).join('')}</div>
+    ${done&&!st.result?`<div class="lbl">Richtige Reihenfolge:</div><ol>${q.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}`;
+  }
+  if(q.t==='gap'){
+    const done=st.phase==='reveal';
+    const bank=q.bank.slice().sort((a,b)=>a.localeCompare(b,'de'));
+    body=`<p class="gap">${q.parts.map(p=>typeof p==='number'
+      ? `<select id="g${p}" data-g="${p}" aria-label="Lücke ${p+1}" ${done?'disabled':''} class="${done?(st.gaps[p]===q.ans[p]?'right':'wrong'):''}"><option value="">– ${p+1} –</option>${bank.map(w=>`<option ${st.gaps[p]===w?'selected':''}>${esc(w)}</option>`).join('')}</select>${done&&st.gaps[p]!==q.ans[p]?` <span class="solution">→ ${esc(q.ans[p])}</span>`:''}`
+      : esc(p)).join('')}</p>`;
+  }
+  if(q.t==='open'){
+    body = st.phase==='ask'
+      ? `<p class="hint" style="margin-top:14px">${S.mode==='team'?'Das Team antwortet mündlich oder schreibt kurz auf.':'Antworte laut oder schreibe deine Antwort auf einen Zettel.'} Dann die Musterlösung aufdecken.</p>`
+      : `<div class="fb"><h3>Musterlösung</h3><p style="margin:0">${esc(q.s)}</p></div>
+         ${st.result===null?`<p class="lbl">Wie gut war die Antwort?</p><div class="row"><button class="btn" data-j="1">Richtig (${PTS.open})</button><button class="btn" data-j="0.5">Teilweise (${PTS.open/2})</button><button class="btn" data-j="0">Falsch (0)</button></div>`:''}`;
+  }
+  let fb='';
+  if(st.phase==='reveal' && q.t!=='open'){
+    const ok=st.result;
+    fb=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(st.stealOk?'Geklaut! ':'')+'Richtig!':'Nicht ganz.'}</h3><p style="margin:0">${esc(q.e)}</p></div>`;
+  }
+  const canNext = st.phase==='reveal' && (q.t!=='open' || st.result!==null);
+  let action='';
+  if(st.phase==='ask'){
+    if(q.t==='order') action=`<button class="btn" id="reset" ${st.ans.length?'':'disabled'}>Zurücksetzen</button><button class="btn primary" id="check" ${st.ans.length===q.steps.length?'':'disabled'}>Prüfen</button>`;
+    if(q.t==='gap') action=`<button class="btn primary" id="check" ${st.gaps.every(Boolean)?'':'disabled'}>Prüfen</button>`;
+    if(q.t==='open') action=`<button class="btn primary" id="reveal">Musterlösung aufdecken</button>`;
+  }
+  if(canNext) action=`<button class="btn primary" id="next">${S.idx+1<S.queue.length?'Nächste Aufgabe →':'Zur Auswertung →'}</button>`;
+
+  app.innerHTML=`
+  <div class="topbar">
+    <div class="board">${S.teams.map((t,i)=>`<span class="team ${S.mode==='team'&&i===(st.steal?st.stealTeam:S.turn)?'active':''}"><span class="dot" style="background:${t.color}"></span>${esc(t.name)} <span class="pts">${t.score}</span></span>`).join('')}</div>
+    <div class="progress">Aufgabe ${S.idx+1} / ${S.queue.length}<div class="bar"><i style="width:${pct}%"></i></div></div>
+  </div>
+  <div class="sheet">
+    ${S.mode==='team'?`<div class="turn">Dran: <span class="who" style="background:${actTeam.color};color:#fff">${esc(actTeam.name)}</span> <span class="hint">· ${st.steal?stealPts(q):PTS[q.t]} Punkte</span></div>`:''}
+    <div class="qhead">${ICON[q.c]}<div style="min-width:0;flex:1"><span class="tag">${cat.name} · ${TYPE_LABEL[q.t]}${S.mode==='solo'?' · '+PTS[q.t]+' P.':''}</span><p class="qtext">${esc(q.q)}</p>${q.img?`<div class="qimg">${q.img}</div>`:''}</div></div>
+    ${body}${fb}
+    <div class="actions">${action}</div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div class="row">${S.cheat?'<button class="btn small" id="openCheat">Spickzettel</button>':''}<button class="btn small" id="openLab">3D-Labor</button>
+    ${S.hist.length?'<button class="btn small" id="undo">Letzte Punkte zurücknehmen</button>':''}</div>
+    <button class="btn small" id="quit">Spiel beenden</button>
+  </div>`;
+  bindPlay(q);
+}
+function bindPlay(q){
+  const st=S.q;
+  if(S.cheat) $('#openCheat').onclick=openCheat;
+  $('#openLab').onclick=openLab;
+  if($('#undo')) $('#undo').onclick=()=>{const h=S.hist.pop(); if(h){S.teams[h.t].score-=h.p} render()};
+  $('#quit').onclick=()=>confirmBox('Spiel beenden?','Ihr kommt zur Startseite. Der Punktestand geht verloren.',()=>{S.view='start';render()});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.o; const o = q.t==='tf' ? [true,false][k] : st.optOrder[k];
+    const right = o===q.a;
+    st.picked.push(o);
+    const canSteal = q.t==='mc' && q.o.length>2 && S.mode==='team' && !st.steal && S.teams.length>1;
+    if(right){
+      if(st.steal){award(st.stealTeam,stealPts(q)); st.stealOk=true} else award(S.turn,PTS[q.t]);
+      st.result=true; st.phase='reveal';
+    } else if(canSteal){ st.steal=true; st.stealTeam=(S.turn+1)%S.teams.length; }
+    else { st.result=false; st.phase='reveal'; markWrong(q); }
+    render();
+  });
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st.ans.push(+b.dataset.s);render()});
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.ans.splice(+b.dataset.r,1);render()});
+  app.querySelectorAll('select[data-g]').forEach(s=>s.onchange=()=>{st.gaps[+s.dataset.g]=s.value;render()});
+  if($('#reset')) $('#reset').onclick=()=>{st.ans=[];render()};
+  if($('#check')) $('#check').onclick=()=>{
+    const ok = q.t==='order' ? st.ans.every((v,i)=>v===i) : st.gaps.every((g,i)=>g===q.ans[i]);
+    st.result=ok; st.phase='reveal'; if(ok) award(S.turn,PTS[q.t]); else markWrong(q); render();
+  };
+  if($('#reveal')) $('#reveal').onclick=()=>{st.phase='reveal';render()};
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const f=+b.dataset.j; st.result=f; award(S.turn,PTS.open*f); if(f<1) markWrong(q); render();});
+  if($('#next')) $('#next').onclick=()=>{
+    S.idx++;
+    if(S.idx>=S.queue.length){S.view='end'} else { S.turn=(S.turn+1)%S.teams.length; newQ(); }
+    render(); window.scrollTo(0,0);
+  };
+}
+function markWrong(q){ if(!S.wrong.includes(q)) S.wrong.push(q); }
+
+function renderEnd(){
+  const max = S.queue.reduce((s,q)=>s+PTS[q.t],0);
+  if(S.mode==='team'){
+    const r=S.teams.slice().sort((a,b)=>b.score-a.score);
+    let place=0,last=null;
+    app.innerHTML=`<div class="sheet"><span class="tag">Auswertung</span><h1><span class="hl">Endstand</span></h1>
+      <ol class="rank">${r.map((t,i)=>{if(t.score!==last){place=i+1;last=t.score}return `<li><span class="place">${place}.</span><span style="width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:${t.color}"></span>${esc(t.name)}<span class="pts">${t.score} P.</span></li>`}).join('')}</ol>
+      ${S.wrong.length?`<h3>Diese Aufgaben waren schwierig (${S.wrong.length}):</h3><ul class="wronglist">${S.wrong.map(q=>`<li>${esc(q.q)}</li>`).join('')}</ul>`:''}
+      <div class="actions">${S.wrong.length?'<button class="btn" id="again">Schwierige Aufgaben wiederholen</button>':''}<button class="btn primary" id="restart">Neues Spiel</button></div></div>`;
+  } else {
+    const sc=S.teams[0].score, p=Math.round(sc/max*100);
+    app.innerHTML=`<div class="sheet"><span class="tag">Auswertung</span><h1>Du hast <span class="hl">${sc} von ${max}</span> Punkten</h1>
+      <p class="sub">${p}% · ${p>=85?'Super, du bist gut vorbereitet!':p>=60?'Gut! Schau dir die Fehler noch einmal an.':'Übe die Fehler noch einmal. Spickzettel und 3D-Labor helfen dir.'}</p>
+      ${S.wrong.length?`<h3 style="margin-top:16px">Das solltest du wiederholen (${S.wrong.length}):</h3><ul class="wronglist">${S.wrong.map(q=>`<li>${esc(q.q)}</li>`).join('')}</ul>`:'<p>Keine Fehler – stark!</p>'}
+      <div class="actions"><button class="btn" id="cheatEnd">Spickzettel</button>${S.wrong.length?'<button class="btn" id="again">Fehler wiederholen</button>':''}<button class="btn primary" id="restart">Neues Spiel</button></div></div>`;
+    $('#cheatEnd').onclick=openCheat;
+  }
+  if($('#again')) $('#again').onclick=()=>startGame(shuf(S.wrong));
+  $('#restart').onclick=()=>{S.view='start';render();window.scrollTo(0,0)};
+}
+
+/* Spickzettel */
+function openCheat(){
+  $('#cheatBody').innerHTML=`
+  <section><div>${SYM.v52('b')}<p class="hint" style="text-align:center;margin:0">5/2-Wegeventil in Ruhestellung (rechtes Kästchen aktiv)</p></div><div>
+    <h3><span class="hl">Grundlagen</span></h3>
+    <ul><li><b>Pneumatik</b> = Energie mit <b>Druckluft</b> übertragen</li>
+    <li><b>Ventil</b> steuert oder regelt den Luftstrom</li>
+    <li><b>3/2</b> = 3 Anschlüsse / 2 Schaltstellungen (Kästchen)</li>
+    <li><b>Schaltplan</b> zeigt Aufbau und Funktion</li>
+    <li><b>Steuerung</b>: offen, keine Rückführung · <b>Regelung</b>: Istwert messen → mit Sollwert vergleichen → nachstellen (geschlossener Kreis)</li></ul>
+  </div></section>
+  <section><div class="tblwrap"><table class="tbl"><thead><tr><th>Anschluss</th><th>Zahl</th><th>früher</th></tr></thead><tbody>
+    <tr><td>Zufluss / Druck</td><td>1</td><td>P</td></tr><tr><td>Arbeitsanschlüsse</td><td>2, 4</td><td>B, A</td></tr>
+    <tr><td>Entlüftung</td><td>3, 5</td><td>S, R</td></tr><tr><td>Steueranschlüsse</td><td>12, 14</td><td>Z, Y</td></tr></tbody></table>
+    <p class="hint">Steuersignal 14 → 1 mit 4 verbunden · 12 → 1 mit 2</p></div><div>
+    <h3><span class="hl">Zylinder</span></h3>
+    <ul><li><b>einfachwirkend</b>: 1 Richtung Druckluft, zurück mit Feder → 3/2-Ventil</li>
+    <li><b>doppeltwirkend</b>: beide Richtungen Druckluft → 5/2-Ventil</li>
+    <li><b>Drosselrückschlagventil</b>: drosselt in einer Richtung, Gegenrichtung frei. Meist <b>Abluft</b> drosseln → gleichmäßig, weniger <b>Stick-Slip</b> (Ruckeln)</li></ul>
+  </div></section>
+  <section><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${SYM.und()}${SYM.oder()}</div><div>
+    <h3><span class="hl">Logik</span></h3>
+    <ul><li><b>UND (&amp;)</b>: alle Eingänge 1 → Ausgang 1 · Ventil: <b>Zweidruckventil</b> (Zweihandbedienung)</li>
+    <li><b>ODER (≥1)</b>: mind. ein Eingang 1 → Ausgang 1 · Ventil: <b>Wechselventil</b></li>
+    <li><b>Speicher</b>: <b>S</b> setzt auf 1, <b>R</b> setzt auf 0 – bleibt nach dem Loslassen erhalten</li></ul>
+  </div></section>
+  <section style="grid-template-columns:1fr"><div><h3><span class="hl">Schaltzeichen</span></h3>
+    <div class="symgrid">
+      <figure>${SYM.dw()}<figcaption>doppeltwirkender Zylinder</figcaption></figure>
+      <figure>${SYM.ew()}<figcaption>einfachwirkender Zylinder</figcaption></figure>
+      <figure>${SYM.v32()}<figcaption>3/2-Wegeventil</figcaption></figure>
+      <figure>${SYM.v52()}<figcaption>5/2-Wegeventil</figcaption></figure>
+      <figure>${SYM.drossel()}<figcaption>Drossel, verstellbar</figcaption></figure>
+      <figure>${SYM.rueck()}<figcaption>Rückschlagventil</figcaption></figure>
+      <figure>${SYM.drrue()}<figcaption>Drosselrückschlagventil</figcaption></figure>
+      <figure>${SYM.kompr()}<figcaption>Kompressor</figcaption></figure>
+    </div></div></section>`;
+  $('#cheatModal').hidden=false; $('#cheatModal').scrollTop=0; $('#cheatClose').focus();
+}
+$('#cheatClose').onclick=()=>$('#cheatModal').hidden=true;
+$('#cheatModal').onclick=e=>{if(e.target.id==='cheatModal')e.currentTarget.hidden=true};
+let confirmCb=null;
+function confirmBox(t,txt,cb){$('#confirmTitle').textContent=t;$('#confirmText').textContent=txt;confirmCb=cb;$('#confirmModal').hidden=false;$('#confirmNo').focus()}
+$('#confirmNo').onclick=()=>$('#confirmModal').hidden=true;
+$('#confirmYes').onclick=()=>{$('#confirmModal').hidden=true; confirmCb&&confirmCb()};
+
+/* =========================================================
+   3D-Labor – eigene kleine 3D-Engine (Canvas, offline)
+   ========================================================= */
+const V3 = {
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+  mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]}
+};
+function mesh(faces,pos=[0,0,0]){
+  // Normale je Fläche: nach außen zeigend (relativ zum Mittelpunkt des Meshes)
+  let c=[0,0,0],n=0; faces.forEach(f=>f.v.forEach(p=>{c=V3.add(c,p);n++})); c=V3.mul(c,1/n);
+  faces.forEach(f=>{
+    let nn=V3.norm(V3.cross(V3.sub(f.v[1],f.v[0]),V3.sub(f.v[2],f.v[0])));
+    const fc=V3.mul(f.v.reduce((s,p)=>V3.add(s,p),[0,0,0]),1/f.v.length);
+    if(V3.dot(nn,V3.sub(fc,c))<0) nn=V3.mul(nn,-1);
+    f.n=nn;
+  });
+  return {faces,pos:pos.slice(),visible:true,edges:null};
+}
+function boxM(cx,cy,cz,sx,sy,sz,col,a=1){
+  const x0=cx-sx/2,x1=cx+sx/2,y0=cy-sy/2,y1=cy+sy/2,z0=cz-sz/2,z1=cz+sz/2;
+  const P=(x,y,z)=>[x,y,z];
+  const f=(...v)=>({v,col,a});
+  const m=mesh([
+    f(P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0)), f(P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)),
+    f(P(x0,y0,z0),P(x0,y1,z0),P(x0,y1,z1),P(x0,y0,z1)), f(P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)),
+    f(P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1)), f(P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1))
+  ]);
+  return m;
+}
+function cylM(axis,cx,cy,cz,len,r,col,a=1,seg=16,caps=true){
+  const pt=(t,ang)=>{const u=Math.cos(ang)*r,w=Math.sin(ang)*r;
+    if(axis==='x') return [cx+t,cy+u,cz+w]; if(axis==='y') return [cx+u,cy+t,cz+w]; return [cx+u,cy+w,cz+t];};
+  const faces=[]; const h=len/2;
+  for(let i=0;i<seg;i++){const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
+    faces.push({v:[pt(-h,a0),pt(h,a0),pt(h,a1),pt(-h,a1)],col,a});}
+  if(caps){ const c0=[],c1=[]; for(let i=0;i<seg;i++){const an=i/seg*Math.PI*2;c0.push(pt(-h,an));c1.push(pt(h,an));}
+    faces.push({v:c0,col,a,cap:true}); faces.push({v:c1.reverse(),col,a,cap:true}); }
+  const m=mesh(faces);
+  // Kappen-Normalen korrigieren (Mittelpunkt liegt auf der Achse)
+  m.faces.forEach(f=>{ if(f.cap){ const fc=V3.mul(f.v.reduce((s,p)=>V3.add(s,p),[0,0,0]),1/f.v.length);
+    const ax= axis==='x'?[1,0,0]:axis==='y'?[0,1,0]:[0,0,1]; const sgn = V3.dot(V3.sub(fc,[cx,cy,cz]),ax)>0?1:-1; f.n=V3.mul(ax,sgn);} });
+  return m;
+}
+function catmull(pts,steps=14){
+  const out=[]; const P=i=>pts[Math.max(0,Math.min(pts.length-1,i))];
+  for(let i=0;i<pts.length-1;i++){ const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2);
+    for(let s=0;s<steps;s++){const t=s/steps,t2=t*t,t3=t2*t;
+      out.push([0,1,2].map(k=>0.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)));}}
+  out.push(pts[pts.length-1]);
+  const len=[0]; for(let i=1;i<out.length;i++) len.push(len[i-1]+Math.hypot(...V3.sub(out[i],out[i-1])));
+  return {pts:out,len,total:len[len.length-1]};
+}
+function along(c,f){ const d=((f%1)+1)%1*c.total; let i=1; while(i<c.len.length-1&&c.len[i]<d) i++;
+  const t=(d-c.len[i-1])/((c.len[i]-c.len[i-1])||1); return V3.add(c.pts[i-1],V3.mul(V3.sub(c.pts[i],c.pts[i-1]),t)); }
+
+const COL = {glass:[120,170,225],steel:[168,176,186],land:[80,92,108],dark:[62,72,86],piston:[205,92,58],rod:[200,205,214],
+  tube:[150,192,235],stone:[214,204,184],wood:[150,118,82],bronze:[176,140,80],unit:[90,110,130],press:[45,108,181],exh:[224,138,42],idle:[154,163,171],spring:[70,74,80],hi:[255,214,90]};
+
+const LAB = {
+  ready:false, running:false, cv:null, ctx:null, w:0,h:0, dpr:1,
+  cam:{theta:-0.62, phi:1.05, r:11.5, target:[1.9,1.0,-0.7], fov:0.95},
+  cyl:'dw', logic:'direkt', sj1:false, sj2:false, mem:false, latch:false, speed:5,
+  spool:0, act:false, p:0, v:0, block:{x:3.55,y:1.55,vy:0,state:'rest',alpha:1,rot:0}, count:0,
+  meshes:{}, hoses:{}, puffs:[], last:0
+};
+const VALVE_Z=1.0, VALVE_Y=0.85, CYL_Y=1.6, CYL_Z=-2.4;
+const VALVES = {
+  '52':{len:4.8, ports:{5:[-1.6,'f'],1:[0,'f'],3:[1.6,'f'],4:[-0.8,'b'],2:[0.8,'b']}, lands:[-1.6,0,1.6]},
+  '32':{len:4.0, ports:{1:[-0.8,'f'],3:[0.8,'f'],2:[0,'b']}, lands:[-1.4,0,1.4]}
+};
+function portPos(type,k,outer=true){ const [x,side]=VALVES[type].ports[k]; return [x, VALVE_Y, VALVE_Z+(side==='f'?1:-1)*(outer?0.9:0.45)]; }
+
+function buildScene(){
+  const L=LAB, M={};
+  const type = L.cyl==='dw'?'52':'32'; const cfg=VALVES[type]; const hl=cfg.len/2;
+  // Boden
+  M.floor = boxM(1.8,-0.05,-0.6,15,0.1,10,[0,0,0],1); M.floor.isFloor=true;
+  // Ventil: Grundplatte, Gehäuse (Glas), Bohrung
+  M.vbase = boxM(0,0.18,VALVE_Z,cfg.len+0.6,0.36,1.2,COL.dark);
+  M.housing = boxM(0,VALVE_Y,VALVE_Z,cfg.len,0.9,0.9,COL.glass,0.16); M.housing.glass=true;
+  M.housing.edges = boxEdges(0,VALVE_Y,VALVE_Z,cfg.len,0.9,0.9);
+  // Kolbenschieber (Spool) als eigenes Mesh mit Verschiebung
+  const sf=[]; const rodM=cylM('x',0,VALVE_Y,VALVE_Z,cfg.len-0.3,0.14,COL.steel,1,12);
+  sf.push(...rodM.faces);
+  cfg.lands.forEach(lx=>{ sf.push(...cylM('x',lx,VALVE_Y,VALVE_Z,0.36,0.36,COL.land,1,14).faces); });
+  M.spool = {faces:sf,pos:[0,0,0],visible:true};
+  // Anschluss-Stutzen
+  M.ports=[];
+  Object.keys(cfg.ports).forEach(k=>{ const [x,side]=cfg.ports[k]; const z=VALVE_Z+(side==='f'?0.67:-0.67);
+    M.ports.push(cylM('z',x,VALVE_Y,z,0.45,0.13,COL.steel,1,10));
+    M.ports.push(cylM('z',x,VALVE_Y,VALVE_Z+(side==='f'?0.25:-0.25),0.4,0.07,COL.glass,0.35,8));
+    if(k==='3'||k==='5'){ M.ports.push(cylM('z',x,VALVE_Y,VALVE_Z+1.12,0.42,0.17,COL.bronze,1,10)); }
+  });
+  // Betätigung links (14) und rechts (Feder bzw. 12)
+  M.actL = boxM(-hl-0.28,VALVE_Y,VALVE_Z,0.5,0.75,0.75,COL.dark);
+  if(L.logic==='speicher' && type==='52'){ M.actR = boxM(hl+0.28,VALVE_Y,VALVE_Z,0.5,0.75,0.75,COL.dark); M.springCase=null; }
+  else { M.actR=null; M.springCase = boxM(hl+0.45,VALVE_Y,VALVE_Z,0.9,0.75,0.75,COL.glass,0.14); M.springCase.glass=true; M.springCase.edges=boxEdges(hl+0.45,VALVE_Y,VALVE_Z,0.9,0.75,0.75); }
+  // Zylinder
+  M.cylTube = cylM('x',0,CYL_Y,CYL_Z,5.2,0.52,COL.tube,0.2,18,false); M.cylTube.glass=true;
+  M.capL = boxM(-2.72,CYL_Y,CYL_Z,0.24,1.2,1.2,COL.dark);
+  M.capR = boxM(2.72,CYL_Y,CYL_Z,0.24,1.2,1.2,COL.dark);
+  M.feet = [boxM(-2.72,0.5,CYL_Z,0.24,1.0,1.0,COL.dark), boxM(2.72,0.5,CYL_Z,0.24,1.0,1.0,COL.dark)];
+  const pf=[]; pf.push(...cylM('x',0,CYL_Y,CYL_Z,0.26,0.48,COL.piston,1,18).faces);
+  pf.push(...cylM('x',2.7,CYL_Y,CYL_Z,5.4,0.13,COL.rod,1,10).faces);
+  pf.push(...boxM(5.45,CYL_Y,CYL_Z,0.12,0.7,0.7,COL.dark).faces);
+  M.piston={faces:pf,pos:[0,0,0],visible:true};
+  // Zylinder-Anschlüsse + Drosseln
+  M.cports=[];
+  const cp = L.cyl==='dw' ? [-2.25,2.25] : [-2.25];
+  cp.forEach(x=>{ M.cports.push(cylM('z',x,CYL_Y,CYL_Z+0.62,0.3,0.12,COL.steel,1,10));
+    M.cports.push(boxM(x,CYL_Y,CYL_Z+0.95,0.42,0.42,0.38,[120,130,145])); });
+  // Arbeitsbühne + Mulde
+  M.platform = boxM(4.9,1.12,CYL_Z,3.4,0.16,1.1,COL.wood);
+  M.legs=[boxM(3.4,0.55,CYL_Z,0.14,1.1,0.14,COL.wood),boxM(6.4,0.55,CYL_Z,0.14,1.1,0.14,COL.wood)];
+  M.bin = binM(7.5,0,CYL_Z,1.5,0.8,1.6);
+  // Wartungseinheit
+  M.unit = boxM(0,0.65,3.7,0.9,1.3,0.6,COL.unit);
+  M.gauge = cylM('z',0,0.95,3.42,0.06,0.22,[235,238,240],1,14);
+  // Schläuche
+  const H={};
+  const p1=portPos(type,'1');
+  H.supply = {c:catmull([[0,0.5,3.38],[0,0.45,2.8],[p1[0],0.6,2.4],[p1[0],VALVE_Y,p1[2]]]),flow:0,state:'press',ph:0};
+  const capEnd=[-2.25,CYL_Y,CYL_Z+1.15], rodEnd=[2.25,CYL_Y,CYL_Z+1.15];
+  if(type==='52'){
+    const a=portPos(type,'4'), b=portPos(type,'2');
+    H.h4 = {c:catmull([a,[a[0],VALVE_Y,a[2]-0.35],[-1.9,1.1,-0.75],[capEnd[0],CYL_Y,capEnd[2]+0.35],capEnd]),flow:0,state:'idle',ph:0,port:'4'};
+    H.h2 = {c:catmull([b,[b[0],VALVE_Y,b[2]-0.35],[1.9,1.1,-0.75],[rodEnd[0],CYL_Y,rodEnd[2]+0.35],rodEnd]),flow:0,state:'idle',ph:0,port:'2'};
+  } else {
+    const a=portPos(type,'2');
+    H.h2 = {c:catmull([a,[a[0],VALVE_Y,a[2]-0.35],[-1.4,1.1,-0.75],[capEnd[0],CYL_Y,capEnd[2]+0.35],capEnd]),flow:0,state:'idle',ph:0,port:'2'};
+  }
+  L.meshes=M; L.hoses=H; L.type=type;
+}
+function boxEdges(cx,cy,cz,sx,sy,sz){
+  const x=[cx-sx/2,cx+sx/2],y=[cy-sy/2,cy+sy/2],z=[cz-sz/2,cz+sz/2]; const E=[];
+  for(const a of y)for(const b of z)E.push([[x[0],a,b],[x[1],a,b]]);
+  for(const a of x)for(const b of z)E.push([[a,y[0],b],[a,y[1],b]]);
+  for(const a of x)for(const b of y)E.push([[a,b,z[0]],[a,b,z[1]]]);
+  return E;
+}
+function binM(cx,y0,cz,sx,sy,sz){
+  const t=0.08, c=[110,120,132]; const f=[];
+  [boxM(cx,y0+t/2,cz,sx,t,sz,c),boxM(cx-sx/2,y0+sy/2,cz,t,sy,sz,c),boxM(cx+sx/2,y0+sy/2,cz,t,sy,sz,c),boxM(cx,y0+sy/2,cz-sz/2,sx,sy,t,c),boxM(cx,y0+sy/2,cz+sz/2,sx,sy,t,c)].forEach(m=>f.push(...m.faces));
+  return {faces:f,pos:[0,0,0],visible:true};
+}
+
+/* Logik & Zustand */
+function signal14(){
+  const L=LAB;
+  if(L.logic==='direkt') return L.sj1;
+  if(L.logic==='und') return L.sj1&&L.sj2;
+  if(L.logic==='oder') return L.sj1||L.sj2;
+  if(L.sj2) L.mem=false; else if(L.sj1) L.mem=true;  // Rücksetzen dominant
+  return L.mem;
+}
+function connections(){
+  const a=LAB.act;
+  if(LAB.type==='52') return a ? {press:['4'],exh:[['2','3']],text:'1 → 4 (Druck)  ·  2 → 3 (Abluft)'} : {press:['2'],exh:[['4','5']],text:'1 → 2 (Druck)  ·  4 → 5 (Abluft)'};
+  return a ? {press:['2'],exh:[],text:'1 → 2 (Druck)  ·  3 gesperrt'} : {press:[],exh:[['2','3']],text:'2 → 3 (Abluft)  ·  1 gesperrt'};
+}
+
+function step(dt){
+  const L=LAB;
+  L.act = signal14();
+  const target = L.act?0.4:-0.4;
+  L.spool += Math.sign(target-L.spool)*Math.min(Math.abs(target-L.spool), dt*4);
+  const con=connections();
+  const spd = 0.08+0.075*L.speed;
+  let v=0;
+  if(L.type==='52'){
+    const capP=con.press.includes('4'), rodP=con.press.includes('2');
+    if(Math.abs(L.spool-target)<0.05){ if(capP&&!rodP) v=spd; else if(rodP&&!capP) v=-spd; }
+  } else {
+    const capP=con.press.includes('2');
+    if(Math.abs(L.spool-target)<0.05){ v = capP ? spd : -Math.max(0.35,spd*0.9); }
+  }
+  const np=Math.max(0,Math.min(1,L.p+v*dt));
+  L.v = (np!==L.p)? v : 0; L.p=np;
+  // Schläuche
+  const H=L.hoses; const moving=L.v!==0;
+  H.supply.flow = (moving && (L.type==='52' || L.v>0)) ? 1 : 0;
+  if(L.type==='52'){
+    const capP=con.press.includes('4');
+    H.h4.state = capP?'press':(L.v<0?'exh':'idle'); H.h4.flow = capP?(L.v>0?1:0):(L.v<0?-1:0);
+    H.h2.state = !capP?'press':(L.v>0?'exh':'idle'); H.h2.flow = !capP?(L.v<0?1:0):(L.v>0?-1:0);
+  } else {
+    const capP=con.press.includes('2');
+    H.h2.state = capP?'press':(L.v<0?'exh':'idle'); H.h2.flow = capP?(L.v>0?1:0):(L.v<0?-1:0);
+  }
+  Object.values(H).forEach(h=>{ h.ph += dt*0.55*h.flow; });
+  // Abluft-Wölkchen am Schalldämpfer
+  if(moving){
+    const exPort = L.type==='52' ? (L.v>0?'3':'5') : (L.v<0?'3':null);
+    if(exPort && Math.random()<dt*14){ const [x]=VALVES[L.type].ports[exPort];
+      L.puffs.push({p:[x+(Math.random()-.5)*0.15,VALVE_Y+(Math.random()-.5)*0.15,VALVE_Z+1.35],life:0}); }
+  }
+  L.puffs.forEach(pf=>{pf.life+=dt; pf.p[2]+=dt*1.2; pf.p[1]+=dt*0.15;}); L.puffs=L.puffs.filter(pf=>pf.life<0.9);
+  // Stein
+  const B=L.block, tip = 5.51 + L.p*3.4 - 2.7 + 0.0; // Vorderkante Schubplatte (Kolben bei -2.35 + p*3.4)
+  const plateFront = -2.35 + L.p*3.4 + 5.51;
+  if(B.state==='rest'){ B.x = Math.max(B.x, plateFront+0.35); if(B.x>6.45){B.state='fall';B.vx=1.2;} }
+  else if(B.state==='fall'){ B.vy-=9.8*dt; B.y+=B.vy*dt; B.x+=B.vx*dt; B.rot+=dt*3; if(B.y<0.45){ B.state='gone'; L.count++; $('#counter').textContent='Steine geschoben: '+L.count; } }
+  else if(B.state==='gone' && L.p<0.02){ Object.assign(B,{x:3.55,y:1.55,vy:0,vx:0,rot:0,state:'spawn',alpha:0}); }
+  if(B.state==='spawn'){ B.alpha=Math.min(1,B.alpha+dt*2.5); if(B.alpha>=1) B.state='rest'; }
+}
+
+/* Rendering */
+function camBasis(){
+  const c=LAB.cam; const eye=[c.target[0]+c.r*Math.sin(c.phi)*Math.sin(c.theta), c.target[1]+c.r*Math.cos(c.phi), c.target[2]+c.r*Math.sin(c.phi)*Math.cos(c.theta)];
+  const f=V3.norm(V3.sub(c.target,eye)); const r=V3.norm(V3.cross(f,[0,1,0])); const u=V3.cross(r,f);
+  return {eye,f,r,u,focal:(Math.min(LAB.w,LAB.h*1.25)/2)/Math.tan(c.fov/2)};
+}
+function proj(p,B){ const d=V3.sub(p,B.eye); const z=V3.dot(d,B.f); if(z<0.2) return null;
+  return [LAB.w/2+V3.dot(d,B.r)/z*B.focal, LAB.h/2-V3.dot(d,B.u)/z*B.focal, z]; }
+const LIGHT=V3.norm([-0.5,0.9,0.6]);
+function rgba(c,a,shade=1){ return `rgba(${Math.round(c[0]*shade)},${Math.round(c[1]*shade)},${Math.round(c[2]*shade)},${a})`; }
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function hexToRgb(h){ h=h.replace('#',''); if(h.length===3) h=h.split('').map(x=>x+x).join(''); const n=parseInt(h,16); return [n>>16&255,n>>8&255,n&255]; }
+
+function draw(){
+  const L=LAB, ctx=L.ctx, B=camBasis(), M=L.meshes;
+  const floorCol = hexToRgb(cssVar('--floor')||'#eef1f3'), inkCol=hexToRgb(cssVar('--ink')||'#1f2a36');
+  ctx.setTransform(L.dpr,0,0,L.dpr,0,0);
+  ctx.fillStyle = cssVar('--floor')||'#eef1f3'; ctx.fillRect(0,0,L.w,L.h);
+  const items=[];
+  const addMesh=(m,offset=[0,0,0],alphaMul=1)=>{ if(!m||!m.visible) return;
+    m.faces.forEach(f=>{
+      const vw=f.v.map(p=>V3.add(p,offset)); const pr=vw.map(p=>proj(p,B)); if(pr.some(x=>!x)) return;
+      const fc=V3.mul(vw.reduce((s,p)=>V3.add(s,p),[0,0,0]),1/vw.length);
+      const facing=V3.dot(f.n,V3.sub(B.eye,fc));
+      if(facing<=0 && f.a>=1) return;
+      const sh = m.isFloor?1:(0.55+0.45*Math.max(0,V3.dot(f.n,LIGHT)));
+      const col = m.isFloor?floorCol:f.col;
+      items.push({k:'f',pr,z:pr.reduce((s,p)=>s+p[2],0)/pr.length + (m.isFloor?1000:0),fill:rgba(col,f.a*alphaMul*(facing<=0?0.6:1),sh),glass:m.glass});
+    });
+    if(m.edges) m.edges.forEach(([a,b])=>{const pa=proj(V3.add(a,offset),B),pb=proj(V3.add(b,offset),B); if(pa&&pb) items.push({k:'l',a:pa,b:pb,z:(pa[2]+pb[2])/2-0.01,col:'rgba(60,110,170,.55)',w:1.2,world:false});});
+  };
+  addMesh(M.floor);
+  // Bodengitter
+  for(let i=-5;i<=9;i++){ const a=proj([i,0.001,-5.5],B),b=proj([i,0.001,4.4],B); if(a&&b) items.push({k:'l',a,b,z:999,col:rgba(inkCol,0.07),w:1}); }
+  for(let j=-5;j<=4;j++){ const a=proj([-5,0.001,j],B),b=proj([9,0.001,j],B); if(a&&b) items.push({k:'l',a,b,z:999,col:rgba(inkCol,0.07),w:1}); }
+  ['vbase','housing','actL','actR','springCase','cylTube','capL','capR','platform','unit','gauge','bin'].forEach(k=>addMesh(M[k]));
+  M.ports.forEach(m=>addMesh(m)); M.cports.forEach(m=>addMesh(m)); M.feet.forEach(m=>addMesh(m)); M.legs.forEach(m=>addMesh(m));
+  addMesh(M.spool,[L.spool,0,0]);
+  addMesh(M.piston,[-2.35+L.p*3.4,0,0]);
+  // Leuchtende Kanäle im Ventil
+  const con=connections(); const cfg=VALVES[L.type];
+  const chan=(pa,pb,col)=>{ const xa=cfg.ports[pa][0], xb=cfg.ports[pb][0]; const x0=Math.min(xa,xb),x1=Math.max(xa,xb);
+    addMesh(boxM((x0+x1)/2,VALVE_Y,VALVE_Z,x1-x0+0.22,0.62,0.62,col,0.42));
+    [pa,pb].forEach(p=>{ const [x,side]=cfg.ports[p]; addMesh(boxM(x,VALVE_Y,VALVE_Z+(side==='f'?0.36:-0.36),0.2,0.2,0.3,col,0.6)); }); };
+  con.press.forEach(p=>chan('1',p,COL.press)); con.exh.forEach(([a,b])=>chan(a,b,COL.exh));
+  // Federn
+  const spring=(x0,x1,y,z,r,turns,col)=>{ let prev=null; const n=turns*14;
+    for(let i=0;i<=n;i++){ const t=i/n, an=t*turns*Math.PI*2; const p=[x0+(x1-x0)*t,y+Math.cos(an)*r,z+Math.sin(an)*r]; const pp=proj(p,B);
+      if(prev&&pp) items.push({k:'l',a:prev,b:pp,z:(prev[2]+pp[2])/2,col:rgba(col,1),w:0.06,world:true}); prev=pp; } };
+  if(M.springCase){ const hl=cfg.len/2; spring(hl-0.15+L.spool, hl+0.85, VALVE_Y, VALVE_Z, 0.22, 6, COL.spring); }
+  if(L.cyl==='ew'){ const px=-2.35+L.p*3.4+0.14; spring(px, 2.58, CYL_Y, CYL_Z, 0.36, 9, COL.spring); }
+  // Stein
+  const Bk=L.block; if(Bk.state!=='gone'){ const s=0.7; const m=boxM(0,0,0,s,s,s,COL.stone,Bk.alpha);
+    const c=Math.cos(Bk.rot), sn=Math.sin(Bk.rot);
+    m.faces.forEach(f=>{ f.v=f.v.map(p=>[p[0]*c-p[1]*sn+Bk.x, p[0]*sn+p[1]*c+Bk.y, p[2]+CYL_Z]); f.n=[f.n[0]*c-f.n[1]*sn,f.n[0]*sn+f.n[1]*c,f.n[2]]; });
+    addMesh(m); }
+  // Schläuche + Luftteilchen
+  Object.values(L.hoses).forEach(h=>{
+    const col = h.state==='press'?COL.press:h.state==='exh'?COL.exh:COL.idle;
+    for(let i=1;i<h.c.pts.length;i++){ const a=proj(h.c.pts[i-1],B),b=proj(h.c.pts[i],B); if(a&&b) items.push({k:'l',a,b,z:(a[2]+b[2])/2,col:rgba(col,1),w:0.15,world:true}); }
+    if(h.flow!==0){ for(let i=0;i<9;i++){ const p=along(h.c,i/9+h.ph); const pp=proj(p,B); if(pp) items.push({k:'d',p:pp,z:pp[2]-0.05,r:0.07,col:'rgba(255,255,255,.95)'}); } }
+  });
+  L.puffs.forEach(pf=>{ const pp=proj(pf.p,B); if(pp) items.push({k:'d',p:pp,z:pp[2],r:0.06+pf.life*0.18,col:`rgba(224,138,42,${0.55*(1-pf.life/0.9)})`}); });
+  // Zeichnen (Maleralgorithmus)
+  items.sort((a,b)=>b.z-a.z);
+  for(const it of items){
+    if(it.k==='f'){ ctx.beginPath(); it.pr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=it.fill; ctx.fill();
+      if(!it.glass){ ctx.strokeStyle='rgba(0,0,0,.08)'; ctx.lineWidth=0.6; ctx.stroke(); } }
+    else if(it.k==='l'){ ctx.beginPath(); ctx.moveTo(it.a[0],it.a[1]); ctx.lineTo(it.b[0],it.b[1]); ctx.strokeStyle=it.col; ctx.lineCap='round';
+      ctx.lineWidth = it.world ? Math.max(1,it.w*B.focal/((it.a[2]+it.b[2])/2)) : it.w; ctx.stroke(); }
+    else if(it.k==='d'){ ctx.beginPath(); ctx.arc(it.p[0],it.p[1],Math.max(1.5,it.r*B.focal/it.p[2]),0,Math.PI*2); ctx.fillStyle=it.col; ctx.fill(); }
+  }
+  // Beschriftungen
+  const label=(p,txt,opts={})=>{ const pp=proj(p,B); if(!pp) return; ctx.font=`700 ${opts.size||13}px Atkinson Hyperlegible, system-ui, sans-serif`;
+    const w=ctx.measureText(txt).width+10; ctx.fillStyle=opts.bg||'rgba(255,255,255,.92)'; ctx.strokeStyle=opts.border||'#1f2a36'; ctx.lineWidth=1.5;
+    const x=pp[0]-w/2,y=pp[1]-11; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x,y,w,20,5):ctx.rect(x,y,w,20); ctx.fill(); ctx.stroke(); ctx.fillStyle=opts.fg||'#1f2a36'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt,pp[0],pp[1]); };
+  Object.keys(cfg.ports).forEach(k=>{ const [x,side]=cfg.ports[k]; label([x,VALVE_Y+0.55,VALVE_Z+(side==='f'?0.95:-0.95)],k,{size:14});});
+  const hl=cfg.len/2;
+  label([-hl-0.28,VALVE_Y+0.7,VALVE_Z],'14',{bg: L.act?'#ffe36e':'rgba(255,255,255,.92)'});
+  if(M.actR) label([hl+0.28,VALVE_Y+0.7,VALVE_Z],'12',{bg: (L.logic==='speicher'&&L.sj2)?'#ffe36e':'rgba(255,255,255,.92)'});
+  else label([hl+0.45,VALVE_Y+0.7,VALVE_Z],'Feder');
+  label([0,VALVE_Y+0.95,VALVE_Z-0.1],'−QM1 '+(L.type==='52'?'5/2':'3/2')+'-Wegeventil',{size:12});
+  label([0,CYL_Y+0.95,CYL_Z],'−MM1 '+(L.cyl==='dw'?'doppeltwirkend':'einfachwirkend'),{size:12});
+  label([0,1.55,3.7],'Druckluft',{size:12});
+  label([-2.25,CYL_Y+0.45,CYL_Z+1.15],'Drossel',{size:11});
+}
+
+function resize(){ const L=LAB, r=L.cv.getBoundingClientRect(); L.dpr=Math.min(2,window.devicePixelRatio||1); L.w=r.width; L.h=r.height; L.cv.width=Math.round(r.width*L.dpr); L.cv.height=Math.round(r.height*L.dpr); }
+function loop(t){ const L=LAB; if(!L.running) return; const dt=Math.min(0.05,(t-(L.last||t))/1000); L.last=t; step(dt); draw(); updatePanel(); requestAnimationFrame(loop); }
+
+/* Bedienpult */
+let panelKey='';
+function updatePanel(){
+  const L=LAB, con=connections();
+  const moving = L.v>0?'fährt aus':L.v<0?'fährt ein':(L.p>=1?'ausgefahren':L.p<=0?'eingefahren':'steht');
+  const s14 = L.act?1:0;
+  const key=[L.cyl,L.logic,L.sj1,L.sj2,L.act,moving].join('|');
+  if(key===panelKey) return; panelKey=key;
+  $('#t1').classList.toggle('on',L.sj1); $('#t2').classList.toggle('on',L.sj2);
+  $('#t1').setAttribute('aria-pressed',L.sj1); $('#t2').setAttribute('aria-pressed',L.sj2);
+  $('#t2').disabled = L.logic==='direkt';
+  $('#t1s').textContent = L.logic==='speicher'?'Setzen (S)':(L.latch?'klicken':'gedrückt halten');
+  $('#t2s').textContent = L.logic==='speicher'?'Rücksetzen (R)':L.logic==='direkt'?'nicht benutzt':(L.latch?'klicken':'gedrückt halten');
+  $('#logicSvg').innerHTML = logicSvg(s14);
+  $('#valveSym').innerHTML = L.type==='52' ? SYM.v52(L.act?'a':'b', L.logic==='speicher'?'pilot':'button') : SYM.v32(L.act?'a':'b');
+  $('#status').innerHTML = `<div><b>Schaltstellung:</b> ${L.act?'a – betätigt (linkes Kästchen)':'b – Ruhestellung (rechtes Kästchen)'}</div><div><b>Verbindungen:</b> ${con.text}</div><div><b>Zylinder −MM1:</b> ${moving}</div>`;
+  $('#explain').innerHTML = explainText(moving);
+  document.querySelectorAll('#segCyl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cyl===L.cyl));
+  document.querySelectorAll('#segLogic button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.logic===L.logic); b.disabled = b.dataset.logic==='speicher' && L.cyl==='ew';});
+}
+function logicSvg(out){
+  const L=LAB, on='var(--blue)', off='var(--ink-soft)';
+  const ln=(d,a)=>`<path d="${d}" style="fill:none;stroke:${a?on:off};stroke-width:${a?4:2};${a?'':'stroke-dasharray:5 4'}"/>`;
+  const v=(x,y,b)=>`<text x="${x}" y="${y}" style="font:700 14px var(--body);fill:${b?on:'var(--ink)'}">${b?1:0}</text>`;
+  const sym = {direkt:'',und:'&amp;',oder:'≥1',speicher:''}[L.logic];
+  const gate = L.logic==='direkt' ? ln('M70 35 L230 35',L.sj1)
+    : `<rect x="120" y="14" width="64" height="96" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+       ${L.logic==='speicher'?`<text x="128" y="44" style="font:700 15px var(--body);fill:var(--ink)">S</text><text x="128" y="96" style="font:700 15px var(--body);fill:var(--ink)">R</text><text x="166" y="70" style="font:700 15px var(--body);fill:var(--ink)">Q</text>`:`<text x="152" y="70" text-anchor="middle" style="font:700 24px var(--body);fill:var(--ink)">${sym}</text>`}
+       ${ln('M70 35 L120 35',L.sj1)}${ln('M70 90 L120 90',L.sj2)}${ln('M184 62 L230 62',out)}`;
+  const outY = L.logic==='direkt'?35:62;
+  const name = {direkt:'direkte Ansteuerung',und:'UND – Zweidruckventil',oder:'ODER – Wechselventil',speicher:'Speicher – Impulsventil'}[L.logic];
+  return `<svg viewBox="0 0 300 130" role="img" aria-label="Logikplan ${name}">
+    <text x="8" y="40" style="font:700 14px var(--body);fill:var(--ink)">SJ1</text>${v(46,40,L.sj1)}
+    ${L.logic!=='direkt'?`<text x="8" y="95" style="font:700 14px var(--body);fill:var(--ink)">SJ2</text>${v(46,95,L.sj2)}`:''}
+    ${gate}
+    <text x="236" y="${outY-6}" style="font:700 13px var(--body);fill:var(--ink)">14</text>${v(258,outY-6,out)}
+    <text x="236" y="${outY+12}" style="font:12px var(--body);fill:var(--ink-soft)">−QM1</text>
+    <text x="8" y="126" style="font:12px var(--body);fill:var(--ink-soft)">${name}</text></svg>`;
+}
+function explainText(moving){
+  const L=LAB; const s=[];
+  const logic = {direkt:'',und:'<b>UND:</b> Nur wenn SJ1 <i>und</i> SJ2 gedrückt sind, gibt das Zweidruckventil ein Signal (Zweihandbedienung). ',
+    oder:'<b>ODER:</b> SJ1 <i>oder</i> SJ2 reicht – das Wechselventil leitet das Signal weiter. ',
+    speicher:'<b>Speicher:</b> SJ1 setzt (S), SJ2 setzt zurück (R). Das Impulsventil bleibt in seiner Stellung, auch wenn du loslässt. '}[L.logic];
+  s.push(logic);
+  if(L.type==='52'){
+    s.push(L.act ? 'Signal an <b>14</b>: Der Kolbenschieber verschiebt sich, <b>1 ist mit 4</b> verbunden. Druckluft strömt in den Kolbenraum, die Abluft aus dem Ringraum geht über <b>2 → 3</b> ins Freie.'
+                 : (L.logic==='speicher'?'Stellung <b>12</b>: ':'Die <b>Feder</b> drückt den Schieber zurück: ')+'<b>1 ist mit 2</b> verbunden. Druckluft strömt in den Ringraum, die Abluft aus dem Kolbenraum geht über <b>4 → 5</b> ins Freie.');
+  } else {
+    s.push(L.act ? 'Taster betätigt: <b>1 ist mit 2</b> verbunden, Druckluft schiebt den Kolben gegen die Feder heraus. Anschluss 3 ist gesperrt.'
+                 : 'Ruhestellung: <b>1 ist gesperrt</b>, der Zylinderraum ist über <b>2 → 3</b> entlüftet. Die <b>Feder</b> schiebt den Kolben zurück.');
+  }
+  s.push(` Zylinder: <b>${moving}</b>.`);
+  if(L.speed<=3 && L.v!==0) s.push(' Die Abluft ist stark gedrosselt – deshalb fährt der Zylinder langsam und gleichmäßig.');
+  return s.join('');
+}
+
+function openLab(){
+  $('#app').hidden=true; $('#lab').hidden=false; window.scrollTo(0,0);
+  const L=LAB;
+  if(!L.ready){
+    L.cv=$('#cv'); L.ctx=L.cv.getContext('2d'); buildScene(); bindLab(); L.ready=true;
+    try{ new ResizeObserver(()=>{resize();}).observe(L.cv); }catch(e){ window.addEventListener('resize',resize); }
+  }
+  resize(); panelKey=''; L.running=true; L.last=0; requestAnimationFrame(loop);
+}
+function closeLab(){ LAB.running=false; LAB.sj1=LAB.sj2=false; $('#lab').hidden=true; $('#app').hidden=false; render(); }
+function setView(v){ const c=LAB.cam;
+  const V={iso:{theta:-0.62,phi:1.05,r:11.5,target:[1.9,1.0,-0.7]},front:{theta:0,phi:1.42,r:12,target:[1.6,1.1,-0.4]},top:{theta:0,phi:0.12,r:13,target:[1.6,0,-0.4]},valve:{theta:-0.35,phi:1.12,r:7.2,target:[0,0.85,0.9]}}[v];
+  Object.assign(c,JSON.parse(JSON.stringify(V))); }
+function bindLab(){
+  const L=LAB, cv=L.cv;
+  $('#labBack').onclick=closeLab;
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+  document.querySelectorAll('#segCyl button').forEach(b=>b.onclick=()=>{ L.cyl=b.dataset.cyl; if(L.cyl==='ew'&&L.logic==='speicher') L.logic='direkt'; L.mem=false; L.p=0; L.spool=-0.4; L.block.state='gone'; buildScene(); panelKey=''; });
+  document.querySelectorAll('#segLogic button').forEach(b=>b.onclick=()=>{ L.logic=b.dataset.logic; L.mem=false; L.sj1=L.sj2=false; buildScene(); panelKey=''; });
+  $('#speed').oninput=e=>{L.speed=+e.target.value; panelKey='';};
+  $('#latch').onchange=e=>{L.latch=e.target.checked; L.sj1=L.sj2=false; panelKey='';};
+  const bindT=(el,key)=>{
+    el.addEventListener('pointerdown',e=>{ e.preventDefault(); if(L.latch){ L[key]=!L[key]; } else { L[key]=true; try{el.setPointerCapture(e.pointerId)}catch(_){} } panelKey=''; });
+    const up=()=>{ if(!L.latch){ L[key]=false; panelKey=''; } };
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); el.addEventListener('lostpointercapture',up);
+    el.addEventListener('contextmenu',e=>e.preventDefault());
+    el.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); if(L.latch) L[key]=!L[key]; else L[key]=true; panelKey=''; } });
+    el.addEventListener('keyup',e=>{ if((e.key===' '||e.key==='Enter')&&!L.latch){ L[key]=false; panelKey=''; } });
+  };
+  bindT($('#t1'),'sj1'); bindT($('#t2'),'sj2');
+  window.addEventListener('keydown',e=>{ if($('#lab').hidden||e.repeat) return; if(e.target.tagName==='INPUT') return;
+    if(e.key==='1'){ L.latch?L.sj1=!L.sj1:L.sj1=true; panelKey=''; } if(e.key==='2'&&L.logic!=='direkt'){ L.latch?L.sj2=!L.sj2:L.sj2=true; panelKey=''; } });
+  window.addEventListener('keyup',e=>{ if($('#lab').hidden||L.latch) return; if(e.key==='1'){L.sj1=false;panelKey='';} if(e.key==='2'){L.sj2=false;panelKey='';} });
+  // Kamera: ziehen, Mausrad, Pinch
+  const ptrs=new Map(); let pinch0=0, r0=0;
+  cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]); r0=L.cam.r; } });
+  cv.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; const prev=ptrs.get(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ptrs.size===1){ L.cam.theta-=(e.clientX-prev[0])*0.008; L.cam.phi=Math.max(0.1,Math.min(1.5,L.cam.phi-(e.clientY-prev[1])*0.006)); }
+    else if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a[0]-b[0],a[1]-b[1]); L.cam.r=Math.max(5,Math.min(26,r0*pinch0/d)); } });
+  const endP=e=>{ptrs.delete(e.pointerId);}; cv.addEventListener('pointerup',endP); cv.addEventListener('pointercancel',endP);
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); L.cam.r=Math.max(5,Math.min(26,L.cam.r*(1+Math.sign(e.deltaY)*0.08))); },{passive:false});
+  cv.addEventListener('dblclick',()=>setView('iso'));
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#cheatModal').hidden=true;$('#confirmModal').hidden=true}});
+
+if(location.hash==='#labor') openLab();
+render();
+</script>
+
+</body></html>
