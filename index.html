@@ -95,7 +95,7 @@
   <div class="brand"><span>📚</span><span>Lernmodule</span></div>
 
   <h1 class="hero-title">Fit für die Klassenarbeit</h1>
-  <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen.</p>
+  <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen. Übungen zu Fachthemen findest du unten unter „Fachbereiche“.</p>
 
   <div class="step">
     <p class="section-label" id="lbl-jahr">1 · Ausbildungsjahr</p>
@@ -116,6 +116,12 @@
 
   <section class="results" id="results" aria-live="polite"></section>
 
+  <section class="fachbereiche" id="fachbereiche" hidden>
+    <div class="results-head"><h2>Fachbereiche</h2></div>
+    <p class="hero-desc" style="margin-bottom:16px;">Übungen zu Fachthemen, unabhängig von Ausbildungsjahr und Beruf.</p>
+    <div class="cards" id="fach-cards"></div>
+  </section>
+
   <footer>
     <span>Tipp: Deine Auswahl wird auf diesem Gerät gespeichert.</span>
     <a href="quiz-editor.html">Quiz-Editor (Lehrkräfte)</a>
@@ -127,9 +133,9 @@
   "use strict";
 
   /* Ausgeschriebene Berufsnamen (leer lassen = nur Kürzel anzeigen) */
-  var BERUF_NAME = { amvm: '', bl: '' };
+  var BERUF_NAME = { amvm: '', bl: 'Bodenlegerinnen und Bodenleger' };
   var BERUF_KURZ = { amvm: 'AM/VM', bl: 'BL' };
-  var GRUPPEN = ['WBL', 'Politik', 'Fachkunde'];
+  var GRUPPEN = ['WBL', 'Politik'];
   var STORE = 'lernmodule-auswahl';
 
   var MODULE = [];
@@ -166,9 +172,10 @@
 
   function card(m){
     var artKlasse = String(m.art || '').toLowerCase();
-    var jahre = (m.jahre || []).length === 3 ? '1.–3. Lehrjahr' : (m.jahre || []).map(function(x){ return x + '.'; }).join(' + ') + ' Lehrjahr';
+    var j = m.jahre || [];
+    var jahre = !j.length ? '' : (j.length === 3 ? '1.–3. Lehrjahr' : j.map(function(x){ return x + '.'; }).join(' + ') + ' Lehrjahr');
     var tags = '<span class="tag ' + esc(artKlasse) + '">' + esc(m.art || 'Quiz') + '</span>' +
-               '<span class="tag fach">' + esc(m.fach) + ' · ' + esc(jahre) + '</span>';
+               (jahre ? '<span class="tag fach">' + esc(m.fach) + ' · ' + esc(jahre) + '</span>' : '');
     if (m.bald){
       return '<div class="card is-bald"><div class="tags">' + tags + '<span class="tag bald">Bald verfügbar</span></div>' +
              '<h3>' + esc(m.titel) + '</h3><p>' + esc(m.beschreibung) + '</p></div>';
@@ -186,7 +193,7 @@
     }
     var j = Number(state.jahr);
     var passend = MODULE.filter(function(m){
-      return (m.jahre || []).indexOf(j) > -1 && (m.berufe || []).indexOf(state.beruf) > -1;
+      return !m.bereich && (m.jahre || []).indexOf(j) > -1 && (m.berufe || []).indexOf(state.beruf) > -1;
     });
     var html = '<div class="results-head"><h2>' + j + '. Jahr · ' + BERUF_KURZ[state.beruf] + '</h2>' +
                '<button class="linkbtn" id="reset">Auswahl ändern</button></div>';
@@ -218,7 +225,15 @@
 
   fetch('module.json', { cache: 'no-cache' })
     .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
-    .then(function(d){ MODULE = (d && d.module) || []; sync(); })
+    .then(function(d){
+      MODULE = (d && d.module) || [];
+      var fach = MODULE.filter(function(m){ return m.bereich === 'fachbereiche'; });
+      if (fach.length){
+        document.getElementById('fach-cards').innerHTML = fach.map(card).join('');
+        document.getElementById('fachbereiche').hidden = false;
+      }
+      sync();
+    })
     .catch(function(){
       results.innerHTML = '<p class="hint error">Die Liste der Lernmodule konnte nicht geladen werden. Bitte Seite neu laden.</p>';
     });

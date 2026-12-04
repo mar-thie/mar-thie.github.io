@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar.",
+  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf.",
   "module": [
     {
       "titel": "Lohnabrechnung und Sozialversicherungen",
@@ -78,12 +78,7 @@
       "art": "Quiz",
       "beschreibung": "Kuchenfiltration, Drucknutsche, Kammerfilterpresse, Gemische. Allein oder im Team.",
       "link": "Quiz_Filtrieren_Mischen.html",
-      "jahre": [
-        1
-      ],
-      "berufe": [
-        "amvm"
-      ]
+      "bereich": "fachbereiche"
     },
     {
       "titel": "Pneumatik-Labor",
@@ -91,12 +86,7 @@
       "art": "Spiel",
       "beschreibung": "Pneumatische Bauteile und Schaltungen erkunden und üben.",
       "link": "Pneumatik-Labor(1).html",
-      "jahre": [
-        2
-      ],
-      "berufe": [
-        "amvm"
-      ]
+      "bereich": "fachbereiche"
     },
     {
       "titel": "Kunststoff-Jeopardy",
@@ -104,12 +94,7 @@
       "art": "Teamspiel",
       "beschreibung": "Kunststoff- und Klebstofftechnologie: 5 Kategorien, 25 Fragen.",
       "link": "jeopardy/kunststoff-jeopardy-standalone.html",
-      "jahre": [
-        1
-      ],
-      "berufe": [
-        "amvm"
-      ]
+      "bereich": "fachbereiche"
     },
     {
       "titel": "Künstliche Intelligenz",
