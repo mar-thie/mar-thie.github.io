@@ -14,7 +14,7 @@
      COLOUR: je Bereich eine Farbe (WBL blau, Politik lila, Deutsch koralle, Fachbereiche grün), Gelb als Marker
      TYPE/LAYOUT: Gochi Hand für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
   :root{
-    --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#ffffff; --bg:#f7f8fb; --dot:#d9dde6;
+    --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#fffdf8; --bg:#2b313d; --dot:#414a5a; --on-bg:#f3f4f7; --on-bg-soft:#c3c9d4; --shadow:#14171d;
     --marker:#ffe066; --marker-soft:#fff6c7;
     --wbl:#2f6fdb; --wbl-soft:#e4eeff;
     --pol:#7a4fd0; --pol-soft:#efe8ff;
@@ -32,7 +32,15 @@
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 
   .wrap{ max-width:980px; margin:0 auto; padding:clamp(18px,4vw,44px) 16px 40px; }
-  .sketch{ border:2.5px solid var(--ink); border-radius:18px 7px 16px 6px / 7px 16px 6px 18px; background:var(--paper); box-shadow:4px 5px 0 var(--ink); }
+  .sketch{ border:2.5px solid var(--ink); border-radius:18px 7px 16px 6px / 7px 16px 6px 18px; background:var(--paper); box-shadow:5px 6px 0 var(--shadow); }
+  /* Text direkt auf dem dunklen Hintergrund */
+  .auftrag, .step > .section-label, .results > .results-head h2, footer{ color:var(--on-bg); }
+  .auftrag svg path[stroke], .auftrag svg g{ stroke:var(--on-bg); }
+  .results > .results-head .linkbtn{ color:var(--on-bg); }
+  .results > .group > .section-label{ color:var(--acc-light); }
+  .results > .group > .section-label::after{ border-color:var(--acc-light); }
+  .section-label .num{ color:var(--ink); }
+  .f-wbl{ --acc-light:#8fb6ff; } .f-politik{ --acc-light:#c3a8ff; }
 
   /* Kopf */
   .hero{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:center; padding:clamp(20px,4vw,36px); margin-bottom:26px; }
@@ -58,9 +66,9 @@
   .choice-row.jobs{ grid-template-columns:repeat(2, 1fr); }
   @media (max-width:560px){ .choice-row.years, .choice-row.jobs{ grid-template-columns:1fr; } }
   .choice{ background:var(--paper); color:var(--ink); text-align:left; cursor:pointer; padding:14px 16px; display:flex; flex-direction:column; gap:2px; min-height:76px;
-    border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:3px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s, background .12s; }
-  .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--ink); }
-  .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--ink); }
+    border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:3px 4px 0 var(--shadow); transition:transform .12s, box-shadow .12s, background .12s; }
+  .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--shadow); }
+  .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--shadow); }
   .choice-row.years .choice{ justify-content:center; }
   .choice .big{ font-family:'Gochi Hand', cursive; font-size:32px; line-height:1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
@@ -84,7 +92,7 @@
   .group{ margin-bottom:26px; }
   .group > .section-label{ font-family:'Gochi Hand', cursive; font-weight:400; font-size:28px; color:var(--acc); margin-bottom:10px; }
   .group > .section-label::after{ content:""; flex:1; height:0; border-top:2.5px dashed var(--acc); opacity:.5; }
-  .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--acc); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
+  .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
   .bereich .results-head{ margin-top:0; }
   .bereich h2{ color:var(--acc); }
 
@@ -104,8 +112,8 @@
   .go{ font-weight:800; color:var(--acc); }
   a.card:hover .go{ text-decoration:underline; }
 
-  footer{ margin-top:40px; padding-top:12px; border-top:2px dashed var(--dot); font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  footer a{ color:var(--muted); }
+  footer{ margin-top:40px; padding-top:12px; border-top:2px dashed var(--dot); font-size:13.5px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer a{ color:var(--on-bg-soft); }
   .error{ color:#b3261e; }
 </style>
 </head>
