@@ -72,7 +72,14 @@
   .choice-row.years .choice{ justify-content:center; }
   .choice .big{ font-family:'Gochi Hand', cursive; font-size:32px; line-height:1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
-  .choice[aria-pressed="true"]{ background:var(--marker); }
+  /* Auswahlfelder: Abstufungen einer warmen Gelb-Orange-Familie */
+  .choice{ background:var(--c, var(--paper)); }
+  [data-jahr="1"]{ --c:#ffe680; }
+  [data-jahr="2"]{ --c:#ffc766; }
+  [data-jahr="3"]{ --c:#ffa56b; }
+  [data-beruf="amvm"]{ --c:#ffd76e; }
+  [data-beruf="bl"]{ --c:#ffb27a; }
+  .choice[aria-pressed="true"]{ background:var(--c); box-shadow:0 0 0 4px #fffdf8, 6px 8px 0 4px var(--shadow); transform:translateY(-2px); }
   .choice{ position:relative; padding-right:40px; }
   .choice-row.years .big{ font-size:clamp(24px,3.2vw,30px); }
   .choice[aria-pressed="true"]::after{ content:"✔"; position:absolute; right:12px; top:8px; font-size:24px; font-weight:800; }
