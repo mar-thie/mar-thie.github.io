@@ -29,19 +29,6 @@
       ]
     },
     {
-      "titel": "Kostenrechnung",
-      "fach": "WBL",
-      "art": "Quiz",
-      "beschreibung": "Kosten, Kalkulation und Deckungsbeitrag üben.",
-      "link": "quiz.html?quiz=Kostenrechnung.json",
-      "jahre": [
-        2
-      ],
-      "berufe": [
-        "amvm"
-      ]
-    },
-    {
       "titel": "Mission Gründung",
       "fach": "WBL",
       "art": "Spiel",
@@ -54,6 +41,19 @@
         "amvm"
       ],
       "bald": true
+    },
+    {
+      "titel": "Kostenrechnung",
+      "fach": "WBL",
+      "art": "Quiz",
+      "beschreibung": "Kosten, Kalkulation und Deckungsbeitrag üben.",
+      "link": "quiz.html?quiz=Kostenrechnung.json",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm"
+      ]
     },
     {
       "titel": "Betriebsrat und Mitbestimmung",
