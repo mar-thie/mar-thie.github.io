@@ -58,10 +58,13 @@
     border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:3px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s, background .12s; }
   .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--ink); }
   .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--ink); }
+  .choice-row.years .choice{ justify-content:center; }
   .choice .big{ font-family:'Gochi Hand', cursive; font-size:32px; line-height:1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
   .choice[aria-pressed="true"]{ background:var(--marker); }
-  .choice[aria-pressed="true"] .big::after{ content:" ✔"; }
+  .choice{ position:relative; padding-right:40px; }
+  .choice-row.years .big{ font-size:clamp(24px,3.2vw,30px); }
+  .choice[aria-pressed="true"]::after{ content:"✔"; position:absolute; right:12px; top:8px; font-size:24px; font-weight:800; }
 
   .results{ scroll-margin-top:16px; }
   .results-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin:34px 0 14px; }
@@ -133,9 +136,9 @@
   <div class="step">
     <p class="section-label" id="lbl-jahr"><span class="num">1</span> In welchem Ausbildungsjahr bist du?</p>
     <div class="choice-row years" role="group" aria-labelledby="lbl-jahr">
-      <button class="choice" data-jahr="1" aria-pressed="false"><span class="big">1. Jahr</span><span class="small">Ausbildungsjahr</span></button>
-      <button class="choice" data-jahr="2" aria-pressed="false"><span class="big">2. Jahr</span><span class="small">Ausbildungsjahr</span></button>
-      <button class="choice" data-jahr="3" aria-pressed="false"><span class="big">3. Jahr</span><span class="small">Ausbildungsjahr</span></button>
+      <button class="choice" data-jahr="1" aria-pressed="false"><span class="big">1. Ausbildungsjahr</span></button>
+      <button class="choice" data-jahr="2" aria-pressed="false"><span class="big">2. Ausbildungsjahr</span></button>
+      <button class="choice" data-jahr="3" aria-pressed="false"><span class="big">3. Ausbildungsjahr</span></button>
     </div>
   </div>
 
@@ -234,7 +237,7 @@
     var passend = MODULE.filter(function(m){
       return !m.bereich && (m.jahre || []).indexOf(j) > -1 && (m.berufe || []).indexOf(state.beruf) > -1;
     });
-    var html = '<div class="results-head"><h2>' + j + '. Jahr · ' + BERUF_KURZ[state.beruf] + '</h2>' +
+    var html = '<div class="results-head"><h2>' + j + '. Ausbildungsjahr · ' + BERUF_KURZ[state.beruf] + '</h2>' +
                '<button class="linkbtn" id="reset">Auswahl ändern</button></div>';
     if (!passend.length){
       html += '<p class="hint">Für diese Auswahl gibt es noch keine Lernmodule. Schau bald wieder vorbei!</p>';
