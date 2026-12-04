@@ -69,7 +69,7 @@
     border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:3px 4px 0 var(--shadow); transition:transform .12s, box-shadow .12s, background .12s; }
   .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--shadow); }
   .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--shadow); }
-  .choice-row.years .choice{ justify-content:center; }
+  .choice-row .choice{ justify-content:center; }
   .choice .big{ font-family:'Gochi Hand', cursive; font-size:32px; line-height:1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
   /* Auswahlfelder: Abstufungen einer warmen Gelb-Orange-Familie */
@@ -183,8 +183,8 @@
   <div class="step">
     <p class="section-label" id="lbl-beruf"><span class="num" style="background:#8fd4e0">2</span> Welchen Beruf lernst du?</p>
     <div class="choice-row jobs" role="group" aria-labelledby="lbl-beruf">
-      <button class="choice" data-beruf="amvm" aria-pressed="false"><span class="big">AM/VM</span><span class="small" data-name="amvm"></span></button>
-      <button class="choice" data-beruf="bl" aria-pressed="false"><span class="big">BL</span><span class="small" data-name="bl"></span></button>
+      <button class="choice" data-beruf="amvm" aria-pressed="false"><span class="big">AM/VM</span></button>
+      <button class="choice" data-beruf="bl" aria-pressed="false"><span class="big">BL</span></button>
     </div>
   </div>
 
@@ -224,7 +224,7 @@
 
   Object.keys(BERUF_NAME).forEach(function(k){
     var el = document.querySelector('[data-name="' + k + '"]');
-    el.textContent = BERUF_NAME[k] || 'Ausbildungsberuf';
+    if (el) el.textContent = BERUF_NAME[k] || "";
   });
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
