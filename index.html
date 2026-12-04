@@ -46,7 +46,8 @@
   .choice-row{ display:grid; gap:12px; }
   .choice-row.years{ grid-template-columns:repeat(3, 1fr); }
   .choice-row.jobs{ grid-template-columns:repeat(2, 1fr); }
-  @media (max-width:520px){ .choice-row.years{ grid-template-columns:1fr; } }
+  @media (max-width:520px){ .choice-row.years, .choice-row.jobs{ grid-template-columns:1fr; } }
+  .choice{ min-width:0; } .choice .small{ hyphens:auto; overflow-wrap:break-word; }
   .choice{
     background:var(--surface); border:2px solid var(--border); border-radius:16px; box-shadow:var(--shadow);
     padding:18px 16px; text-align:left; cursor:pointer; color:var(--ink);
