@@ -44,6 +44,9 @@
   .hero svg{ width:100%; height:auto; max-height:240px; }
   @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:150px; order:-1; } }
 
+  .auftrag{ display:flex; gap:12px; align-items:flex-start; font-size:18px; line-height:1.45; margin:0 0 22px; }
+  .auftrag svg{ width:36px; height:36px; flex:none; margin-top:-2px; }
+  .auftrag b{ font-weight:800; }
   .hero-desc{ color:var(--soft); max-width:65ch; margin:0 0 18px; }
 
   .section-label{ display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:800; font-size:17px; }
@@ -131,7 +134,10 @@
     </svg>
   </header>
 
-  <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen. Deutsch und die Fachbereiche findest du weiter unten.</p>
+  <div class="auftrag">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#22252b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32l3-9L27 7l6 6-16 16z" fill="#ffe066"/><path d="M11 23l6 6M24 10l6 6"/></g></svg>
+    <div><b>Wähle dein Ausbildungsjahr und deinen Beruf.</b> Dann siehst du die Quizze und Spiele, die zu dir passen. Deutsch und die Fachbereiche findest du weiter unten.</div>
+  </div>
 
   <div class="step">
     <p class="section-label" id="lbl-jahr"><span class="num">1</span> In welchem Ausbildungsjahr bist du?</p>
