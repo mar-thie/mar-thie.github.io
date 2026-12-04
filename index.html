@@ -6,111 +6,132 @@
 <title>Lernmodule – Fit für die Klassenarbeit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
-  /* Stil der Arbeitsblätter: Schwarz-Weiß-Grau, dünne Linien, Kopfzeile, Stationskasten, Kapitälchen */
+  /* VOICE: freundlich, klar, für Azubis
+     IDEA: Sketchnote auf Punktraster – Kärtchen mit Tuschelinie und Textmarker
+     PICTURE: Kopf mit gezeichneten Doodles (Glühbirne, Stift, Stern)
+     COLOUR: je Bereich eine Farbe (WBL blau, Politik lila, Deutsch koralle, Fachbereiche grün), Gelb als Marker
+     TYPE/LAYOUT: Gochi Hand für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
   :root{
-    --ink:#1a1a1a; --soft:#404040; --muted:#6b6b6b; --line:#1a1a1a; --hair:#b3b3b3;
-    --paper:#ffffff; --desk:#ececec; --gray:#f2f2f2; --gray2:#d9d9d9; --bar:#404040;
-    --green:#d9f2d0; --green-d:#8dd873; --orange:#fae2d5; --orange-d:#f1a983;
+    --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#ffffff; --bg:#f7f8fb; --dot:#d9dde6;
+    --marker:#ffe066; --marker-soft:#fff6c7;
+    --wbl:#2f6fdb; --wbl-soft:#e4eeff;
+    --pol:#7a4fd0; --pol-soft:#efe8ff;
+    --de:#e0574a; --de-soft:#ffe9e5;
+    --fach:#1f9d6b; --fach-soft:#ddf5ea;
+    --acc:var(--wbl); --acc-soft:var(--wbl-soft);
     color-scheme: light;
   }
   *{ box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
-  body{ margin:0; background:var(--desk); color:var(--ink); font:16px/1.5 'Lato', Calibri, Carlito, 'Segoe UI', sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
-  h1,h2,h3{ font-weight:700; text-wrap:balance; }
+  body{ margin:0; color:var(--ink); font:16.5px/1.55 'Nunito', system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;
+    background:var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0/22px 22px; }
+  h1,h2,h3,.hand{ font-family:'Gochi Hand', 'Comic Sans MS', cursive; font-weight:400; letter-spacing:.01em; text-wrap:balance; }
   button{ font-family:inherit; touch-action:manipulation; }
-  :focus-visible{ outline:2.5px solid var(--ink); outline-offset:2px; }
-  @media (prefers-reduced-motion: reduce){ *{ transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
+  :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 
-  .wrap{ max-width:900px; margin:clamp(0px,3vw,32px) auto; padding:clamp(18px,4vw,44px) clamp(16px,4vw,48px) 36px; background:var(--paper); min-height:100vh; box-shadow:0 1px 3px rgba(0,0,0,.12), 0 10px 30px rgba(0,0,0,.08); }
+  .wrap{ max-width:980px; margin:0 auto; padding:clamp(18px,4vw,44px) 16px 40px; }
+  .sketch{ border:2.5px solid var(--ink); border-radius:18px 7px 16px 6px / 7px 16px 6px 18px; background:var(--paper); box-shadow:4px 5px 0 var(--ink); }
 
-  /* Kopfzeile wie auf den Blättern */
-  .kopf{ display:grid; grid-template-columns:1fr auto 1fr; gap:8px; font-size:13px; color:var(--soft); border-bottom:1px solid var(--line); padding-bottom:4px; margin-bottom:26px; }
-  .kopf span:nth-child(2){ text-align:center; } .kopf span:nth-child(3){ text-align:right; }
+  /* Kopf */
+  .hero{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:center; padding:clamp(20px,4vw,36px); margin-bottom:26px; }
+  .hero .kicker{ font-weight:800; color:var(--soft); margin:0 0 4px; font-size:15px; }
+  .hero h1{ margin:0 0 14px; font-size:clamp(42px,8vw,68px); line-height:1; }
+  .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
+  .gruss{ position:relative; background:var(--marker-soft); border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:12px 16px; margin:0; }
+  .gruss b{ font-family:'Gochi Hand', cursive; font-weight:400; font-size:24px; display:block; line-height:1.1; margin-bottom:4px; }
+  .hero svg{ width:100%; height:auto; max-height:240px; }
+  @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:150px; order:-1; } }
 
-  /* Stationskasten */
-  .station{ display:grid; grid-template-columns:110px 1fr 220px; border:2px solid var(--line); margin-bottom:20px; }
-  .station .nr{ background:var(--bar); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 6px; text-align:center; }
-  .station .nr small{ font-size:12px; font-weight:700; letter-spacing:.06em; }
-  .station .nr b{ font-size:34px; line-height:1; font-weight:900; }
-  .station .titel{ padding:12px 16px; border-right:1px solid var(--line); }
-  .station h1{ margin:0; font-size:clamp(22px,4vw,30px); line-height:1.1; font-variant:small-caps; letter-spacing:.01em; }
-  .station .titel em{ display:block; margin-top:4px; color:var(--soft); }
-  .station .info{ padding:10px 14px; font-size:14px; line-height:1.45; }
-  .station .info b{ display:block; }
-  @media (max-width:640px){
-    .station{ grid-template-columns:80px 1fr; }
-    .station .info{ grid-column:1 / -1; border-top:1px solid var(--line); }
-    .station .titel{ border-right:0; }
-    .kopf{ grid-template-columns:1fr 1fr; } .kopf span:nth-child(2){ display:none; }
-  }
+  .hero-desc{ color:var(--soft); max-width:65ch; margin:0 0 18px; }
 
-  .gruss{ border-left:4px solid var(--green-d); background:var(--green); padding:12px 16px; margin:0 0 28px; }
-  .gruss p{ margin:0 0 6px; } .gruss p:last-child{ margin:0; }
-  .hero-desc{ color:var(--soft); font-size:16px; line-height:1.55; max-width:65ch; margin:0 0 16px; font-style:italic; }
-
-  /* Aufgabenleiste wie "Aufgabe 1 · ..." */
-  .section-label{ display:flex; align-items:center; gap:10px; background:var(--gray); border:1px solid var(--line); padding:7px 12px; margin:0 0 12px; font-weight:700; font-size:15.5px; }
-  .section-label .num{ font-weight:900; }
+  .section-label{ display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:800; font-size:17px; }
+  .section-label .num{ font-family:'Gochi Hand', cursive; font-weight:400; font-size:22px; display:inline-grid; place-items:center; width:38px; height:38px; border:2.5px solid var(--ink); border-radius:50% 45% 52% 48%; background:var(--marker); flex:none; }
 
   .step{ margin-bottom:24px; }
-  .choice-row{ display:grid; gap:10px; }
+  .choice-row{ display:grid; gap:12px; }
   .choice-row.years{ grid-template-columns:repeat(3, 1fr); }
   .choice-row.jobs{ grid-template-columns:repeat(2, 1fr); }
-  @media (max-width:520px){ .choice-row.years, .choice-row.jobs{ grid-template-columns:1fr; } }
-  .choice{ background:var(--paper); border:1px solid var(--line); border-radius:0; padding:12px 14px 12px 48px; text-align:left; cursor:pointer; color:var(--ink); display:flex; flex-direction:column; gap:2px; position:relative; min-height:64px; transition:background .12s; }
-  .choice::before{ content:""; position:absolute; left:14px; top:14px; width:20px; height:20px; border:2px solid var(--line); background:var(--paper); }
-  .choice:hover{ background:var(--gray); }
-  .choice .big{ font-size:20px; font-weight:900; line-height:1.15; }
+  @media (max-width:560px){ .choice-row.years, .choice-row.jobs{ grid-template-columns:1fr; } }
+  .choice{ background:var(--paper); color:var(--ink); text-align:left; cursor:pointer; padding:14px 16px; display:flex; flex-direction:column; gap:2px; min-height:76px;
+    border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:3px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s, background .12s; }
+  .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--ink); }
+  .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--ink); }
+  .choice .big{ font-family:'Gochi Hand', cursive; font-size:32px; line-height:1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
-  .choice[aria-pressed="true"]{ background:var(--green); border-width:2px; padding:11px 13px 11px 47px; }
-  .choice[aria-pressed="true"]::before{ content:"✗"; font-size:20px; line-height:16px; text-align:center; font-weight:900; top:13px; left:13px; }
+  .choice[aria-pressed="true"]{ background:var(--marker); }
+  .choice[aria-pressed="true"] .big::after{ content:" ✔"; }
 
   .results{ scroll-margin-top:16px; }
-  .results-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; border-bottom:1px solid var(--line); padding-bottom:4px; margin:30px 0 16px; }
-  .results-head h2{ margin:0; font-size:clamp(20px,3.6vw,26px); font-variant:small-caps; letter-spacing:.01em; }
-  .linkbtn{ background:none; border:none; color:var(--ink); font-size:14.5px; font-weight:700; cursor:pointer; padding:8px 0; text-decoration:underline; }
-  .hint{ color:var(--soft); font-size:15.5px; line-height:1.5; border:1px dashed var(--hair); padding:12px 14px; font-style:italic; }
+  .results-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin:34px 0 14px; }
+  .results-head h2{ margin:0; font-size:clamp(32px,5.5vw,44px); line-height:1.05; }
+  .linkbtn{ background:none; border:none; color:var(--ink); font-size:15px; font-weight:800; cursor:pointer; padding:8px 0; text-decoration:underline wavy var(--marker) 2px; text-underline-offset:4px; }
+  .hint{ color:var(--soft); background:var(--paper); border:2px dashed var(--muted); border-radius:14px; padding:12px 16px; }
 
-  .group{ margin-bottom:24px; }
-  .group > .section-label{ background:none; border:0; border-bottom:1px solid var(--hair); padding:0 0 3px; font-size:13px; text-transform:none; color:var(--muted); font-weight:700; letter-spacing:.04em; }
-  .cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:12px; }
-  .card{ display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--line); padding:14px 16px; transition:background .12s; }
-  a.card:hover{ background:var(--gray); }
-  .card h3{ margin:0; font-size:18px; font-variant:small-caps; letter-spacing:.01em; }
-  .card p{ margin:0; font-size:15px; line-height:1.45; color:var(--soft); flex:1; }
+  /* Bereichsfarben */
+  .f-wbl{ --acc:var(--wbl); --acc-soft:var(--wbl-soft); }
+  .f-politik{ --acc:var(--pol); --acc-soft:var(--pol-soft); }
+  .f-deutsch{ --acc:var(--de); --acc-soft:var(--de-soft); }
+  .f-fachbereiche{ --acc:var(--fach); --acc-soft:var(--fach-soft); }
+
+  .group{ margin-bottom:26px; }
+  .group > .section-label{ font-family:'Gochi Hand', cursive; font-weight:400; font-size:28px; color:var(--acc); margin-bottom:10px; }
+  .group > .section-label::after{ content:""; flex:1; height:0; border-top:2.5px dashed var(--acc); opacity:.5; }
+  .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--acc); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
+  .bereich .results-head{ margin-top:0; }
+  .bereich h2{ color:var(--acc); }
+
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:16px; }
+  .card{ position:relative; display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--ink); background:var(--paper); padding:16px 18px 16px 22px; overflow:hidden;
+    border:2.5px solid var(--ink); border-radius:16px 6px 15px 7px / 7px 15px 6px 16px; box-shadow:4px 5px 0 var(--acc); transition:transform .12s, box-shadow .12s; }
+  .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--acc); }
+  a.card:hover{ transform:translate(-1px,-2px) rotate(.4deg); box-shadow:6px 7px 0 var(--acc); }
+  .card h3{ margin:0; font-size:27px; line-height:1.05; }
+  .card p{ margin:0; font-size:15.5px; line-height:1.45; color:var(--soft); flex:1; }
   .tags{ display:flex; gap:6px; flex-wrap:wrap; }
-  .tag{ font-size:12px; font-weight:700; padding:1px 8px; border:1px solid var(--line); background:var(--gray); }
-  .tag.spiel, .tag.teamspiel{ background:var(--green); }
-  .tag.bald{ background:var(--orange); border-color:var(--orange-d); }
-  .tag.fach{ background:var(--paper); border-color:var(--hair); color:var(--soft); font-weight:400; }
-  .card.is-bald{ border-style:dashed; color:var(--muted); }
-  .go{ font-weight:700; font-size:15px; text-decoration:underline; }
+  .tag{ font-size:12.5px; font-weight:800; padding:1px 9px; border-radius:999px; background:var(--acc-soft); color:var(--acc); border:1.5px solid var(--acc); }
+  .tag.spiel, .tag.teamspiel{ background:var(--marker-soft); color:var(--ink); border-color:var(--ink); }
+  .tag.bald{ background:#fff; color:var(--muted); border-style:dashed; border-color:var(--muted); }
+  .tag.fach{ background:transparent; border-color:transparent; color:var(--muted); font-weight:700; padding-left:2px; }
+  .card.is-bald{ border-style:dashed; box-shadow:none; color:var(--muted); }
+  .go{ font-weight:800; color:var(--acc); }
+  a.card:hover .go{ text-decoration:underline; }
 
-  footer{ margin-top:36px; padding-top:6px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer{ margin-top:40px; padding-top:12px; border-top:2px dashed var(--dot); font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   footer a{ color:var(--muted); }
-  .error{ color:#a33; }
+  .error{ color:#b3261e; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="kopf"><span>Lernmodule</span><span>Fit für die Klassenarbeit</span><span>AM/VM · BL</span></div>
-
-  <div class="station">
-    <div class="nr"><small>START</small><b>★</b></div>
-    <div class="titel"><h1>Fit für die Klassenarbeit</h1><em>Quizze und Lernspiele zum Üben</em></div>
-    <div class="info"><b>So geht’s</b>1. Ausbildungsjahr wählen<br>2. Beruf wählen<br>3. Modul anklicken</div>
-  </div>
-
-  <div class="gruss">
-    <p><b>Herzlich willkommen!</b></p>
-    <p>Schön, dass du hier bist. Auf dieser Seite findest du Quizze und Lernspiele, mit denen du dich in deinem Tempo auf Klassenarbeiten vorbereiten kannst. Du kannst alles so oft wiederholen, wie du möchtest, auch auf dem Handy. Viel Spaß und viel Erfolg!</p>
-  </div>
+  <header class="hero sketch">
+    <div>
+      <p class="kicker">Lernmodule für AM/VM und BL</p>
+      <h1>Fit für die <span class="mark">Klassenarbeit</span></h1>
+      <div class="gruss">
+        <b>Herzlich willkommen!</b>
+        Schön, dass du hier bist. Hier findest du Quizze und Lernspiele, mit denen du dich in deinem Tempo auf Klassenarbeiten vorbereiten kannst. Wiederhole alles so oft du willst, auch auf dem Handy. Viel Spaß und viel Erfolg!
+      </div>
+    </div>
+    <svg viewBox="0 0 300 220" role="img" aria-label="Gezeichnete Glühbirne, Stift und Sterne">
+      <g fill="none" stroke="#22252b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="150" cy="200" rx="110" ry="10" fill="#e4eeff" stroke="none"/>
+        <path d="M150 28c-36 0-60 26-60 58 0 22 12 34 22 46 7 9 9 16 9 26h58c0-10 2-17 9-26 10-12 22-24 22-46 0-32-24-58-60-58z" fill="#ffe066"/>
+        <path d="M124 160h52M128 174h44M136 188h28"/>
+        <path d="M134 156c0-26-8-36-8-52 0-8 6-12 12-12s10 6 12 14c2-8 6-14 12-14s12 4 12 12c0 16-8 26-8 52" stroke-width="2.5"/>
+        <path d="M150 4v12M92 22l9 9M208 22l-9 9M72 80h12M216 80h12" stroke="#e0574a"/>
+        <g transform="rotate(35 250 120)"><rect x="236" y="70" width="26" height="100" rx="4" fill="#ddf5ea" stroke="#1f9d6b"/><path d="M236 170l13 24 13-24" fill="#fff"/><path d="M245 186l4 8 4-8" fill="#22252b"/><path d="M236 84h26" stroke="#1f9d6b"/></g>
+        <path d="M40 120l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#efe8ff" stroke="#7a4fd0"/>
+        <path d="M60 46l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffe9e5" stroke="#e0574a" stroke-width="2.5"/>
+      </g>
+    </svg>
+  </header>
 
   <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen. Deutsch und die Fachbereiche findest du weiter unten.</p>
 
   <div class="step">
-    <p class="section-label" id="lbl-jahr"><span class="num">Schritt 1 ·</span> In welchem Ausbildungsjahr bist du?</p>
+    <p class="section-label" id="lbl-jahr"><span class="num">1</span> In welchem Ausbildungsjahr bist du?</p>
     <div class="choice-row years" role="group" aria-labelledby="lbl-jahr">
       <button class="choice" data-jahr="1" aria-pressed="false"><span class="big">1. Jahr</span><span class="small">Ausbildungsjahr</span></button>
       <button class="choice" data-jahr="2" aria-pressed="false"><span class="big">2. Jahr</span><span class="small">Ausbildungsjahr</span></button>
@@ -119,7 +140,7 @@
   </div>
 
   <div class="step">
-    <p class="section-label" id="lbl-beruf"><span class="num">Schritt 2 ·</span> Welchen Beruf lernst du?</p>
+    <p class="section-label" id="lbl-beruf"><span class="num">2</span> Welchen Beruf lernst du?</p>
     <div class="choice-row jobs" role="group" aria-labelledby="lbl-beruf">
       <button class="choice" data-beruf="amvm" aria-pressed="false"><span class="big">AM/VM</span><span class="small" data-name="amvm"></span></button>
       <button class="choice" data-beruf="bl" aria-pressed="false"><span class="big">BL</span><span class="small" data-name="bl"></span></button>
@@ -128,13 +149,13 @@
 
   <section class="results" id="results" aria-live="polite"></section>
 
-  <section class="bereich" id="bereich-deutsch" hidden>
+  <section class="bereich f-deutsch" id="bereich-deutsch" hidden>
     <div class="results-head"><h2>Deutsch</h2></div>
     <p class="hero-desc">Rechtschreibung und Zeichensetzung üben, für alle Ausbildungsjahre und Berufe.</p>
     <div class="cards"></div>
   </section>
 
-  <section class="bereich" id="bereich-fachbereiche" hidden>
+  <section class="bereich f-fachbereiche" id="bereich-fachbereiche" hidden>
     <div class="results-head"><h2>Fachbereiche</h2></div>
     <p class="hero-desc">Übungen zu Fachthemen, unabhängig von Ausbildungsjahr und Beruf.</p>
     <div class="cards"></div>
@@ -223,7 +244,7 @@
     gruppen.forEach(function(g){
       var liste = passend.filter(function(m){ return (m.fach || 'Allgemein') === g; });
       if (!liste.length) return;
-      html += '<div class="group"><p class="section-label">' + esc(g) + '</p><div class="cards">' + liste.map(card).join('') + '</div></div>';
+      html += '<div class="group f-' + esc(String(g).toLowerCase()) + '"><p class="section-label">' + esc(g) + '</p><div class="cards">' + liste.map(card).join('') + '</div></div>';
     });
     results.innerHTML = html;
     document.getElementById('reset').addEventListener('click', function(){
