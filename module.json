@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf.",
+  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"deutsch\" oder \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf.",
   "module": [
     {
       "titel": "Lohnabrechnung und Sozialversicherungen",
@@ -11,8 +11,7 @@
         1
       ],
       "berufe": [
-        "amvm",
-        "bl"
+        "amvm"
       ]
     },
     {
@@ -26,8 +25,7 @@
         3
       ],
       "berufe": [
-        "amvm",
-        "bl"
+        "amvm"
       ]
     },
     {
@@ -40,8 +38,7 @@
         2
       ],
       "berufe": [
-        "amvm",
-        "bl"
+        "amvm"
       ]
     },
     {
@@ -68,8 +65,7 @@
         3
       ],
       "berufe": [
-        "amvm",
-        "bl"
+        "amvm"
       ]
     },
     {
@@ -127,6 +123,14 @@
         "amvm",
         "bl"
       ]
+    },
+    {
+      "titel": "Rechtschreib-Werkstatt",
+      "fach": "Deutsch",
+      "art": "Spiel",
+      "beschreibung": "11 Stationen zu Rechtschreibung und Zeichensetzung, drei Fragenpools und eine Jeopardy-Runde.",
+      "link": "rechtschreib-werkstatt.html",
+      "bereich": "deutsch"
     }
   ]
 }

@@ -95,7 +95,7 @@
   <div class="brand"><span>📚</span><span>Lernmodule</span></div>
 
   <h1 class="hero-title">Fit für die Klassenarbeit</h1>
-  <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen. Übungen zu Fachthemen findest du unten unter „Fachbereiche“.</p>
+  <p class="hero-desc">Wähle dein Ausbildungsjahr und deinen Beruf. Dann siehst du die Quizze und Spiele, die zu dir passen. Deutsch und die Fachbereiche findest du weiter unten.</p>
 
   <div class="step">
     <p class="section-label" id="lbl-jahr">1 · Ausbildungsjahr</p>
@@ -116,10 +116,16 @@
 
   <section class="results" id="results" aria-live="polite"></section>
 
-  <section class="fachbereiche" id="fachbereiche" hidden>
+  <section class="bereich" id="bereich-deutsch" hidden>
+    <div class="results-head"><h2>Deutsch</h2></div>
+    <p class="hero-desc" style="margin-bottom:16px;">Rechtschreibung und Zeichensetzung üben, für alle Ausbildungsjahre und Berufe.</p>
+    <div class="cards"></div>
+  </section>
+
+  <section class="bereich" id="bereich-fachbereiche" hidden>
     <div class="results-head"><h2>Fachbereiche</h2></div>
     <p class="hero-desc" style="margin-bottom:16px;">Übungen zu Fachthemen, unabhängig von Ausbildungsjahr und Beruf.</p>
-    <div class="cards" id="fach-cards"></div>
+    <div class="cards"></div>
   </section>
 
   <footer>
@@ -227,11 +233,13 @@
     .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
     .then(function(d){
       MODULE = (d && d.module) || [];
-      var fach = MODULE.filter(function(m){ return m.bereich === 'fachbereiche'; });
-      if (fach.length){
-        document.getElementById('fach-cards').innerHTML = fach.map(card).join('');
-        document.getElementById('fachbereiche').hidden = false;
-      }
+      ['deutsch', 'fachbereiche'].forEach(function(b){
+        var liste = MODULE.filter(function(m){ return m.bereich === b; });
+        var sec = document.getElementById('bereich-' + b);
+        if (!liste.length) return;
+        sec.querySelector('.cards').innerHTML = liste.map(card).join('');
+        sec.hidden = false;
+      });
       sync();
     })
     .catch(function(){
