@@ -233,9 +233,7 @@
 
   function render(){
     if (!state.jahr || !state.beruf){
-      results.innerHTML = '<p class="hint">' + (!state.jahr && !state.beruf
-        ? 'Wähle oben dein Ausbildungsjahr und deinen Beruf.'
-        : (!state.jahr ? 'Wähle noch dein Ausbildungsjahr.' : 'Wähle noch deinen Beruf.')) + '</p>';
+      results.innerHTML = '';
       return;
     }
     var j = Number(state.jahr);
