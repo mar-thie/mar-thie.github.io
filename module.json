@@ -1,0 +1,135 @@
+{
+  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"deutsch\" oder \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf.",
+  "module": [
+    {
+      "titel": "Lohnabrechnung und Sozialversicherungen",
+      "fach": "WBL",
+      "art": "Quiz",
+      "beschreibung": "Brutto, Netto, Abzüge und die Zweige der Sozialversicherung.",
+      "link": "quiz.html?quiz=Lohnabrechnung.json",
+      "jahre": [
+        1
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Arbeitsrecht und sozialer Arbeitsschutz",
+      "fach": "WBL",
+      "art": "Quiz",
+      "beschreibung": "Arbeitsvertrag, Kündigung, Jugendarbeitsschutz und Co.",
+      "link": "quiz.html?quiz=Arbeitsrecht.json",
+      "jahre": [
+        1,
+        3
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Mission Gründung",
+      "fach": "WBL",
+      "art": "Spiel",
+      "beschreibung": "Gründe mit den Elfen die Weihnachtsmann & Co. KG: Missionen, Brettspiel und Klassenarbeits-Probe.",
+      "link": "wbl-gruendung-mission.html",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Kostenrechnung",
+      "fach": "WBL",
+      "art": "Quiz",
+      "beschreibung": "Kosten, Kalkulation und Deckungsbeitrag üben.",
+      "link": "quiz.html?quiz=Kostenrechnung.json",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Betriebsrat und Mitbestimmung",
+      "fach": "WBL",
+      "art": "Quiz",
+      "beschreibung": "Wahl, Aufgaben und Rechte des Betriebsrats.",
+      "link": "quiz.html?quiz=data.json",
+      "jahre": [
+        3
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Filtrieren und Mischen",
+      "fach": "Fachkunde",
+      "art": "Quiz",
+      "beschreibung": "Kuchenfiltration, Drucknutsche, Kammerfilterpresse, Gemische. Allein oder im Team.",
+      "link": "Quiz_Filtrieren_Mischen.html",
+      "bereich": "fachbereiche"
+    },
+    {
+      "titel": "Pneumatik-Labor",
+      "fach": "Fachkunde",
+      "art": "Spiel",
+      "beschreibung": "Pneumatische Bauteile und Schaltungen erkunden und üben.",
+      "link": "Pneumatik-Labor(1).html",
+      "bereich": "fachbereiche"
+    },
+    {
+      "titel": "Kunststoff-Fragenwand",
+      "fach": "Fachkunde",
+      "art": "Teamspiel",
+      "beschreibung": "Kunststoff- und Klebstofftechnologie: 5 Kategorien, 25 Fragen.",
+      "link": "fragenwand-kunststoff.html",
+      "bereich": "fachbereiche"
+    },
+    {
+      "titel": "Künstliche Intelligenz",
+      "fach": "Politik",
+      "art": "Quiz",
+      "beschreibung": "Grundlagen, Chancen und Risiken von KI.",
+      "link": "quiz.html?quiz=ki.json",
+      "jahre": [
+        1,
+        2,
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "KI-Memory",
+      "fach": "Politik",
+      "art": "Spiel",
+      "beschreibung": "Finde die passenden Paare rund um KI-Begriffe.",
+      "link": "ki-memory.html",
+      "jahre": [
+        1,
+        2,
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Rechtschreib-Werkstatt",
+      "fach": "Deutsch",
+      "art": "Spiel",
+      "beschreibung": "11 Stationen zu Rechtschreibung und Zeichensetzung, drei Fragenpools und eine Fragenwand.",
+      "link": "rechtschreib-werkstatt.html",
+      "bereich": "deutsch"
+    }
+  ]
+}
