@@ -84,11 +84,11 @@
       "bereich": "fachbereiche"
     },
     {
-      "titel": "Kunststoff-Jeopardy",
+      "titel": "Kunststoff-Fragenwand",
       "fach": "Fachkunde",
       "art": "Teamspiel",
       "beschreibung": "Kunststoff- und Klebstofftechnologie: 5 Kategorien, 25 Fragen.",
-      "link": "jeopardy/kunststoff-jeopardy-standalone.html",
+      "link": "fragenwand-kunststoff.html",
       "bereich": "fachbereiche"
     },
     {
@@ -127,7 +127,7 @@
       "titel": "Rechtschreib-Werkstatt",
       "fach": "Deutsch",
       "art": "Spiel",
-      "beschreibung": "11 Stationen zu Rechtschreibung und Zeichensetzung, drei Fragenpools und eine Jeopardy-Runde.",
+      "beschreibung": "11 Stationen zu Rechtschreibung und Zeichensetzung, drei Fragenpools und eine Fragenwand.",
       "link": "rechtschreib-werkstatt.html",
       "bereich": "deutsch"
     }
