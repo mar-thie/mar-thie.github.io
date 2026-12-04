@@ -47,9 +47,9 @@
   .hero .kicker{ font-weight:800; color:var(--soft); margin:0 0 4px; font-size:15px; }
   .hero h1{ margin:0 0 14px; font-size:clamp(30px,4.4vw,42px); line-height:1.05; }
   .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
-  .gruss{ position:relative; background:var(--marker-soft); border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:8px 14px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
+  .gruss{ position:relative; background:#d6e1ec; border-left:6px solid #7d98b3 !important; border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:8px 14px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
   .gruss b{ font-family:'Gochi Hand', cursive; font-weight:400; font-size:21px; line-height:1; margin-right:4px; }
-  .hero svg{ width:100%; height:auto; max-height:150px; }
+  .hero svg{ width:100%; height:auto; max-height:170px; }
   @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:110px; order:-1; } }
 
   .auftrag{ display:flex; gap:12px; align-items:flex-start; font-size:18px; line-height:1.45; margin:0 0 22px; }
@@ -133,30 +133,35 @@
       <h1>Fit für Klassenarbeit, Prüfung und <span class="mark">das Leben</span></h1>
       <div class="gruss"><b>Herzlich willkommen!</b> Hier übst du mit Quizzen und Lernspielen in deinem Tempo, so oft du willst, auch auf dem Handy. Viel Spaß und viel Erfolg!</div>
     </div>
-    <svg viewBox="0 0 300 220" role="img" aria-label="Gezeichneter Smiley mit Stift">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Skizze: ein Samen wächst in vier Schritten zur blühenden Pflanze">
       <defs>
-        <filter id="rau" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter>
-        <filter id="rau2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
-        <pattern id="schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 3.5h7" stroke="#f2c230" stroke-width="2.2"/></pattern>
+        <filter id="rau" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+        <filter id="rau2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
       </defs>
-      <!-- Farbflächen leicht versetzt wie mit Marker ausgemalt -->
       <g filter="url(#rau2)" stroke="none">
-        <ellipse cx="152" cy="201" rx="104" ry="9" fill="#e4eeff"/>
-        <circle cx="154" cy="106" r="70" fill="#f6d46b"/>
-        <path d="M100 70c10-20 30-32 50-34" fill="none" stroke="url(#schraffur)" stroke-width="16" stroke-linecap="round"/>
-
-        <g transform="rotate(35 250 120)"><path d="M239 74h24l-1 96h-24z" fill="#ddf5ea"/></g>
-
+        <ellipse cx="150" cy="206" rx="140" ry="8" fill="#e4eeff"/>
+        <path d="M18 162l48 1-6 37-36-1z" fill="#f1b38a"/><path d="M90 162l48 1-6 37-36-1z" fill="#f1b38a"/><path d="M162 162l48 1-6 37-36-1z" fill="#f1b38a"/><path d="M234 162l48 1-6 37-36-1z" fill="#f1b38a"/>
+        <path d="M34 157c5-5 11-5 16 0z" fill="#8a5a3c"/>
+        <path d="M107 120c-12-6-18-2-20 4 8 4 15 3 20-4zM121 112c10-8 18-6 21 0-7 6-15 6-21 0z" fill="#9fd98a"/>
+        <path d="M184 96c-16-8-24-2-26 6 10 6 20 4 26-6zM190 120c14-8 22-4 24 4-9 6-18 5-24-4zM186 72c-10-10-4-22 2-24 6 8 6 18-2 24z" fill="#8fd07a"/>
+        <path d="M252 120c-14-6-22-1-24 6 9 5 18 3 24-6zM266 104c13-8 21-4 23 4-9 6-17 5-23-4z" fill="#8fd07a"/>
+        <circle cx="273.0" cy="52.0" r="9.5" fill="#ffd25e"/><circle cx="265.5" cy="65.0" r="9.5" fill="#ffd25e"/><circle cx="250.5" cy="65.0" r="9.5" fill="#ffd25e"/><circle cx="243.0" cy="52.0" r="9.5" fill="#ffd25e"/><circle cx="250.5" cy="39.0" r="9.5" fill="#ffd25e"/><circle cx="265.5" cy="39.0" r="9.5" fill="#ffd25e"/>
+        <circle cx="258" cy="52" r="8" fill="#e0574a"/>
       </g>
-      <!-- Tuschelinien, doppelt und rau gezeichnet -->
-      <g fill="none" stroke="#22252b" stroke-linecap="round" stroke-linejoin="round" filter="url(#rau)">
-        <path d="M150 32c-40 1-70 32-70 72 1 40 32 70 72 70 40-1 70-32 69-72-1-39-32-71-71-70z" stroke-width="3.6"/>
-        <path d="M146 36c-35 3-62 32-62 67" stroke-width="1.4" opacity=".7"/>
-        <path d="M125 90c0 3 0 6 1 8M175 90c0 3 0 6 0 8" stroke-width="6"/>
-        <path d="M118 130c10 13 22 18 34 18 13 0 25-5 34-18" stroke-width="3.4"/>
-
-        <g transform="rotate(35 250 120)"><path d="M236 70l26 1-1 100-25-1z" stroke="#1f9d6b" stroke-width="3.2"/><path d="M236 84c9 1 17-1 26 0" stroke="#1f9d6b" stroke-width="2.6"/><path d="M236 170l13 24 13-24" stroke-width="3"/><path d="M245 186l4 8 4-8" fill="#22252b" stroke-width="2"/></g>
-
+      <g fill="none" stroke="#22252b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#rau)">
+        <path d="M16 161c18-1 35 1 52 0M18 163l6 37c12 1 24-1 36 0l6-37M17 170c17 1 34-1 50 0" />
+        <path d="M20 166l5 33M63 166l-5 33" stroke-width="1.2" opacity=".6"/><path d="M88 161c18-1 35 1 52 0M90 163l6 37c12 1 24-1 36 0l6-37M89 170c17 1 34-1 50 0" />
+        <path d="M92 166l5 33M135 166l-5 33" stroke-width="1.2" opacity=".6"/><path d="M160 161c18-1 35 1 52 0M162 163l6 37c12 1 24-1 36 0l6-37M161 170c17 1 34-1 50 0" />
+        <path d="M164 166l5 33M207 166l-5 33" stroke-width="1.2" opacity=".6"/><path d="M232 161c18-1 35 1 52 0M234 163l6 37c12 1 24-1 36 0l6-37M233 170c17 1 34-1 50 0" />
+        <path d="M236 166l5 33M279 166l-5 33" stroke-width="1.2" opacity=".6"/>
+        <path d="M30 160c8-2 16 1 24-1"/>
+        <path d="M38 153c3-5 9-5 11 1 0 4-6 6-9 4" />
+        <path d="M114 160c0-14-1-28 1-44M114 130c-6-8-16-12-26-7 6 7 17 9 26 7zM115 120c6-8 16-12 26-7-6 7-16 9-26 7z"/>
+        <path d="M186 160c0-28-2-58 1-88M186 104c-8-10-20-14-30-8 8 8 21 11 30 8zM187 126c8-10 20-12 28-6-8 8-20 10-28 6zM187 74c-10-8-10-20-2-26 6 8 8 18 2 26z"/>
+        <path d="M258 160c0-30-2-62 0-88M257 122c-8-8-20-10-28-4 8 7 20 9 28 4zM259 108c8-8 20-10 28-4-8 7-20 9-28 4z"/>
+        <circle cx="273.0" cy="52.0" r="9.5"/><circle cx="265.5" cy="65.0" r="9.5"/><circle cx="250.5" cy="65.0" r="9.5"/><circle cx="243.0" cy="52.0" r="9.5"/><circle cx="250.5" cy="39.0" r="9.5"/><circle cx="265.5" cy="39.0" r="9.5"/>
+        <circle cx="258" cy="52" r="8" fill="#e0574a"/>
+        <path d="M66 140c8-6 14-6 22-2M82 134l6 4-5 5M138 120c10-8 18-8 26-4M156 114l7 3-4 6M210 104c10-8 18-8 26-4M228 98l7 3-4 6" stroke="#2f6fdb" stroke-width="2.2"/>
       </g>
     </svg>
   </header>
