@@ -6,13 +6,13 @@
 <title>Lernmodule – Fit für Klassenarbeit, Prüfung und das Leben</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,-100..100,0..100&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
   /* VOICE: freundlich, klar, für Azubis
      IDEA: Sketchnote auf Punktraster – Kärtchen mit Tuschelinie und Textmarker
      PICTURE: Kopf mit gezeichneten Doodles (Glühbirne, Stift, Stern)
      COLOUR: je Bereich eine Farbe (WBL blau, Politik lila, Deutsch koralle, Fachbereiche grün), Gelb als Marker
-     TYPE/LAYOUT: Shantell Sans (bouncy, informell; ähnlich „Le Petit Cochon“) für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
+     TYPE/LAYOUT: Mali (ähnlich „Le Petit Cochon“) für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
   :root{
     --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#fffdf8; --bg:#2b313d; --dot:#414a5a; --on-bg:#f3f4f7; --on-bg-soft:#c3c9d4; --shadow:#14171d;
     --marker:#ffe066; --marker-soft:#fff6c7;
@@ -22,11 +22,12 @@
     --fach:#1f9d6b; --fach-soft:#ddf5ea;
     --acc:var(--wbl); --acc-soft:var(--wbl-soft);
     color-scheme: light;
+    --hfont:'Mali', 'Comic Sans MS', cursive;
   }
   *{ box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
   body{ margin:0; color:var(--ink); font:16.5px/1.55 'Nunito', system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;
     background:var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0/22px 22px; }
-  h1,h2,h3,.hand{ font-family:'Shantell Sans', 'Comic Sans MS', cursive; font-weight:700; font-variation-settings:'BNCE' 60, 'INFM' 100; letter-spacing:.01em; text-wrap:balance; }
+  h1,h2,h3,.hand{ font-family:var(--hfont); font-weight:700; letter-spacing:.01em; text-wrap:balance; }
   button{ font-family:inherit; touch-action:manipulation; }
   :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
@@ -48,7 +49,7 @@
   .hero h1{ margin:0 0 14px; font-size:clamp(26px,3.6vw,36px); line-height:.98; text-transform:uppercase; letter-spacing:.01em; }
   .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
   .gruss{ position:relative; background:#d6e1ec; border-left:6px solid #7d98b3 !important; border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:8px 14px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
-  .gruss b{ font-family:'Shantell Sans', cursive; font-weight:700; font-variation-settings:'BNCE' 60, 'INFM' 100; font-size:17px; line-height:1; margin-right:4px; }
+  .gruss b{ font-family:var(--hfont); font-weight:700; font-size:17px; line-height:1; margin-right:4px; }
   .hero svg{ width:100%; height:auto; max-height:170px; }
   @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:110px; order:-1; } }
 
@@ -58,7 +59,7 @@
   .hero-desc{ color:var(--soft); max-width:65ch; margin:0 0 18px; }
 
   .section-label{ display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:800; font-size:17px; }
-  .section-label .num{ font-family:'Shantell Sans', cursive; font-weight:700; font-variation-settings:'BNCE' 60, 'INFM' 100; font-size:22px; display:inline-grid; place-items:center; width:38px; height:38px; border:2.5px solid var(--ink); border-radius:50% 45% 52% 48%; background:var(--marker); flex:none; }
+  .section-label .num{ font-family:var(--hfont); font-weight:700; font-size:22px; display:inline-grid; place-items:center; width:38px; height:38px; border:2.5px solid var(--ink); border-radius:50% 45% 52% 48%; background:var(--marker); flex:none; }
 
   .step{ margin-bottom:24px; }
   .choice-row{ display:grid; gap:12px; }
@@ -70,7 +71,7 @@
   .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--shadow); }
   .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--shadow); }
   .choice-row .choice{ justify-content:center; }
-  .choice .big{ font-family:'Shantell Sans', cursive; font-weight:700; font-variation-settings:'BNCE' 60, 'INFM' 100; font-size:26px; line-height:1.1; }
+  .choice .big{ font-family:var(--hfont); font-weight:700; font-size:26px; line-height:1.1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
   /* Auswahlfelder: Abstufungen einer warmen Gelb-Orange-Familie */
   .choice{ background:var(--c, var(--paper)); }
@@ -97,7 +98,7 @@
   .f-fachbereiche{ --acc:var(--fach); --acc-soft:var(--fach-soft); }
 
   .group{ margin-bottom:26px; }
-  .group > .section-label{ font-family:'Shantell Sans', cursive; font-weight:700; font-variation-settings:'BNCE' 60, 'INFM' 100; font-size:22px; color:var(--acc); margin-bottom:10px; }
+  .group > .section-label{ font-family:var(--hfont); font-weight:700; font-size:22px; color:var(--acc); margin-bottom:10px; }
   .group > .section-label::after{ content:""; flex:1; height:0; border-top:2.5px dashed var(--acc); opacity:.5; }
   .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
   .bereich .results-head{ margin-top:0; }
