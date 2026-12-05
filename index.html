@@ -104,6 +104,9 @@
   .group > .section-label{ font-family:var(--hfont); font-weight:700; font-size:27px; color:var(--acc); margin-bottom:10px; }
   .group > .section-label::after{ content:""; flex:1; height:0; border-top:2.5px dashed var(--acc); opacity:.5; }
   .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
+  .mit-skizze{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:20px; align-items:center; }
+  .mit-skizze .skizze{ width:100%; height:auto; }
+  @media (max-width:700px){ .mit-skizze{ grid-template-columns:1fr; } .mit-skizze .skizze{ max-width:260px; justify-self:center; } }
   .bereich .results-head{ margin-top:0; }
   .bereich h2{ color:var(--acc); }
 
@@ -198,7 +201,32 @@
   <section class="bereich f-deutsch" id="bereich-deutsch" hidden>
     <div class="results-head"><h2>Deutsch</h2></div>
     <p class="hero-desc">Rechtschreibung und Zeichensetzung üben, für alle Ausbildungsjahre und Berufe.</p>
-    <div class="cards"></div>
+    <div class="mit-skizze">
+      <div class="cards"></div>
+      <svg class="skizze" viewBox="0 0 320 200" role="img" aria-label="Skizze: Heft mit korrigiertem Wort, Satzzeichen und Stift">
+        <g filter="url(#wellig)" stroke="none">
+          <path d="M20 36l210-6 4 144-210 6z" fill="#fff"/>
+          <path d="M40 104c28-1 56-1 84-3" stroke="#ffe066" stroke-width="16" fill="none" stroke-linecap="round"/>
+        </g>
+        <g fill="none" stroke="#22252b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wellig)">
+          <path d="M20 36c70-2 140-4 210-6l4 144c-70 2-140 4-210 6z"/>
+          <path d="M125 33l3 144"/>
+          <path d="M38 140c24-1 48-1 72-2M38 158c20-1 40-1 62-2M142 140c24-1 48-1 72-2M142 158c20-1 40-1 60-2" stroke="#9aa6b8" stroke-width="1.8"/>
+        </g>
+        <text x="42" y="72" font-family="'Gaegu DE', cursive" font-weight="700" font-size="17" fill="#e0574a">d statt t!</text>
+        <path d="M95 74c4 8 2 14-4 18" fill="none" stroke="#e0574a" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="40" y="110" font-family="'Gaegu DE', cursive" font-weight="700" font-size="24" fill="#22252b">Standort</text>
+        <text x="146" y="80" font-family="'Gaegu DE', cursive" font-weight="700" font-size="18" fill="#2f6fdb">Komma?</text>
+        <text x="146" y="114" font-family="'Gaegu DE', cursive" font-weight="700" font-size="28" fill="#e0574a" letter-spacing="-2">, . ? !</text>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wellig)">
+          <path d="M296 30l16 12-44 92-18 10 0-20z" fill="#ddf5ea" stroke="#1f9d6b" stroke-width="3"/>
+          <path d="M254 126l14 8" stroke="#1f9d6b" stroke-width="2.4"/>
+          <path d="M250 144l0-9 7 4z" fill="#22252b" stroke="#22252b" stroke-width="2"/>
+          <path d="M290 50l14 10" stroke="#1f9d6b" stroke-width="2.4"/>
+          <path d="M150 124c8-5 14 3 22-2s14 3 22-2" stroke="#e0574a" stroke-width="2.6"/>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <section class="bereich f-fachbereiche" id="bereich-fachbereiche" hidden>
