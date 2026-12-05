@@ -50,7 +50,8 @@
   .hero .kicker{ font-weight:800; color:var(--soft); margin:0 0 4px; font-size:15px; }
   .hero h1{ margin:0 0 14px; font-size:clamp(32px,4.4vw,46px); line-height:.9; text-transform:uppercase; letter-spacing:.01em; }
   .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
-  .gruss{ position:relative; background:#d6e1ec; border-left:6px solid #7d98b3 !important; border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:8px 14px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
+  .gruss{ position:relative; isolation:isolate; padding:9px 16px 9px 20px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
+  .gruss::before{ content:""; position:absolute; inset:0; z-index:-1; background:#d6e1ec; border:2.5px solid var(--ink); border-left:7px solid #7d98b3; border-radius:12px; filter:url(#wellig); }
   .gruss b{ font-family:var(--hfont); font-weight:700; font-size:21px; line-height:1; margin-right:4px; }
   .hero svg{ width:100%; height:auto; max-height:170px; }
   @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:110px; order:-1; } }
@@ -129,6 +130,7 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wellig" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
 <div class="wrap">
   <header class="hero sketch">
     <div>
