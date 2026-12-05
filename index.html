@@ -6,13 +6,13 @@
 <title>Lernmodule – Fit für Klassenarbeit, Prüfung und das Leben</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
   /* VOICE: freundlich, klar, für Azubis
      IDEA: Sketchnote auf Punktraster – Kärtchen mit Tuschelinie und Textmarker
      PICTURE: Kopf mit gezeichneten Doodles (Glühbirne, Stift, Stern)
      COLOUR: je Bereich eine Farbe (WBL blau, Politik lila, Deutsch koralle, Fachbereiche grün), Gelb als Marker
-     TYPE/LAYOUT: Mali (ähnlich „Le Petit Cochon“) für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
+     TYPE/LAYOUT: Gaegu (Marias Wahl) für Überschriften, Nunito für Text; eine Spalte, Karten im Raster */
   :root{
     --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#fffdf8; --bg:#2b313d; --dot:#414a5a; --on-bg:#f3f4f7; --on-bg-soft:#c3c9d4; --shadow:#14171d;
     --marker:#ffe066; --marker-soft:#fff6c7;
@@ -22,7 +22,7 @@
     --fach:#1f9d6b; --fach-soft:#ddf5ea;
     --acc:var(--wbl); --acc-soft:var(--wbl-soft);
     color-scheme: light;
-    --hfont:'Mali', 'Comic Sans MS', cursive;
+    --hfont:'Gaegu', 'Comic Sans MS', cursive;
   }
   *{ box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
   body{ margin:0; color:var(--ink); font:16.5px/1.55 'Nunito', system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;
@@ -46,10 +46,10 @@
   /* Kopf */
   .hero{ display:grid; grid-template-columns:2.2fr 1fr; gap:24px; align-items:center; padding:clamp(20px,4vw,36px); margin-bottom:26px; }
   .hero .kicker{ font-weight:800; color:var(--soft); margin:0 0 4px; font-size:15px; }
-  .hero h1{ margin:0 0 14px; font-size:clamp(26px,3.6vw,36px); line-height:.98; text-transform:uppercase; letter-spacing:.01em; }
+  .hero h1{ margin:0 0 14px; font-size:clamp(32px,4.4vw,46px); line-height:.9; text-transform:uppercase; letter-spacing:.01em; }
   .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
   .gruss{ position:relative; background:#d6e1ec; border-left:6px solid #7d98b3 !important; border:2px solid var(--ink); border-radius:14px 6px 14px 6px; padding:8px 14px; margin:0; font-size:15px; line-height:1.45; max-width:52ch; }
-  .gruss b{ font-family:var(--hfont); font-weight:700; font-size:17px; line-height:1; margin-right:4px; }
+  .gruss b{ font-family:var(--hfont); font-weight:700; font-size:21px; line-height:1; margin-right:4px; }
   .hero svg{ width:100%; height:auto; max-height:170px; }
   @media (max-width:700px){ .hero{ grid-template-columns:1fr; } .hero svg{ max-height:110px; order:-1; } }
 
@@ -71,7 +71,7 @@
   .choice:hover{ transform:translate(-1px,-2px) rotate(-.4deg); box-shadow:5px 6px 0 var(--shadow); }
   .choice:active{ transform:translate(2px,3px); box-shadow:1px 1px 0 var(--shadow); }
   .choice-row .choice{ justify-content:center; }
-  .choice .big{ font-family:var(--hfont); font-weight:700; font-size:26px; line-height:1.1; }
+  .choice .big{ font-family:var(--hfont); font-weight:700; font-size:32px; line-height:1.1; }
   .choice .small{ font-size:14px; color:var(--soft); hyphens:auto; overflow-wrap:break-word; }
   /* Auswahlfelder: Abstufungen einer warmen Gelb-Orange-Familie */
   .choice{ background:var(--c, var(--paper)); }
@@ -82,12 +82,12 @@
   [data-beruf="bl"]{ --c:#8fe0bd; }
   .choice[aria-pressed="true"]{ background:var(--c); box-shadow:0 0 0 4px #fffdf8, 6px 8px 0 4px var(--shadow); transform:translateY(-2px); }
   .choice{ position:relative; padding-right:40px; }
-  .choice-row.years .big{ font-size:clamp(18px,2.1vw,21px); white-space:nowrap; }
+  .choice-row.years .big{ font-size:clamp(22px,2.6vw,27px); white-space:nowrap; }
   .choice[aria-pressed="true"]::after{ content:"✔"; position:absolute; right:12px; top:8px; font-size:24px; font-weight:800; }
 
   .results{ scroll-margin-top:16px; }
   .results-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin:34px 0 14px; }
-  .results-head h2{ margin:0; font-size:clamp(26px,4.4vw,34px); line-height:1.1; }
+  .results-head h2{ margin:0; font-size:clamp(32px,5.2vw,42px); line-height:1.1; }
   .linkbtn{ background:none; border:none; color:var(--ink); font-size:15px; font-weight:800; cursor:pointer; padding:8px 0; text-decoration:underline wavy var(--marker) 2px; text-underline-offset:4px; }
   .hint{ color:var(--soft); background:var(--paper); border:2px dashed var(--muted); border-radius:14px; padding:12px 16px; }
 
@@ -98,7 +98,7 @@
   .f-fachbereiche{ --acc:var(--fach); --acc-soft:var(--fach-soft); }
 
   .group{ margin-bottom:26px; }
-  .group > .section-label{ font-family:var(--hfont); font-weight:700; font-size:22px; color:var(--acc); margin-bottom:10px; }
+  .group > .section-label{ font-family:var(--hfont); font-weight:700; font-size:27px; color:var(--acc); margin-bottom:10px; }
   .group > .section-label::after{ content:""; flex:1; height:0; border-top:2.5px dashed var(--acc); opacity:.5; }
   .bereich{ margin-top:34px; padding:clamp(16px,3vw,26px); background:var(--acc-soft); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:22px 8px 20px 9px / 9px 20px 8px 22px; }
   .bereich .results-head{ margin-top:0; }
@@ -109,7 +109,7 @@
     border:2.5px solid var(--ink); border-radius:16px 6px 15px 7px / 7px 15px 6px 16px; box-shadow:4px 5px 0 var(--acc); transition:transform .12s, box-shadow .12s; }
   .card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--acc); }
   a.card:hover{ transform:translate(-1px,-2px) rotate(.4deg); box-shadow:6px 7px 0 var(--acc); }
-  .card h3{ margin:0; font-size:21px; line-height:1.15; }
+  .card h3{ margin:0; font-size:26px; line-height:1.15; }
   .card p{ margin:0; font-size:15.5px; line-height:1.45; color:var(--soft); flex:1; }
   .tags{ display:flex; gap:6px; flex-wrap:wrap; }
   .tag{ font-size:12.5px; font-weight:800; padding:1px 9px; border-radius:999px; background:var(--acc-soft); color:var(--acc); border:1.5px solid var(--acc); }
