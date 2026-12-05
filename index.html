@@ -115,6 +115,12 @@
   .mit-skizze .skizze{ width:100%; height:auto; }
   @media (max-width:700px){ .mit-skizze{ grid-template-columns:1fr; } .mit-skizze .skizze{ max-width:260px; justify-self:center; } }
   .bereich .results-head{ margin-top:0; }
+  /* WBL/Politik-Gruppen und Auswahl als Kästen */
+  .results > .group{ padding:clamp(14px,3vw,22px); background:var(--acc-soft); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:20px 8px 18px 9px / 9px 18px 8px 20px; }
+  .results > .group > .section-label{ color:var(--acc); }
+  .results > .group > .section-label::after{ border-color:var(--acc); }
+  .auswahl{ padding:clamp(16px,3vw,26px); background:var(--paper); border:2.5px solid var(--ink); box-shadow:5px 6px 0 var(--shadow); border-radius:18px 7px 16px 6px / 7px 16px 6px 18px; margin-bottom:10px; }
+  .auswahl .step:last-child{ margin-bottom:0; }
   .bereich h2{ color:var(--acc); }
 
   .cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:16px; }
@@ -182,6 +188,7 @@
     </svg>
   </header>
 
+  <section class="auswahl">
   <div class="auftrag">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 31l3-8 14-14 5 5-14 14z" fill="#ffe066" transform="translate(1.5 1.5)"/><g fill="none" stroke="#22252b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rau2)"><path d="M8 32c1-3 2-6 3-9 5-6 11-11 16-16 2 2 4 4 6 6-5 6-11 11-16 16-3 1-6 2-9 3z"/><path d="M11 23c2 2 4 4 6 6M24 10c2 2 4 4 6 6M7 36c6-1 12 1 18-1"/></g></svg>
     <div><b>Wähle dein Ausbildungsjahr und deinen Beruf.</b> Dann siehst du die Quizze und Spiele, die zu dir passen. Deutsch und die Fachbereiche findest du weiter unten.</div>
@@ -203,6 +210,7 @@
       <button class="choice" data-beruf="bl" aria-pressed="false"><span class="big">BL</span></button>
     </div>
   </div>
+  </section>
 
   <section class="results" id="results" aria-live="polite"></section>
 
