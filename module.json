@@ -68,38 +68,6 @@
       ]
     },
     {
-      "titel": "Mischwerk-Simulator TBSim",
-      "fach": "Fachkunde",
-      "art": "Simulator",
-      "beschreibung": "Ein Transportbeton-Mischwerk im Browser steuern: Aufträge fahren, Störungen beheben und für die Abschlussprüfung üben.",
-      "autor": "QS, 2026",
-      "link": "https://quvisan.github.io/TBSim/",
-      "jahre": [
-        1,
-        2,
-        3
-      ],
-      "berufe": [
-        "amvm"
-      ]
-    },
-    {
-      "titel": "Prüfungssimulator Transportbeton",
-      "fach": "Fachkunde",
-      "art": "Simulator",
-      "beschreibung": "Abschlussprüfung an der Mischanlage üben: Sollwerte planen, Anlage fahren, Störungen lösen, dazu schriftliche Aufgaben im PAL-Stil.",
-      "autor": "QS, 2026",
-      "link": "https://quvisan.github.io/TBSim/pruefung.html",
-      "jahre": [
-        1,
-        2,
-        3
-      ],
-      "berufe": [
-        "amvm"
-      ]
-    },
-    {
       "titel": "Filtrieren und Mischen",
       "fach": "Fachkunde",
       "art": "Quiz",
@@ -121,6 +89,24 @@
       "art": "Teamspiel",
       "beschreibung": "Kunststoff- und Klebstofftechnologie: 5 Kategorien, 25 Fragen.",
       "link": "fragenwand-kunststoff.html",
+      "bereich": "fachbereiche"
+    },
+    {
+      "titel": "Mischwerk-Simulator TBSim",
+      "fach": "Fachkunde",
+      "art": "Simulator",
+      "beschreibung": "Ein Transportbeton-Mischwerk im Browser steuern: Aufträge fahren, Störungen beheben und für die Abschlussprüfung üben. Für VM Transportbeton.",
+      "autor": "QS, 2026",
+      "link": "https://quvisan.github.io/TBSim/",
+      "bereich": "fachbereiche"
+    },
+    {
+      "titel": "Prüfungssimulator Transportbeton",
+      "fach": "Fachkunde",
+      "art": "Simulator",
+      "beschreibung": "Abschlussprüfung an der Mischanlage üben: Sollwerte planen, Anlage fahren, Störungen lösen, dazu schriftliche Aufgaben im PAL-Stil. Für VM Transportbeton.",
+      "autor": "QS, 2026",
+      "link": "https://quvisan.github.io/TBSim/pruefung.html",
       "bereich": "fachbereiche"
     },
     {
