@@ -50,7 +50,7 @@
   .results > .group > .section-label{ color:var(--acc-light); }
   .results > .group > .section-label::after{ border-color:var(--acc-light); }
   .section-label .num{ color:var(--ink); }
-  .f-wbl{ --acc-light:var(--wbl); } .f-politik{ --acc-light:var(--pol); }
+  .f-wbl{ --acc-light:var(--wbl); } .f-politik{ --acc-light:var(--pol); } .f-fachkunde{ --acc-light:var(--fach); }
 
   /* Kopf */
   .hero{ display:grid; grid-template-columns:2.2fr 1fr; gap:24px; align-items:center; padding:clamp(20px,4vw,36px); margin-bottom:26px; }
@@ -105,7 +105,7 @@
   .f-wbl{ --acc:var(--wbl); --acc-soft:var(--wbl-soft); }
   .f-politik{ --acc:var(--pol); --acc-soft:var(--pol-soft); }
   .f-deutsch{ --acc:var(--de); --acc-soft:var(--de-soft); }
-  .f-fachbereiche{ --acc:var(--fach); --acc-soft:var(--fach-soft); }
+  .f-fachbereiche, .f-fachkunde{ --acc:var(--fach); --acc-soft:var(--fach-soft); }
 
   .group{ margin-bottom:26px; }
   .group > .section-label{ font-family:var(--hfont); font-weight:700; font-size:27px; color:var(--acc); margin-bottom:10px; }
@@ -137,6 +137,7 @@
   .tag.fach{ background:transparent; border-color:transparent; color:var(--muted); font-weight:700; padding-left:2px; }
   .card.is-bald{ border-style:dashed; box-shadow:none; color:var(--muted); }
   .go{ font-weight:800; color:var(--acc); }
+  .card .autor{ font-size:13px; color:var(--muted); font-style:italic; }
   a.card:hover .go{ text-decoration:underline; }
 
   footer{ margin-top:40px; padding-top:12px; border-top:2px dashed var(--dot); font-size:13.5px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
@@ -343,8 +344,11 @@
       return '<div class="card is-bald"><div class="tags">' + tags + '<span class="tag bald">Bald verfügbar</span></div>' +
              '<h3>' + esc(m.titel) + '</h3><p>' + esc(m.beschreibung) + '</p></div>';
     }
-    return '<a class="card" href="' + esc(m.link) + '"><div class="tags">' + tags + '</div>' +
-           '<h3>' + esc(m.titel) + '</h3><p>' + esc(m.beschreibung) + '</p><span class="go">Los geht’s →</span></a>';
+    var extern = /^https?:\/\//.test(m.link || '');
+    return '<a class="card" href="' + esc(m.link) + '"' + (extern ? ' target="_blank" rel="noopener"' : '') + '><div class="tags">' + tags + '</div>' +
+           '<h3>' + esc(m.titel) + '</h3><p>' + esc(m.beschreibung) + '</p>' +
+           (m.autor ? '<span class="autor">Autor: ' + esc(m.autor) + '</span>' : '') +
+           '<span class="go">' + (extern ? 'Öffnen ↗' : 'Los geht’s →') + '</span></a>';
   }
 
   function render(){

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"deutsch\" oder \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf.",
+  "_hinweis": "Katalog der Startseite. jahre: 1, 2, 3. berufe: \"amvm\" und/oder \"bl\". bald: true = noch nicht anklickbar. bereich: \"deutsch\" oder \"fachbereiche\" = eigener Bereich unten, unabhängig von Jahr und Beruf. autor: optional, wird auf der Karte angezeigt. Links mit http(s) öffnen in neuem Tab.",
   "module": [
     {
       "titel": "Lohnabrechnung und Sozialversicherungen",
@@ -61,6 +61,22 @@
       "beschreibung": "Wahl, Aufgaben und Rechte des Betriebsrats.",
       "link": "quiz.html?quiz=data.json",
       "jahre": [
+        3
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
+      "titel": "Mischwerk-Simulator TBSim",
+      "fach": "Fachkunde",
+      "art": "Simulator",
+      "beschreibung": "Ein Transportbeton-Mischwerk im Browser steuern: Aufträge fahren, Störungen beheben und für die Abschlussprüfung üben.",
+      "autor": "QS, 2026",
+      "link": "https://quvisan.github.io/TBSim/",
+      "jahre": [
+        1,
+        2,
         3
       ],
       "berufe": [
