@@ -68,6 +68,133 @@
       ]
     },
     {
+      "titel": "Übungsraum: Berufsausbildung und lebenslanges Lernen",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Duales System, Ausbildungsvertrag, Pflichten, Fortbildung und Umschulung. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=ausbildung",
+      "jahre": [
+        1
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Lohnabrechnung und Sozialversicherungen",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Brutto-Netto rechnen, Sozialversicherungen zuordnen, Fehler finden. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=lohn",
+      "jahre": [
+        1
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Rechtsgeschäfte und Vertragsrecht",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Geschäftsfähigkeit, Nichtigkeit, Anfechtung, Vertragsarten und Fristen. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=vertrag",
+      "jahre": [
+        1
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Arbeitsrecht und sozialer Arbeitsschutz",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Kündigung, Pausen, Jugend- und Mutterschutz: zuordnen, rechnen, Fälle lösen. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=arbeitsrecht",
+      "jahre": [
+        1,
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Markt und Preise",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Güter, ökonomisches Prinzip, Marktformen und Gleichgewichtspreis. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=markt",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Unternehmensgründung und Rechtsformen",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Haftung, Franchising, Gründungsschritte und Gewinnverteilung. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=gruendung",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Kostenrechnung und Kalkulation",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Einzel- und Gemeinkosten, Zuschlags- und Divisionskalkulation. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=kosten",
+      "jahre": [
+        2
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Tarifpolitik und Arbeitskampf",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Tarifverträge, Streikarten, Urabstimmung und Ablauf einer Tarifrunde. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=tarif",
+      "jahre": [
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
+      "titel": "Übungsraum: Betriebsrat und Mitbestimmung",
+      "fach": "WBL",
+      "art": "Übung",
+      "beschreibung": "Wahl, Größe und Rechte des Betriebsrats, JAV und Betriebsvereinbarung. Mit Lernpfad und Prüfungsdrache.",
+      "link": "wbl-uebungsraum.html?thema=betriebsrat",
+      "jahre": [
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
       "titel": "Filtrieren und Mischen",
       "fach": "Fachkunde",
       "art": "Quiz",
