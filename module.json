@@ -84,6 +84,22 @@
       ]
     },
     {
+      "titel": "Prüfungssimulator Transportbeton",
+      "fach": "Fachkunde",
+      "art": "Simulator",
+      "beschreibung": "Abschlussprüfung an der Mischanlage üben: Sollwerte planen, Anlage fahren, Störungen lösen, dazu schriftliche Aufgaben im PAL-Stil.",
+      "autor": "QS, 2026",
+      "link": "https://quvisan.github.io/TBSim/pruefung.html",
+      "jahre": [
+        1,
+        2,
+        3
+      ],
+      "berufe": [
+        "amvm"
+      ]
+    },
+    {
       "titel": "Filtrieren und Mischen",
       "fach": "Fachkunde",
       "art": "Quiz",
