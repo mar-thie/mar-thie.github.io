@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBL-Übungsraum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  @font-face{ font-family:'Gaegu DE'; src:url('fonts/GaeguDE-Bold.woff2') format('woff2'); font-weight:400 900; font-display:swap; }
+  :root{
+    --ink:#22252b; --soft:#4d5360; --muted:#777e8b; --paper:#fffdf8; --bg:#e6d9c3; --dot:#bba98f; --shadow:#7a6450; --ring:#c47f68;
+    --marker:#ffe066; --marker-soft:#fff6c7;
+    --acc:#2f6fdb; --acc-soft:#e4eeff;
+    --ok:#1f9d6b; --ok-soft:#ddf5ea; --bad:#d2453a; --bad-soft:#ffe6e2;
+    --hfont:'Gaegu DE', 'Comic Sans MS', cursive;
+    color-scheme: light;
+  }
+  *{ box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; color:var(--ink); font:16.5px/1.55 'Nunito', system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip;
+    background-color:var(--bg);
+    background-image:linear-gradient(var(--dot) 1px, transparent 1px), linear-gradient(90deg, var(--dot) 1px, transparent 1px);
+    background-size:40px 40px; background-position:-1px -1px; }
+  .ringbindung{ height:52px; background-color:var(--ring);
+    background-image:radial-gradient(circle at 24px 26px, #fffdf8 0 10px, transparent 10.5px), linear-gradient(90deg, transparent 21px, #fffdf8 21px 27px, transparent 27px);
+    background-size:48px 52px, 48px 20px; background-repeat:repeat-x; border-bottom:2.5px solid #8f5340; }
+  h1,h2,h3,.hand{ font-family:var(--hfont); font-weight:700; letter-spacing:.01em; text-wrap:balance; }
+  button, select, input, textarea{ font-family:inherit; font-size:inherit; color:inherit; }
+  button{ touch-action:manipulation; cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+
+  .wrap{ max-width:900px; margin:0 auto; padding:clamp(16px,3.5vw,36px) 16px 48px; }
+  .sketch{ border:2.5px solid var(--ink); border-radius:18px 7px 16px 6px / 7px 16px 6px 18px; background:var(--paper); box-shadow:5px 6px 0 var(--shadow); }
+  .mark{ background:linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%); padding:0 4px; }
+  .topnav{ display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 14px; font-weight:800; }
+  .topnav a{ color:var(--ink); text-decoration:none; border-bottom:2px solid transparent; }
+  .topnav a:hover{ border-color:var(--ink); }
+
+  .kopf{ padding:clamp(18px,3.5vw,30px); margin-bottom:22px; }
+  .kicker{ font-weight:800; color:var(--soft); margin:0 0 2px; font-size:15px; }
+  .kopf h1{ margin:0 0 8px; font-size:clamp(30px,4.6vw,44px); line-height:1; }
+  .kopf p{ margin:0; color:var(--soft); }
+  .kopf .meta{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:12px; font-weight:700; }
+  .chip{ display:inline-block; padding:2px 10px; border:2px solid var(--ink); border-radius:999px; background:var(--acc-soft); font-size:14px; font-weight:800; }
+
+  /* Übersicht */
+  .jahr-label{ font-family:var(--hfont); font-size:28px; margin:26px 0 10px; }
+  .themen{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:18px; }
+  .thema{ display:block; padding:16px 18px; text-decoration:none; color:var(--ink); transition:transform .15s; }
+  .thema:hover{ transform:translate(-2px,-2px); }
+  .thema h3{ margin:0 0 4px; font-size:23px; line-height:1.1; }
+  .thema p{ margin:0 0 8px; color:var(--soft); font-size:15px; }
+  .sterne{ color:#d89b00; letter-spacing:1px; font-size:18px; white-space:nowrap; }
+  .sterne .leer{ color:#cfc6b6; }
+
+  /* Lernpfad */
+  .pfad{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:16px; }
+  .station{ position:relative; text-align:left; padding:14px 14px 12px; background:var(--paper); border:2.5px solid var(--ink); border-radius:16px 6px 14px 7px / 6px 14px 7px 16px; box-shadow:4px 5px 0 var(--shadow); transition:transform .15s; }
+  .station:hover{ transform:translate(-2px,-2px); }
+  .station .nr{ position:absolute; top:-14px; left:-10px; width:34px; height:34px; display:grid; place-items:center; border:2.5px solid var(--ink); border-radius:50%; background:var(--marker); font-weight:900; }
+  .station .format{ display:block; font-size:13px; font-weight:800; color:var(--acc); text-transform:uppercase; letter-spacing:.04em; margin-top:4px; }
+  .station .titel{ display:block; font-family:var(--hfont); font-size:22px; line-height:1.1; margin:2px 0 6px; }
+  .station.boss{ background:#ffeede; grid-column:1 / -1; display:flex; gap:14px; align-items:center; }
+  .station.boss svg{ flex:0 0 auto; width:90px; height:90px; }
+  .fusszeile{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:22px; color:var(--soft); font-size:14px; }
+  .linkbtn{ background:none; border:0; padding:0; text-decoration:underline; color:var(--soft); font-weight:700; }
+
+  /* Station */
+  .panel{ padding:clamp(16px,3.5vw,28px); }
+  .panel-kopf{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px; }
+  .panel-kopf h2{ margin:0; font-size:clamp(26px,4vw,34px); line-height:1.05; }
+  .fortschritt{ height:10px; border:2px solid var(--ink); border-radius:99px; background:#fff; overflow:hidden; margin:10px 0 18px; }
+  .fortschritt span{ display:block; height:100%; background:var(--acc); transition:width .3s; }
+  .auftrag{ margin:0 0 14px; font-weight:700; color:var(--soft); }
+  .frage{ font-size:19px; font-weight:800; margin:0 0 14px; line-height:1.4; }
+  .optionen{ display:grid; gap:10px; }
+  .opt{ display:flex; gap:12px; align-items:flex-start; text-align:left; padding:11px 14px; border:2px solid var(--ink); border-radius:12px; background:#fff; font-weight:600; }
+  .opt .bst{ flex:0 0 28px; height:28px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; font-weight:900; font-size:14px; background:var(--marker-soft); }
+  .opt:not([disabled]):hover{ background:var(--acc-soft); }
+  .opt[disabled]{ cursor:default; }
+  .opt.richtig{ background:var(--ok-soft); border-color:var(--ok); }
+  .opt.richtig .bst{ background:var(--ok); color:#fff; border-color:var(--ok); }
+  .opt.falsch{ background:var(--bad-soft); border-color:var(--bad); }
+  .opt.falsch .bst{ background:var(--bad); color:#fff; border-color:var(--bad); }
+  .wf-btns{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .wf-btns .opt{ justify-content:center; font-size:18px; font-weight:800; }
+  .feedback{ margin-top:14px; padding:12px 14px; border-radius:12px; border:2px dashed var(--ink); background:var(--marker-soft); }
+  .feedback.ok{ background:var(--ok-soft); border-color:var(--ok); }
+  .feedback.bad{ background:var(--bad-soft); border-color:var(--bad); }
+  .feedback b{ display:block; margin-bottom:2px; }
+  .aktionen{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .btn{ padding:10px 18px; border:2.5px solid var(--ink); border-radius:12px; background:var(--marker); font-weight:900; box-shadow:3px 3px 0 var(--ink); }
+  .btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  .btn.zweit{ background:#fff; }
+  .btn[disabled]{ opacity:.45; cursor:not-allowed; }
+
+  .zeilen{ display:grid; gap:10px; }
+  .zeile{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:10px 12px; border:2px solid var(--ink); border-radius:12px; background:#fff; }
+  .zeile.richtig{ background:var(--ok-soft); border-color:var(--ok); }
+  .zeile.falsch{ background:var(--bad-soft); border-color:var(--bad); }
+  .zeile .loesung{ grid-column:1 / -1; font-size:14px; font-weight:700; color:var(--bad); }
+  .seg{ display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+  .seg button{ padding:5px 10px; border:2px solid var(--ink); border-radius:99px; background:#fff; font-weight:700; font-size:14px; }
+  .seg button[aria-pressed="true"]{ background:var(--acc); color:#fff; }
+  select{ padding:6px 8px; border:2px solid var(--ink); border-radius:10px; background:#fff; font-weight:700; max-width:100%; }
+  @media (max-width:620px){ .zeile{ grid-template-columns:1fr; } .seg{ justify-content:flex-start; } }
+
+  .lueckentext{ line-height:2.3; font-size:17px; padding:12px 14px; border:2px solid var(--ink); border-radius:12px; background:#fff; margin-bottom:12px; }
+  .lueckentext select{ margin:0 2px; }
+  .lueckentext select.richtig{ background:var(--ok-soft); border-color:var(--ok); }
+  .lueckentext select.falsch{ background:var(--bad-soft); border-color:var(--bad); }
+  .korr{ font-size:13px; font-weight:800; color:var(--bad); margin-right:4px; }
+
+  .fall{ white-space:pre-line; padding:12px 14px; border:2px solid var(--ink); border-radius:12px; background:var(--acc-soft); margin-bottom:14px; font-weight:600; }
+  .rechnen-zeile{ display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; padding:10px 12px; border:2px solid var(--ink); border-radius:12px; background:#fff; }
+  .rechnen-zeile.richtig{ background:var(--ok-soft); border-color:var(--ok); }
+  .rechnen-zeile.falsch{ background:var(--bad-soft); border-color:var(--bad); }
+  .eingabe{ display:flex; align-items:center; gap:6px; font-weight:800; }
+  .eingabe input{ width:130px; padding:6px 8px; border:2px solid var(--ink); border-radius:10px; text-align:right; font-weight:800; background:#fff; }
+  .tipp{ grid-column:1 / -1; font-size:14px; color:var(--soft); }
+  .tipp button{ font-size:13px; padding:1px 8px; border:1.5px solid var(--soft); border-radius:99px; background:#fff; color:var(--soft); font-weight:700; }
+  @media (max-width:620px){ .rechnen-zeile{ grid-template-columns:1fr; } }
+
+  .reihe{ display:grid; gap:8px; counter-reset:r; }
+  .reihe li{ list-style:none; display:grid; grid-template-columns:32px 1fr auto; gap:10px; align-items:center; padding:8px 10px; border:2px solid var(--ink); border-radius:12px; background:#fff; font-weight:600; }
+  .reihe li::before{ counter-increment:r; content:counter(r); width:28px; height:28px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; background:var(--marker-soft); font-weight:900; font-size:14px; }
+  .reihe li.richtig{ background:var(--ok-soft); border-color:var(--ok); }
+  .reihe li.falsch{ background:var(--bad-soft); border-color:var(--bad); }
+  .reihe .pfeile{ display:flex; gap:4px; }
+  .reihe .pfeile button{ width:36px; height:34px; border:2px solid var(--ink); border-radius:8px; background:#fff; font-weight:900; }
+  ul.reihe{ padding:0; margin:0; }
+
+  .satz{ display:block; width:100%; text-align:left; padding:10px 14px; border:2px solid var(--ink); border-radius:12px; background:#fff; font-weight:600; }
+  .satz[aria-pressed="true"]{ background:var(--marker); text-decoration:line-through; text-decoration-thickness:2px; }
+  .satz.richtig{ border-color:var(--ok); box-shadow:inset 6px 0 0 var(--ok); }
+  .satz.falsch{ border-color:var(--bad); box-shadow:inset 6px 0 0 var(--bad); }
+  .satz small{ display:block; margin-top:4px; font-weight:800; color:var(--ok); text-decoration:none; }
+
+  textarea{ width:100%; min-height:120px; padding:10px 12px; border:2px solid var(--ink); border-radius:12px; background:#fff; resize:vertical; }
+  .punkte{ display:grid; gap:8px; margin-top:12px; }
+  .punkte label{ display:flex; gap:10px; align-items:flex-start; padding:8px 12px; border:2px solid var(--ink); border-radius:10px; background:#fff; font-weight:600; cursor:pointer; }
+  .punkte input{ width:20px; height:20px; margin-top:2px; accent-color:var(--ok); flex:0 0 auto; }
+  .hinweis{ margin-top:12px; font-size:14px; padding:8px 12px; border-left:5px solid var(--acc); background:var(--acc-soft); border-radius:0 10px 10px 0; }
+
+  .ergebnis{ text-align:center; padding:10px 0 4px; }
+  .ergebnis .gross{ font-size:44px; }
+  .ergebnis h3{ font-size:32px; margin:6px 0; }
+
+  /* Prüfungsdrache */
+  .arena{ display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; margin-bottom:14px; }
+  .drache{ width:130px; height:130px; }
+  .drache.treffer{ animation:wackeln .45s; }
+  @keyframes wackeln{ 0%,100%{ transform:none; } 25%{ transform:translateX(-8px) rotate(-4deg); } 75%{ transform:translateX(8px) rotate(4deg); } }
+  .balken{ height:16px; border:2px solid var(--ink); border-radius:99px; background:#fff; overflow:hidden; margin:4px 0 8px; }
+  .balken span{ display:block; height:100%; background:#e0574a; transition:width .4s; }
+  .herzen{ font-size:24px; letter-spacing:3px; }
+  @media (max-width:560px){ .arena{ grid-template-columns:1fr; justify-items:center; text-align:center; } }
+  footer{ margin-top:30px; font-size:13px; color:#5a5046; text-align:center; }
+</style>
+</head>
+<body>
+<div class="ringbindung" aria-hidden="true"></div>
+<main class="wrap" id="app"><p>Lädt …</p></main>
+<footer>WBL-Übungsraum · Fortschritt wird nur in diesem Browser gespeichert.</footer>
+
+<script src="wbl-uebung/themen-1.js"></script>
+<script src="wbl-uebung/themen-2.js"></script>
+<script src="wbl-uebung/themen-3.js"></script>
+<script>
+(function(){
+  'use strict';
+  var THEMEN = window.WBL_THEMEN || [];
+  var app = document.getElementById('app');
+  var FORMAT = { sc:'Ankreuzen', zuordnen:'Zuordnen', luecke:'Lückentext', wf:'Wahr oder falsch', rechnen:'Rechnen', reihe:'Reihenfolge', fehler:'Fehler finden', offen:'Offene Aufgabe' };
+  var BUCHST = 'ABCDEFG';
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function mischen(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function sterneAus(q){ return q >= 0.9 ? 3 : q >= 0.7 ? 2 : q >= 0.5 ? 1 : 0; }
+  function sterneHtml(n, max){ max = max || 3; var s = ''; for (var i = 0; i < max; i++) s += i < n ? '★' : '<span class="leer">★</span>'; return '<span class="sterne" aria-label="' + n + ' von ' + max + ' Sternen">' + s + '</span>'; }
+  function jahrText(j){ return j.length === 3 ? '1.–3. Lehrjahr' : j.map(function(x){ return x + '.'; }).join(' + ') + ' Lehrjahr'; }
+  function zahl(s){ s = String(s).trim().replace(/\s|€/g, ''); if (/,/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); return s === '' ? NaN : Number(s); }
+  function fmt(n){ return Number(n).toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+
+  function laden(id){ try { return JSON.parse(localStorage.getItem('wbl-uebung-' + id) || '{}'); } catch(e){ return {}; } }
+  function speichern(id, key, sterne){ var p = laden(id); if (!(p[key] >= sterne)) p[key] = sterne; try { localStorage.setItem('wbl-uebung-' + id, JSON.stringify(p)); } catch(e){} }
+  function summe(t){ var p = laden(t.id), s = 0; for (var k in p) s += p[k]; return s; }
+  function maxSterne(t){ return (t.stationen.length + 1) * 3; }
+
+  function finde(id){ for (var i = 0; i < THEMEN.length; i++) if (THEMEN[i].id === id) return THEMEN[i]; return null; }
+  var nav = '<nav class="topnav"><a href="index.html">← Zur Startseite</a><a href="wbl-uebungsraum.html" data-alle>Alle Übungsräume</a></nav>';
+
+  /* ---------- Übersicht ---------- */
+  function uebersicht(){
+    document.title = 'WBL-Übungsraum';
+    var html = nav + '<header class="kopf sketch"><p class="kicker">Wirtschafts- und Betriebslehre</p><h1><span class="mark">WBL-Übungsraum</span></h1>' +
+      '<p>Zu jedem Thema ein Lernpfad mit Stationen in verschiedenen Formaten: ankreuzen, zuordnen, Lücken füllen, rechnen, sortieren, Fehler finden und offene Aufgaben. Zum Schluss wartet der Prüfungsdrache.</p></header>';
+    [1, 2, 3].forEach(function(j){
+      var liste = THEMEN.filter(function(t){ return t.jahre.indexOf(j) > -1; });
+      if (!liste.length) return;
+      html += '<h2 class="jahr-label">' + j + '. Lehrjahr</h2><div class="themen">' + liste.map(function(t){
+        return '<a class="thema sketch" href="?thema=' + esc(t.id) + '"><h3>' + esc(t.titel) + '</h3><p>' + esc(t.intro) + '</p>' +
+               '<span class="chip">' + t.stationen.length + ' Stationen + Finale</span> <span class="sterne">★ ' + summe(t) + '/' + maxSterne(t) + '</span></a>';
+      }).join('') + '</div>';
+    });
+    app.innerHTML = html;
+    app.querySelectorAll('a.thema').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); gehe(a.getAttribute('href').split('=')[1]); });
+    });
+    navBinden();
+  }
+  function gehe(id){
+    try { history.pushState(null, '', id ? '?thema=' + id : location.pathname); } catch(e){}
+    var t = id && finde(id); if (t) lernpfad(t); else uebersicht();
+  }
+  function navBinden(){
+    var a = app.querySelector('[data-alle]'); if (a) a.addEventListener('click', function(e){ e.preventDefault(); gehe(null); });
+  }
+  window.addEventListener('popstate', function(){ var id = new URLSearchParams(location.search).get('thema'), t = id && finde(id); if (t) lernpfad(t); else uebersicht(); });
+
+  /* ---------- Lernpfad ---------- */
+  function lernpfad(t){
+    document.title = 'Übungsraum: ' + t.titel;
+    var p = laden(t.id);
+    var html = nav + '<header class="kopf sketch"><p class="kicker">WBL · ' + esc(jahrText(t.jahre)) + ' · Übungsraum</p><h1>' + esc(t.titel) + '</h1><p>' + esc(t.intro) + '</p>' +
+      '<div class="meta"><span class="chip">Gesammelt: ★ ' + summe(t) + ' / ' + maxSterne(t) + '</span><span>Wähle eine Station. Die Reihenfolge ist frei.</span></div></header>';
+    html += '<div class="pfad">' + t.stationen.map(function(s, i){
+      return '<button class="station" data-st="' + i + '"><span class="nr">' + (i + 1) + '</span><span class="format">' + esc(FORMAT[s.typ]) + '</span>' +
+             '<span class="titel">' + esc(s.titel) + '</span>' + sterneHtml(p['s' + i] || 0) + '</button>';
+    }).join('') +
+      '<button class="station boss" data-st="boss">' + drachenSvg() + '<span><span class="format">Finale</span><span class="titel">Der Prüfungsdrache</span>' +
+      'Gemischte Fragen aus allen Stationen. Besiege den Drachen, bevor deine drei Herzen weg sind! ' + sterneHtml(p.boss || 0) + '</span></button></div>';
+    html += '<div class="fusszeile"><span>Tipp: Erst die Stationen üben, dann gegen den Drachen antreten.</span><button class="linkbtn" id="reset">Fortschritt zurücksetzen</button></div>';
+    app.innerHTML = html;
+    navBinden();
+    app.querySelectorAll('[data-st]').forEach(function(b){
+      b.addEventListener('click', function(){ var v = b.dataset.st; if (v === 'boss') boss(t); else station(t, Number(v)); });
+    });
+    document.getElementById('reset').addEventListener('click', function(){
+      if (confirmInline(this)) { try { localStorage.removeItem('wbl-uebung-' + t.id); } catch(e){} lernpfad(t); }
+    });
+    window.scrollTo(0, 0);
+  }
+  // Zweimal klicken statt Browser-Dialog
+  function confirmInline(btn){ if (btn.dataset.sicher) return true; btn.dataset.sicher = '1'; btn.textContent = 'Wirklich zurücksetzen? Nochmal klicken.'; return false; }
+
+  /* ---------- Station-Rahmen ---------- */
+  function rahmen(t, s, inhalt){
+    app.innerHTML = nav + '<section class="panel sketch"><div class="panel-kopf"><div><p class="kicker">' + esc(t.titel) + ' · ' + esc(FORMAT[s.typ] || 'Finale') + '</p><h2>' + esc(s.titel) + '</h2></div>' +
+      '<button class="btn zweit" id="zurueck">← Lernpfad</button></div><div id="inhalt">' + inhalt + '</div></section>';
+    document.getElementById('zurueck').addEventListener('click', function(){ lernpfad(t); });
+    navBinden();
+    window.scrollTo(0, 0);
+    return document.getElementById('inhalt');
+  }
+  function ergebnis(t, key, ok, gesamt, nochmal, extra){
+    var q = gesamt ? ok / gesamt : 0, st = sterneAus(q);
+    speichern(t.id, key, st);
+    var text = st === 3 ? 'Super gemacht!' : st === 2 ? 'Gut gemacht!' : st === 1 ? 'Geschafft, da geht noch mehr!' : 'Übung macht den Meister. Versuch es nochmal!';
+    return '<div class="ergebnis"><div class="gross">' + sterneHtml(st) + '</div><h3>' + text + '</h3><p>' + ok + ' von ' + gesamt + ' richtig.</p>' + (extra || '') + '</div>' +
+           '<div class="aktionen" style="justify-content:center"><button class="btn" data-nochmal>Nochmal</button><button class="btn zweit" data-pfad>Zum Lernpfad</button></div>';
+  }
+  function ergebnisKnoepfe(el, t, nochmal){
+    el.querySelector('[data-nochmal]').addEventListener('click', nochmal);
+    el.querySelector('[data-pfad]').addEventListener('click', function(){ lernpfad(t); });
+  }
+
+  function station(t, i){
+    var s = t.stationen[i], key = 's' + i;
+    var f = { sc: einzel, wf: einzel, offen: einzel, zuordnen: zuordnen, luecke: luecke, rechnen: rechnen, reihe: reihe, fehler: fehler }[s.typ];
+    f(t, s, key, function(){ station(t, i); });
+  }
+
+  /* ---------- Ankreuzen, Wahr/Falsch, Offen (eine Aufgabe nach der anderen) ---------- */
+  function einzel(t, s, key, nochmal){
+    var liste = s.typ === 'sc' ? mischen(s.fragen) : s.typ === 'wf' ? mischen(s.aussagen) : s.aufgaben;
+    var idx = 0, punkte = 0, gesamt = s.typ === 'offen' ? 0 : liste.length;
+    var el = rahmen(t, s, '');
+    function zeige(){
+      if (idx >= liste.length){ el.innerHTML = ergebnis(t, key, Math.round(punkte * 10) / 10, gesamt, nochmal); ergebnisKnoepfe(el, t, nochmal); return; }
+      var item = liste[idx], html = '<div class="fortschritt"><span style="width:' + (idx / liste.length * 100) + '%"></span></div><p class="auftrag">Aufgabe ' + (idx + 1) + ' von ' + liste.length + '</p>';
+      if (s.typ === 'sc'){
+        var opts = mischen(item.a.map(function(a, k){ return { t: a, r: k === 0 }; }));
+        html += '<p class="frage">' + esc(item.f) + '</p><div class="optionen">' + opts.map(function(o, k){
+          return '<button class="opt" data-r="' + (o.r ? 1 : 0) + '"><span class="bst">' + BUCHST[k] + '</span><span>' + esc(o.t) + '</span></button>'; }).join('') + '</div>';
+      } else if (s.typ === 'wf'){
+        html += '<p class="frage">' + esc(item[0]) + '</p><div class="wf-btns"><button class="opt" data-r="' + (item[1] ? 1 : 0) + '">✔ Wahr</button><button class="opt" data-r="' + (item[1] ? 0 : 1) + '">✘ Falsch</button></div>';
+      } else {
+        html += '<p class="frage">' + esc(item.f) + '</p><textarea id="antwort" placeholder="Schreibe hier deine Antwort in Stichpunkten …"></textarea>' +
+                '<div class="aktionen"><button class="btn" id="zeigen">Musterlösung zeigen</button></div><div id="loesung"></div>';
+      }
+      html += '<div id="fb"></div>';
+      el.innerHTML = html;
+      if (s.typ === 'offen'){
+        document.getElementById('zeigen').addEventListener('click', function(){
+          this.disabled = true;
+          document.getElementById('antwort').readOnly = true;
+          var box = document.getElementById('loesung');
+          box.innerHTML = '<p class="hinweis">Vergleiche mit der Musterlösung und hake ehrlich ab, was du (sinngemäß) hattest.</p><div class="punkte">' +
+            item.punkte.map(function(pt, k){ return '<label><input type="checkbox" data-k="' + k + '"> <span>' + esc(pt) + '</span></label>'; }).join('') + '</div>' +
+            '<div class="aktionen"><button class="btn" id="weiter">Weiter →</button></div>';
+          document.getElementById('weiter').addEventListener('click', function(){
+            punkte += box.querySelectorAll('input:checked').length; gesamt += item.punkte.length; idx++; zeige();
+          });
+        });
+        return;
+      }
+      el.querySelectorAll('.opt').forEach(function(b){
+        b.addEventListener('click', function(){
+          var richtig = b.dataset.r === '1';
+          if (richtig) punkte++;
+          el.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; if (x.dataset.r === '1') x.classList.add('richtig'); });
+          if (!richtig) b.classList.add('falsch');
+          var erkl = s.typ === 'sc' ? item.e : item[2];
+          document.getElementById('fb').innerHTML = '<div class="feedback ' + (richtig ? 'ok' : 'bad') + '"><b>' + (richtig ? 'Richtig!' : 'Leider falsch.') + '</b>' + esc(erkl || '') + '</div>' +
+            '<div class="aktionen"><button class="btn" id="weiter">' + (idx + 1 < liste.length ? 'Weiter →' : 'Auswertung') + '</button></div>';
+          var w = document.getElementById('weiter'); w.focus({ preventScroll: true });
+          w.addEventListener('click', function(){ idx++; zeige(); });
+        });
+      });
+    }
+    zeige();
+  }
+
+  /* ---------- Gemeinsame Auswertung für Board-Formate ---------- */
+  function pruefKnopf(el, pruefen, t, key, nochmal, hinweis){
+    var akt = document.createElement('div'); akt.className = 'aktionen';
+    akt.innerHTML = '<button class="btn" id="pruefen">Prüfen</button>';
+    el.appendChild(akt);
+    var erg = document.createElement('div'); el.appendChild(erg);
+    document.getElementById('pruefen').addEventListener('click', function(){
+      var r = pruefen(); if (!r) return;
+      akt.remove();
+      erg.innerHTML = (hinweis ? '<p class="hinweis">' + esc(hinweis) + '</p>' : '') + ergebnis(t, key, r[0], r[1], nochmal);
+      ergebnisKnoepfe(erg, t, nochmal);
+      erg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  /* ---------- Zuordnen ---------- */
+  function zuordnen(t, s, key, nochmal){
+    var items = mischen(s.items), viele = s.kategorien.length > 3;
+    var html = '<p class="auftrag">' + esc(s.auftrag) + '</p><div class="zeilen">' + items.map(function(it, i){
+      var wahl = viele
+        ? '<select data-i="' + i + '" aria-label="Kategorie wählen"><option value="">– wählen –</option>' + s.kategorien.map(function(k, j){ return '<option value="' + j + '">' + esc(k) + '</option>'; }).join('') + '</select>'
+        : '<div class="seg" data-i="' + i + '">' + s.kategorien.map(function(k, j){ return '<button type="button" aria-pressed="false" data-j="' + j + '">' + esc(k) + '</button>'; }).join('') + '</div>';
+      return '<div class="zeile" data-z="' + i + '"><span>' + esc(it[0]) + '</span>' + wahl + '</div>';
+    }).join('') + '</div>';
+    var el = rahmen(t, s, html);
+    el.querySelectorAll('.seg').forEach(function(seg){
+      seg.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || seg.dataset.fest) return;
+        seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); });
+    });
+    pruefKnopf(el, function(){
+      var ok = 0;
+      items.forEach(function(it, i){
+        var z = el.querySelector('[data-z="' + i + '"]'), w;
+        if (viele){ var sel = z.querySelector('select'); w = sel.value === '' ? -1 : Number(sel.value); sel.disabled = true; }
+        else { var seg = z.querySelector('.seg'), b = seg.querySelector('[aria-pressed="true"]'); w = b ? Number(b.dataset.j) : -1; seg.dataset.fest = '1'; }
+        if (w === it[1]){ ok++; z.classList.add('richtig'); }
+        else { z.classList.add('falsch'); z.insertAdjacentHTML('beforeend', '<span class="loesung">Richtig: ' + esc(s.kategorien[it[1]]) + '</span>'); }
+      });
+      return [ok, items.length];
+    }, t, key, nochmal);
+  }
+
+  /* ---------- Lückentext ---------- */
+  function luecke(t, s, key, nochmal){
+    var luecken = [];
+    var html = '<p class="auftrag">Wähle in jeder Lücke das passende Wort.</p>' + s.texte.map(function(tx){
+      var loesungen = []; tx.t.replace(/\{([^}]+)\}/g, function(_, w){ loesungen.push(w); return ''; });
+      var auswahl = loesungen.concat(tx.extra || []).filter(function(w, i, a){ return a.indexOf(w) === i; }).sort(function(a, b){ return a.localeCompare(b, 'de'); });
+      var teile = esc(tx.t).replace(/\{([^}]+)\}/g, function(_, w){
+        var n = luecken.length; luecken.push(w);
+        return '<select data-l="' + n + '" aria-label="Lücke ' + (n + 1) + '"><option value="">…</option>' + auswahl.map(function(a){ return '<option>' + esc(a) + '</option>'; }).join('') + '</select>';
+      });
+      return '<div class="lueckentext">' + teile + '</div>';
+    }).join('');
+    var el = rahmen(t, s, html);
+    pruefKnopf(el, function(){
+      var ok = 0;
+      el.querySelectorAll('select[data-l]').forEach(function(sel){
+        var soll = luecken[Number(sel.dataset.l)]; sel.disabled = true;
+        // HTML-Entities in der Lösung zurückwandeln
+        var tmp = document.createElement('span'); tmp.innerHTML = soll; soll = tmp.textContent;
+        if (sel.value === soll){ ok++; sel.classList.add('richtig'); }
+        else { sel.classList.add('falsch'); sel.insertAdjacentHTML('afterend', ' <span class="korr">→ ' + esc(soll) + '</span>'); }
+      });
+      return [ok, luecken.length];
+    }, t, key, nochmal);
+  }
+
+  /* ---------- Rechnen ---------- */
+  function rechnen(t, s, key, nochmal){
+    var html = '<div class="fall">' + esc(s.fall) + '</div><div class="zeilen">' + s.schritte.map(function(st, i){
+      return '<div class="rechnen-zeile" data-z="' + i + '"><span><b>' + (i + 1) + '.</b> ' + esc(st.f) + '</span>' +
+        '<label class="eingabe"><input inputmode="decimal" autocomplete="off" data-i="' + i + '" aria-label="Ergebnis ' + (i + 1) + '"> ' + esc(st.einheit || '') + '</label>' +
+        (st.hilfe ? '<span class="tipp"><button type="button" data-tipp="' + i + '">Tipp</button> <span hidden id="tipp' + i + '">' + esc(st.hilfe) + '</span></span>' : '') + '</div>';
+    }).join('') + '</div>';
+    var el = rahmen(t, s, html);
+    el.querySelectorAll('[data-tipp]').forEach(function(b){ b.addEventListener('click', function(){ document.getElementById('tipp' + b.dataset.tipp).hidden = false; b.remove(); }); });
+    pruefKnopf(el, function(){
+      var ok = 0;
+      el.querySelectorAll('[data-tipp]').forEach(function(b){ b.remove(); });
+      s.schritte.forEach(function(st, i){
+        var z = el.querySelector('[data-z="' + i + '"]'), inp = z.querySelector('input'), v = zahl(inp.value);
+        inp.readOnly = true;
+        if (!isNaN(v) && Math.abs(v - st.l) <= Math.max(0.011, Math.abs(st.l) * 0.0005)){ ok++; z.classList.add('richtig'); }
+        else { z.classList.add('falsch'); z.insertAdjacentHTML('beforeend', '<span class="tipp" style="color:var(--bad);font-weight:800">Richtig: ' + fmt(st.l) + ' ' + esc(st.einheit || '') + (st.hilfe ? ' (' + esc(st.hilfe) + ')' : '') + '</span>'); }
+      });
+      return [ok, s.schritte.length];
+    }, t, key, nochmal, s.hinweis);
+  }
+
+  /* ---------- Reihenfolge ---------- */
+  function reihe(t, s, key, nochmal){
+    var n = s.schritte.length, ord;
+    do { ord = mischen(s.schritte.map(function(_, i){ return i; })); } while (n > 2 && ord.every(function(v, i){ return v === i; }));
+    var el = rahmen(t, s, '<p class="auftrag">' + esc(s.auftrag) + ' Verschiebe mit den Pfeilen.</p><ul class="reihe" id="liste"></ul>');
+    var liste = document.getElementById('liste'), fest = false;
+    function male(fokus){
+      liste.innerHTML = ord.map(function(v, i){
+        return '<li data-v="' + v + '"><span>' + esc(s.schritte[v]) + '</span><span class="pfeile"><button type="button" data-hoch="' + i + '" aria-label="nach oben"' + (i === 0 || fest ? ' disabled' : '') + '>↑</button>' +
+               '<button type="button" data-runter="' + i + '" aria-label="nach unten"' + (i === n - 1 || fest ? ' disabled' : '') + '>↓</button></span></li>';
+      }).join('');
+      if (fokus) { var f = liste.querySelector(fokus); if (f && !f.disabled) f.focus(); }
+    }
+    liste.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || fest) return;
+      var i, j;
+      if (b.dataset.hoch != null){ i = Number(b.dataset.hoch); j = i - 1; } else { i = Number(b.dataset.runter); j = i + 1; }
+      var tmp = ord[i]; ord[i] = ord[j]; ord[j] = tmp;
+      male(b.dataset.hoch != null ? '[data-hoch="' + j + '"]' : '[data-runter="' + j + '"]');
+    });
+    male();
+    pruefKnopf(el, function(){
+      fest = true; male(); var ok = 0;
+      liste.querySelectorAll('li').forEach(function(li, i){ if (Number(li.dataset.v) === i){ ok++; li.classList.add('richtig'); } else li.classList.add('falsch'); });
+      liste.insertAdjacentHTML('afterend', ok === n ? '' : '<div class="feedback"><b>Richtige Reihenfolge:</b>' + s.schritte.map(function(x, i){ return (i + 1) + '. ' + esc(x); }).join('<br>') + '</div>');
+      return [ok, n];
+    }, t, key, nochmal);
+  }
+
+  /* ---------- Fehler finden ---------- */
+  function fehler(t, s, key, nochmal){
+    var saetze = mischen(s.saetze);
+    var el = rahmen(t, s, '<p class="auftrag">' + esc(s.auftrag) + '</p><div class="zeilen">' + saetze.map(function(x, i){
+      return '<button type="button" class="satz" aria-pressed="false" data-i="' + i + '">' + esc(x[0]) + '</button>'; }).join('') + '</div>');
+    var fest = false;
+    el.querySelectorAll('.satz').forEach(function(b){ b.addEventListener('click', function(){ if (fest) return; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }); });
+    pruefKnopf(el, function(){
+      fest = true; var ok = 0;
+      el.querySelectorAll('.satz').forEach(function(b){
+        var x = saetze[Number(b.dataset.i)], markiert = b.getAttribute('aria-pressed') === 'true';
+        if (markiert === x[1]){ ok++; b.classList.add('richtig'); } else b.classList.add('falsch');
+        if (x[1]) b.insertAdjacentHTML('beforeend', '<small>' + (markiert ? 'Gefunden! ' : 'Übersehen: ') + 'Richtig ist: ' + esc(x[2]) + '</small>');
+        else if (markiert) b.insertAdjacentHTML('beforeend', '<small style="color:var(--bad)">Dieser Satz war richtig.</small>');
+      });
+      return [ok, saetze.length];
+    }, t, key, nochmal);
+  }
+
+  /* ---------- Finale: Prüfungsdrache ---------- */
+  function drachenSvg(cls){
+    return '<svg class="drache ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#22252b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M30 92c-14-6-18-24-8-36" fill="#9fd8b5"/><path d="M22 56l-10-8 4 14" fill="#9fd8b5"/>' +
+      '<path d="M36 100c-6-24 0-48 22-58 20-9 42 2 46 22 4 18-6 34-24 38H36z" fill="#7cc79c"/>' +
+      '<path d="M54 44l-4-14 10 9M74 40l4-15 5 15" fill="#ffe066"/>' +
+      '<circle cx="66" cy="62" r="7" fill="#fff"/><circle cx="88" cy="62" r="7" fill="#fff"/><circle cx="67" cy="63" r="2.5" fill="#22252b"/><circle cx="89" cy="63" r="2.5" fill="#22252b"/>' +
+      '<path d="M66 80c6 5 16 5 22 0"/><path d="M60 52l10 3M94 52l-10 3"/>' +
+      '<rect x="44" y="84" width="24" height="26" rx="3" fill="#fffdf8"/><text x="56" y="103" font-family="Georgia,serif" font-size="18" text-anchor="middle" fill="#22252b" stroke="none">§</text></g></svg>';
+  }
+  function boss(t){
+    var pool = [];
+    t.stationen.forEach(function(s){
+      if (s.typ === 'sc') s.fragen.forEach(function(q){ pool.push({ typ: 'sc', q: q }); });
+      if (s.typ === 'wf') s.aussagen.forEach(function(q){ pool.push({ typ: 'wf', q: q }); });
+    });
+    pool = mischen(pool);
+    var LP = 8, lp = LP, herzen = 3, idx = 0, richtig = 0;
+    var el = rahmen(t, { titel: 'Der Prüfungsdrache', typ: 'boss' }, '');
+    function kopf(treffer){
+      return '<div class="arena">' + drachenSvg(treffer ? 'treffer' : '') + '<div><b>Prüfungsdrache</b><div class="balken"><span style="width:' + (lp / LP * 100) + '%"></span></div>' +
+        '<span class="herzen" aria-label="' + herzen + ' Herzen">' + '❤️'.repeat(herzen) + '🤍'.repeat(3 - herzen) + '</span><br><small>Jede richtige Antwort trifft den Drachen. Jede falsche kostet ein Herz.</small></div></div>';
+    }
+    function ende(sieg){
+      var st = sieg ? herzen : 0;
+      speichern(t.id, 'boss', st);
+      el.innerHTML = '<div class="ergebnis">' + drachenSvg() + '<h3>' + (sieg ? 'Der Drache ist besiegt!' : (herzen ? 'Keine Fragen mehr, der Drache entkommt.' : 'Der Drache hat gewonnen, diesmal.')) + '</h3>' +
+        '<div class="gross">' + sterneHtml(st) + '</div><p>' + richtig + ' richtige Antworten' + (sieg ? ', ' + herzen + ' Herz' + (herzen > 1 ? 'en' : '') + ' übrig.' : '.') + '</p></div>' +
+        '<div class="aktionen" style="justify-content:center"><button class="btn" data-nochmal>Nochmal kämpfen</button><button class="btn zweit" data-pfad>Zum Lernpfad</button></div>';
+      ergebnisKnoepfe(el, t, function(){ boss(t); });
+    }
+    function zeige(treffer){
+      if (lp <= 0) return ende(true);
+      if (herzen <= 0 || idx >= pool.length) return ende(false);
+      var it = pool[idx], html = kopf(treffer);
+      if (it.typ === 'sc'){
+        var opts = mischen(it.q.a.map(function(a, k){ return { t: a, r: k === 0 }; }));
+        html += '<p class="frage">' + esc(it.q.f) + '</p><div class="optionen">' + opts.map(function(o, k){ return '<button class="opt" data-r="' + (o.r ? 1 : 0) + '"><span class="bst">' + BUCHST[k] + '</span><span>' + esc(o.t) + '</span></button>'; }).join('') + '</div>';
+      } else {
+        html += '<p class="frage">Wahr oder falsch? ' + esc(it.q[0]) + '</p><div class="wf-btns"><button class="opt" data-r="' + (it.q[1] ? 1 : 0) + '">✔ Wahr</button><button class="opt" data-r="' + (it.q[1] ? 0 : 1) + '">✘ Falsch</button></div>';
+      }
+      el.innerHTML = html + '<div id="fb"></div>';
+      el.querySelectorAll('.opt').forEach(function(b){
+        b.addEventListener('click', function(){
+          var ok = b.dataset.r === '1';
+          el.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; if (x.dataset.r === '1') x.classList.add('richtig'); });
+          if (ok){ richtig++; lp--; } else { herzen--; b.classList.add('falsch'); }
+          var erkl = it.typ === 'sc' ? it.q.e : it.q[2];
+          document.getElementById('fb').innerHTML = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Treffer!' : 'Autsch, ein Herz weniger.') + '</b>' + esc(erkl || '') + '</div><div class="aktionen"><button class="btn" id="weiter">Weiter →</button></div>';
+          var w = document.getElementById('weiter'); w.focus({ preventScroll: true });
+          w.addEventListener('click', function(){ idx++; zeige(ok); });
+        });
+      });
+    }
+    zeige(false);
+  }
+
+  /* ---------- Start ---------- */
+  var id = new URLSearchParams(location.search).get('thema');
+  var thema = id && finde(id);
+  if (thema) lernpfad(thema); else uebersicht();
+})();
+</script>
+</body>
+</html>
