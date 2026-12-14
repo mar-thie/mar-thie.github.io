@@ -68,6 +68,20 @@
       ]
     },
     {
+      "titel": "Prüfungstraining WBL",
+      "fach": "WBL",
+      "art": "Training",
+      "beschreibung": "Fragenpool zu allen Prüfungsthemen: nach Thema üben, gemischt üben oder eine Prüfung simulieren.",
+      "link": "wbl-pruefung.html",
+      "jahre": [
+        3
+      ],
+      "berufe": [
+        "amvm",
+        "bl"
+      ]
+    },
+    {
       "titel": "Filtrieren und Mischen",
       "fach": "Fachkunde",
       "art": "Quiz",
