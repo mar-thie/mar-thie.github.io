@@ -424,7 +424,7 @@
     var gesamt = scP + ofP, max = sc.length * 3 + of.length * 5;
     var html = '<nav class="topnav"><button data-zurueck>← Zur Übersicht</button></nav><section class="panel sketch"><div class="ergebnis"><h2>Auswertung</h2>' +
       '<div class="gross">' + gesamt + ' / ' + max + ' Punkte</div>' +
-      '<p class="note">' + (bewertet < of.length ? 'Bewerte noch die offenen Aufgaben unten, dann steht deine Gesamtpunktzahl fest.' : 'Das sind ' + Math.round(100 * gesamt / max) + ' % der möglichen Punkte.') + '</p>' +
+      '<p class="note">' + (bewertet < of.length ? 'Bewerte noch die offenen Aufgaben unten, dann steht deine Gesamtpunktzahl fest.' : 'Alle Aufgaben sind bewertet.') + '</p>' +
       '<p class="schluessel">Ankreuzen: ' + scP + ' von ' + (sc.length * 3) + ' Punkten (' + sc.filter(function(x){ return x.wert; }).length + ' von ' + sc.length + ' richtig) · Offene Aufgaben: ' + ofP + ' von ' + (of.length * 5) + ' Punkten</p></div>' +
       '<h3 style="margin:18px 0 6px;font-size:24px">Offene Aufgaben selbst bewerten</h3><p class="tipp">Vergleiche deine Antwort mit der Musterlösung und gib dir ehrlich 0 bis 5 Punkte.</p><div class="liste">' +
       of.map(function(x, i){
