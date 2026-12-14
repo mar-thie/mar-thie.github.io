@@ -51,6 +51,13 @@
   .modus h3{ margin:0; font-size:25px; line-height:1.05; }
   .modus p{ margin:0; color:var(--soft); font-size:15px; flex:1; }
   .modus.pruefung{ background:#ffeede; }
+  .modus.lastminute{ background:#dcf3e6; grid-column:1 / -1; }
+  .modus.lastminute .btn{ background:#2e9e64; color:#fff; }
+  .modus.lastminute h3 .lm-tag{ display:inline-block; font-family:'Nunito', sans-serif; font-size:13px; font-weight:900; padding:1px 9px; margin-left:8px; border:2px solid var(--ink); border-radius:999px; background:#fff; vertical-align:middle; }
+  body.lm{ --acc:#23875a; --acc-soft:#dcf3e6; }
+  body.lm .btn:not(.zweit){ background:#2e9e64; color:#fff; }
+  body.lm .kopf{ background:#f1fbf5; }
+  .thema .nr{ font-family:var(--hfont); font-size:30px; line-height:1; color:#23875a; }
   .themen{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:18px; }
   .thema{ padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
   .thema h3{ margin:0; font-size:23px; line-height:1.1; }
@@ -138,6 +145,7 @@
 <script src="wbl-pruefung/pool-1.js"></script>
 <script src="wbl-pruefung/pool-2.js"></script>
 <script src="wbl-pruefung/pool-3.js"></script>
+<script src="wbl-pruefung/lastminute-bl.js"></script>
 <script>
 (function(){
   'use strict';
@@ -151,7 +159,11 @@
   // Alle Aufgaben mit fester ID versehen
   var ALLE = [];
   POOL.forEach(function(t){ t.fragen.forEach(function(q, i){ q.id = t.id + '-' + i; q.thema = t; ALLE.push(q); }); });
-  function nachId(id){ for (var i = 0; i < ALLE.length; i++) if (ALLE[i].id === id) return ALLE[i]; return null; }
+  // BL-Last-Minute: Originalfragen aus der Prüfungsvorbereitung I–VII, getrennt vom großen Pool
+  var LM = window.WBL_LASTMINUTE || [], LMALLE = [], LMRUNDE = 20;
+  LM.forEach(function(t){ t.titel = t.nr + ' · ' + t.titel; t.fragen.forEach(function(q, i){ q.id = t.id + '-' + i; q.thema = t; LMALLE.push(q); }); });
+  function nachId(id){ var l = ALLE.concat(LMALLE); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  var heim = uebersicht;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function mischen(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -172,6 +184,7 @@
 
   /* ---------- Übersicht ---------- */
   function uebersicht(){
+    heim = uebersicht; document.body.classList.remove('lm');
     document.title = 'WBL-Prüfungstraining';
     window.scrollTo(0, 0);
     var anzahl = ALLE.length, fehler = fehlerListe().length;
@@ -180,9 +193,10 @@
       '<p>Ein Fragenpool mit ' + anzahl + ' Aufgaben zu ' + POOL.length + ' Prüfungsthemen. Bei jedem Durchgang werden die Fragen neu ausgewählt und gemischt, auch die Reihenfolge der Antworten.</p>' +
       '<p>Du hast so viel Zeit, wie du brauchst: Es gibt keinen Countdown, weiter geht es erst, wenn du klickst.</p></header>' +
       '<h2 class="abschnitt">So kannst du üben</h2><div class="modi">' +
+      (LM.length ? '<div class="modus sketch lastminute"><h3>BL-Last-Minute-Lernen<span class="lm-tag">BL</span></h3><p>Kurz vor der Prüfung: nur die ' + LMALLE.length + ' Fragen aus der Prüfungsvorbereitung I bis VII, nach Thema oder alle gemischt.</p><div class="knoepfe"><button class="btn" data-lm>Last-Minute starten</button></div></div>' : '') +
       '<div class="modus sketch"><h3>Gemischt üben</h3><p>' + MIXRUNDE + ' zufällige Aufgaben aus allen Themen, mit Erklärung nach jeder Frage.</p><div class="knoepfe"><button class="btn" data-start="mix">Los geht’s</button></div></div>' +
       '<div class="modus sketch pruefung"><h3>Prüfungssimulation</h3><p>Wie in der Prüfung: ' + PRUEF_SC + ' Ankreuzaufgaben mit 5 Antworten und ' + PRUEF_OFFEN + ' offene Aufgaben aus allen Themen. Auswertung mit Punkten und Note erst am Ende.</p><div class="knoepfe"><button class="btn" data-start="pruefung">Prüfung starten</button></div></div>' +
-      '<div class="modus sketch"><h3>Fehlerkiste</h3><p>' + (fehler ? 'Hier warten ' + fehler + (fehler === 1 ? ' Aufgabe' : ' Aufgaben') + ', die du noch nicht richtig hattest. Richtig beantwortet fliegen sie raus.' : 'Noch leer. Falsch beantwortete Aufgaben landen automatisch hier.') + '</p><div class="knoepfe"><button class="btn" data-start="fehler"' + (fehler ? '' : ' disabled') + '>Fehler üben</button></div></div>' +
+      '<div class="modus sketch"><h3>Fehlerkiste</h3><p>' + (fehler ? (fehler === 1 ? 'Hier wartet 1 Aufgabe' : 'Hier warten ' + fehler + ' Aufgaben') + ', die du noch nicht richtig hattest. Richtig beantwortet fliegen sie raus.' : 'Noch leer. Falsch beantwortete Aufgaben landen automatisch hier.') + '</p><div class="knoepfe"><button class="btn" data-start="fehler"' + (fehler ? '' : ' disabled') + '>Fehler üben</button></div></div>' +
       '</div><h2 class="abschnitt">Nach Thema üben</h2><div class="themen">';
     POOL.forEach(function(t){
       var s = standThema(t), n = t.fragen.length, p = Math.round(100 * s / n);
@@ -193,11 +207,34 @@
     html += '</div><p class="tipp" style="margin-top:22px">Tipp: Bei Ankreuzaufgaben kannst du auch die Tasten A bis E drücken, mit Enter geht es weiter. <button class="btn klein zweit" id="reset" style="margin-left:8px">Lernstand löschen</button></p>';
     app.innerHTML = html;
     app.querySelectorAll('[data-start]').forEach(function(b){ b.addEventListener('click', function(){ starten(b.getAttribute('data-start'), b.getAttribute('data-thema')); }); });
+    var lmb = app.querySelector('[data-lm]'); if (lmb) lmb.addEventListener('click', lmUebersicht);
     var r = document.getElementById('reset');
     r.addEventListener('click', function(){
       if (r.getAttribute('data-sicher')){ try { localStorage.removeItem(SPEICHER); } catch(e){} uebersicht(); }
       else { r.setAttribute('data-sicher', '1'); r.textContent = 'Wirklich löschen? Nochmal klicken'; }
     });
+  }
+
+  /* ---------- BL-Last-Minute ---------- */
+  function lmUebersicht(){
+    heim = lmUebersicht; document.body.classList.add('lm');
+    document.title = 'BL-Last-Minute-Lernen · WBL';
+    window.scrollTo(0, 0);
+    var html = '<nav class="topnav"><button data-haupt>← Zum Prüfungstraining</button></nav>' +
+      '<header class="kopf sketch"><p class="kicker">WBL · Bodenlegerinnen und Bodenleger</p><h1><span class="mark">BL-Last-Minute-Lernen</span></h1>' +
+      '<p>Hier stehen nur die Fragen aus der Prüfungsvorbereitung I bis VII, insgesamt ' + LMALLE.length + ' Aufgaben. Zahlen und Begriffe sind auf dem Stand von Dezember 2026.</p>' +
+      '<div class="knoepfe"><button class="btn" data-start="lmmix">' + LMRUNDE + ' gemischte Fragen aus I bis VII</button><button class="btn zweit" data-start="lmalle">Alle ' + LMALLE.length + ' Fragen gemischt</button></div></header>' +
+      '<h2 class="abschnitt">Nach Thema</h2><div class="themen">';
+    LM.forEach(function(t){
+      var s = standThema(t), n = t.fragen.length, p = Math.round(100 * s / n);
+      html += '<div class="thema sketch"><span class="nr">' + esc(t.nr) + '</span><h3>' + esc(t.titel.replace(/^[IVX]+ · /, '')) + '</h3>' +
+        '<div class="stand">Schon richtig: ' + s + ' von ' + n + '</div><div class="fortschritt" aria-hidden="true"><span style="width:' + p + '%"></span></div>' +
+        '<div class="knoepfe"><button class="btn klein" data-start="lm" data-thema="' + t.id + '">Alle ' + n + ' Fragen</button></div></div>';
+    });
+    html += '</div>';
+    app.innerHTML = html;
+    app.querySelector('[data-haupt]').addEventListener('click', uebersicht);
+    app.querySelectorAll('[data-start]').forEach(function(b){ b.addEventListener('click', function(){ starten(b.getAttribute('data-start'), b.getAttribute('data-thema')); }); });
   }
 
   /* ---------- Runde zusammenstellen ---------- */
@@ -220,6 +257,9 @@
       } else fragen = mix;
       titel = t.titel;
     } else if (art === 'mix'){ fragen = ausgewogen(ALLE.filter(function(q){ return q.t !== 'offen'; }), MIXRUNDE); titel = 'Gemischt üben'; }
+    else if (art === 'lm'){ var lt = null; LM.forEach(function(x){ if (x.id === themaId) lt = x; }); fragen = mischen(lt.fragen); titel = 'Last-Minute ' + lt.titel; }
+    else if (art === 'lmmix'){ fragen = ausgewogen(LMALLE, LMRUNDE); titel = 'BL-Last-Minute · gemischt'; }
+    else if (art === 'lmalle'){ fragen = mischen(LMALLE); titel = 'BL-Last-Minute · alle Fragen'; }
     else if (art === 'fehler'){ fragen = mischen(fehlerListe()); titel = 'Fehlerkiste'; }
     else if (art === 'pruefung'){
       var sc = ausgewogen(ALLE.filter(function(q){ return q.t === 'sc'; }), PRUEF_SC);
@@ -276,7 +316,7 @@
     html += '<div class="aktionen">' + (it.fertig ? '<button class="btn rechts" data-weiter>' + (letzte ? 'Zur Auswertung' : 'Weiter') + '</button>' : '<span class="tipp rechts">Erst antworten, dann geht es weiter.</span>') + '</div></section>';
     app.innerHTML = html;
 
-    app.querySelector('[data-zurueck]').addEventListener('click', uebersicht);
+    app.querySelector('[data-zurueck]').addEventListener('click', function(){ heim(); });
     app.querySelectorAll('[data-k]').forEach(function(b){ b.addEventListener('click', function(){ if (it.fertig) return; it.antwort = Number(b.getAttribute('data-k')); abschliessen(runde, it, it.antwort === 0 ? 1 : 0); }); });
     app.querySelectorAll('[data-wf]').forEach(function(b){ b.addEventListener('click', function(){ if (it.fertig) return; it.antwort = b.getAttribute('data-wf') === 'true'; abschliessen(runde, it, it.antwort === q.w ? 1 : 0); }); });
     var pb = app.querySelector('[data-pruefe]');
@@ -319,8 +359,8 @@
     }
     html += '</section>';
     app.innerHTML = html;
-    app.querySelector('[data-zurueck]').addEventListener('click', uebersicht);
-    app.querySelector('[data-zurueck2]').addEventListener('click', uebersicht);
+    app.querySelector('[data-zurueck]').addEventListener('click', function(){ heim(); });
+    app.querySelector('[data-zurueck2]').addEventListener('click', function(){ heim(); });
     app.querySelector('[data-neu]').addEventListener('click', function(){ starten(runde.art, runde.themaId); });
     var fb = app.querySelector('[data-falsch]');
     if (fb) fb.addEventListener('click', function(){
@@ -395,8 +435,8 @@
       '<h3 style="margin:22px 0 6px;font-size:24px">Ankreuzaufgaben</h3><div class="liste">' + sc.map(eintragHtml).join('') + '</div>' +
       '<div class="aktionen" style="justify-content:center"><button class="btn" data-neu>Neue Prüfung</button><button class="btn zweit" data-zurueck2>Zur Übersicht</button></div></section>';
     app.innerHTML = html;
-    app.querySelector('[data-zurueck]').addEventListener('click', uebersicht);
-    app.querySelector('[data-zurueck2]').addEventListener('click', uebersicht);
+    app.querySelector('[data-zurueck]').addEventListener('click', function(){ heim(); });
+    app.querySelector('[data-zurueck2]').addEventListener('click', function(){ heim(); });
     app.querySelector('[data-neu]').addEventListener('click', function(){ starten('pruefung'); });
     app.querySelectorAll('[data-of]').forEach(function(b){ b.addEventListener('click', function(){
       var x = of[Number(b.getAttribute('data-of'))]; x.punkte = Number(b.getAttribute('data-p'));
