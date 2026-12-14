@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WBL-Prüfungstraining</title>
-<meta name="claude:search" content="Lern- und Prüfungstraining für Wirtschafts- und Betriebslehre in der Berufsausbildung. Man übt mit einem gemischten Fragenpool nach Thema, gemischt oder als Prüfungssimulation mit Punkten und Note. Karopapier-Optik mit handgeschriebenen Überschriften, Ankreuz-, Wahr-falsch-, Rechen- und offene Aufgaben.">
+<meta name="claude:search" content="Lern- und Prüfungstraining für Wirtschafts- und Betriebslehre in der Berufsausbildung. Man übt mit einem gemischten Fragenpool nach Thema, gemischt oder als Prüfungssimulation mit Punktauswertung. Karopapier-Optik mit handgeschriebenen Überschriften, Ankreuz-, Wahr-falsch-, Rechen- und offene Aufgaben.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
@@ -195,7 +195,7 @@
       '<h2 class="abschnitt">So kannst du üben</h2><div class="modi">' +
       (LM.length ? '<div class="modus sketch lastminute"><h3>BL-Last-Minute-Lernen<span class="lm-tag">BL</span></h3><p>Kurz vor der Prüfung: nur die ' + LMALLE.length + ' Fragen aus der Prüfungsvorbereitung I bis VII, nach Thema oder alle gemischt.</p><div class="knoepfe"><button class="btn" data-lm>Last-Minute starten</button></div></div>' : '') +
       '<div class="modus sketch"><h3>Gemischt üben</h3><p>' + MIXRUNDE + ' zufällige Aufgaben aus allen Themen, mit Erklärung nach jeder Frage.</p><div class="knoepfe"><button class="btn" data-start="mix">Los geht’s</button></div></div>' +
-      '<div class="modus sketch pruefung"><h3>Prüfungssimulation</h3><p>Wie in der Prüfung: ' + PRUEF_SC + ' Ankreuzaufgaben mit 5 Antworten und ' + PRUEF_OFFEN + ' offene Aufgaben aus allen Themen. Auswertung mit Punkten und Note erst am Ende.</p><div class="knoepfe"><button class="btn" data-start="pruefung">Prüfung starten</button></div></div>' +
+      '<div class="modus sketch pruefung"><h3>Prüfungssimulation</h3><p>Wie in der Prüfung: ' + PRUEF_SC + ' Ankreuzaufgaben mit 5 Antworten und ' + PRUEF_OFFEN + ' offene Aufgaben aus allen Themen. Auswertung mit Punkten erst am Ende.</p><div class="knoepfe"><button class="btn" data-start="pruefung">Prüfung starten</button></div></div>' +
       '<div class="modus sketch"><h3>Fehlerkiste</h3><p>' + (fehler ? (fehler === 1 ? 'Hier wartet 1 Aufgabe' : 'Hier warten ' + fehler + ' Aufgaben') + ', die du noch nicht richtig hattest. Richtig beantwortet fliegen sie raus.' : 'Noch leer. Falsch beantwortete Aufgaben landen automatisch hier.') + '</p><div class="knoepfe"><button class="btn" data-start="fehler"' + (fehler ? '' : ' disabled') + '>Fehler üben</button></div></div>' +
       '</div><h2 class="abschnitt">Nach Thema üben</h2><div class="themen">';
     POOL.forEach(function(t){
@@ -415,7 +415,6 @@
       return false;
     });
   }
-  function note(p){ return p >= 92 ? 'sehr gut (1)' : p >= 81 ? 'gut (2)' : p >= 67 ? 'befriedigend (3)' : p >= 50 ? 'ausreichend (4)' : p >= 30 ? 'mangelhaft (5)' : 'ungenügend (6)'; }
   function auswertungPruefung(runde){
     tasten(null);
     var sc = runde.items.filter(function(x){ return x.q.t === 'sc'; }), of = runde.items.filter(function(x){ return x.q.t === 'offen'; });
@@ -425,8 +424,8 @@
     var gesamt = scP + ofP, max = sc.length * 3 + of.length * 5;
     var html = '<nav class="topnav"><button data-zurueck>← Zur Übersicht</button></nav><section class="panel sketch"><div class="ergebnis"><h2>Auswertung</h2>' +
       '<div class="gross">' + gesamt + ' / ' + max + ' Punkte</div>' +
-      '<p class="note">' + (bewertet < of.length ? 'Bewerte noch die offenen Aufgaben unten, dann steht deine Note fest.' : 'Note: ' + note(Math.round(100 * gesamt / max))) + '</p>' +
-      '<p class="schluessel">Ankreuzen: ' + scP + ' von ' + (sc.length * 3) + ' Punkten (' + sc.filter(function(x){ return x.wert; }).length + ' von ' + sc.length + ' richtig) · Offene Aufgaben: ' + ofP + ' von ' + (of.length * 5) + ' Punkten<br>Notenschlüssel (100-Punkte-Skala der Kammern): ab 92 sehr gut, ab 81 gut, ab 67 befriedigend, ab 50 ausreichend, ab 30 mangelhaft.</p></div>' +
+      '<p class="note">' + (bewertet < of.length ? 'Bewerte noch die offenen Aufgaben unten, dann steht deine Gesamtpunktzahl fest.' : 'Das sind ' + Math.round(100 * gesamt / max) + ' % der möglichen Punkte.') + '</p>' +
+      '<p class="schluessel">Ankreuzen: ' + scP + ' von ' + (sc.length * 3) + ' Punkten (' + sc.filter(function(x){ return x.wert; }).length + ' von ' + sc.length + ' richtig) · Offene Aufgaben: ' + ofP + ' von ' + (of.length * 5) + ' Punkten</p></div>' +
       '<h3 style="margin:18px 0 6px;font-size:24px">Offene Aufgaben selbst bewerten</h3><p class="tipp">Vergleiche deine Antwort mit der Musterlösung und gib dir ehrlich 0 bis 5 Punkte.</p><div class="liste">' +
       of.map(function(x, i){
         return '<div class="eintrag"><p class="f">' + esc(x.q.f) + '</p><p class="a"><b>Deine Antwort:</b><br>' + (x.text.trim() ? esc(x.text).replace(/\n/g, '<br>') : '<span class="leer">keine Antwort</span>') + '</p>' +
