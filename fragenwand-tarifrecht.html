@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifrecht-Fragenwand</title>
+</head>
+<body>
+
+<style>
+:root{
+  --bg:#0b2230;
+  --board:#123449;
+  --board-edge:#0a2634;
+  --tile:#164a63;
+  --tile-hover:#1c5c79;
+  --tile-done:#0c2836;
+  --accent:#ff8a3d;
+  --accent-2:#ffd166;
+  --text:#f4f1e9;
+  --muted:#9fc1cf;
+  --panel:#0e2a3a;
+  --good:#5fb488;
+  --bad:#e0654f;
+  --line:#1e5064;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#eef3f2;
+    --board:#ffffff;
+    --board-edge:#c9d8db;
+    --tile:#0f6d8f;
+    --tile-hover:#0a5570;
+    --tile-done:#dbe6e6;
+    --accent:#e2661f;
+    --accent-2:#c9911a;
+    --text:#12262b;
+    --muted:#4c6a70;
+    --panel:#ffffff;
+    --good:#2f8a5e;
+    --bad:#c94a36;
+    --line:#d5e1e2;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#eef3f2;
+  --board:#ffffff;
+  --board-edge:#c9d8db;
+  --tile:#0f6d8f;
+  --tile-hover:#0a5570;
+  --tile-done:#dbe6e6;
+  --accent:#e2661f;
+  --accent-2:#c9911a;
+  --text:#12262b;
+  --muted:#4c6a70;
+  --panel:#ffffff;
+  --good:#2f8a5e;
+  --bad:#c94a36;
+  --line:#d5e1e2;
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'IBM Plex Sans', system-ui, sans-serif;
+  padding:24px 16px 40px;
+  min-height:100%;
+}
+h1,h2,h3,.display{
+  font-family:'Oswald', system-ui, sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.wrap{max-width:1180px;margin:0 auto;}
+
+header.top{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+  margin-bottom:20px;
+  border-bottom:2px solid var(--line);
+  padding-bottom:14px;
+}
+header.top .title-block h1{
+  font-size:clamp(28px,4.5vw,44px);
+  color:var(--accent);
+  margin:0 0 4px;
+  text-wrap:balance;
+}
+header.top .title-block p{
+  margin:0;color:var(--muted);font-size:14px;max-width:60ch;
+}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;}
+.badge{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+button{
+  font-family:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);padding:8px 14px;font-size:14px;
+  transition:transform .08s ease, background .15s ease, border-color .15s ease;
+}
+button:hover{border-color:var(--accent);}
+button:active{transform:scale(.97);}
+button.primary{background:var(--accent);border-color:var(--accent);color:#26140a;font-weight:700;}
+button.primary:hover{background:var(--accent-2);border-color:var(--accent-2);}
+button.ghost{background:transparent;}
+button:disabled{opacity:.4;cursor:not-allowed;}
+
+/* board */
+.board{
+  background:var(--board);
+  border:2px solid var(--board-edge);
+  border-radius:14px;
+  padding:14px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  overflow-x:auto;
+}
+.cat-head{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 6px;
+  text-align:center;
+  font-size:clamp(11px,1.6vw,14px);
+  color:var(--accent-2);
+  min-height:56px;
+  display:flex;align-items:center;justify-content:center;
+  line-height:1.15;
+}
+.tile{
+  background:var(--tile);
+  border:none;
+  border-radius:8px;
+  color:var(--accent-2);
+  font-family:'Oswald', system-ui, sans-serif;
+  font-size:clamp(16px,3vw,26px);
+  font-weight:600;
+  padding:18px 4px;
+  min-height:64px;
+  display:flex;align-items:center;justify-content:center;
+}
+.tile:hover:not(:disabled){background:var(--tile-hover);}
+.tile:disabled{background:var(--tile-done);color:var(--line);}
+
+@media (max-width:640px){
+  .board{grid-template-columns:repeat(5,minmax(72px,1fr));}
+}
+
+/* teams */
+.teams-section{margin-top:26px;}
+.teams-section h2{font-size:18px;color:var(--muted);margin:0 0 10px;}
+.teams-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;
+}
+.team-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.team-card .name-row{display:flex;align-items:center;gap:8px;}
+.team-card input.team-name{
+  background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);
+  font-family:'Oswald',sans-serif;font-size:16px;padding:2px 2px 4px;flex:1;min-width:0;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.team-card input.team-name:focus{outline:none;border-color:var(--accent);}
+.team-card .score{
+  font-family:'Oswald',sans-serif;font-size:32px;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.team-card .remove-btn{background:transparent;border:none;color:var(--muted);font-size:16px;padding:2px 6px;}
+.team-card .remove-btn:hover{color:var(--bad);}
+
+/* modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(6,16,22,.72);
+  display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;
+}
+.overlay[hidden]{display:none!important;}
+.modal{
+  background:var(--board);border:2px solid var(--board-edge);border-radius:16px;
+  max-width:640px;width:100%;padding:28px 26px;max-height:90vh;overflow-y:auto;
+}
+.modal .cat-tag{color:var(--accent-2);font-size:13px;letter-spacing:.08em;margin-bottom:6px;}
+.modal .value-tag{font-family:'Oswald',sans-serif;color:var(--accent);font-size:22px;margin-bottom:14px;}
+.modal .q-text{font-size:clamp(17px,2.6vw,22px);line-height:1.45;margin-bottom:18px;}
+.modal .a-box{
+  background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;
+  margin-bottom:20px;font-size:15px;line-height:1.5;color:var(--muted);
+}
+.modal .a-box strong{color:var(--good);display:block;margin-bottom:4px;font-family:'Oswald',sans-serif;letter-spacing:.03em;}
+.opt-list[hidden],.double-tag[hidden]{display:none!important;}
+.opt-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.opt-list li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;line-height:1.4;display:flex;gap:10px;}
+.opt-list li b{color:var(--accent-2);font-family:'Oswald',sans-serif;}
+.opt-list li.right{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset;}
+.double-tag{display:inline-block;background:var(--accent-2);color:#2a1d00;font-family:'Oswald',sans-serif;letter-spacing:.04em;border-radius:6px;padding:4px 10px;margin-bottom:12px;}
+.reveal-row{display:flex;justify-content:center;margin-bottom:18px;}
+
+.award-section h4{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.award-grid{display:flex;flex-direction:column;gap:8px;}
+.award-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+}
+.award-row .aname{font-family:'Oswald',sans-serif;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.award-row .abtns{display:flex;gap:6px;}
+.award-row button{padding:6px 10px;font-size:13px;}
+.btn-plus{border-color:var(--good);color:var(--good);}
+.btn-plus:hover{background:var(--good);color:#08251a;}
+.btn-minus{border-color:var(--bad);color:var(--bad);}
+.btn-minus:hover{background:var(--bad);color:#2a0d08;}
+.modal-close-row{display:flex;justify-content:flex-end;margin-top:16px;}
+
+/* confirm modal (custom, not native confirm) */
+.confirm-box{max-width:380px;text-align:center;}
+.confirm-box p{margin:0 0 20px;font-size:15px;line-height:1.5;}
+.confirm-actions{display:flex;gap:10px;justify-content:center;}
+
+/* ranking */
+.rank-list{display:flex;flex-direction:column;gap:10px;margin:18px 0;}
+.rank-row{
+  display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:12px 16px;
+}
+.rank-row .place{font-family:'Oswald',sans-serif;font-size:26px;color:var(--accent);width:34px;}
+.rank-row .rname{flex:1;font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rank-row .rscore{font-family:'Oswald',sans-serif;font-size:22px;color:var(--accent-2);font-variant-numeric:tabular-nums;}
+.rank-row.gold{border-color:var(--accent);}
+
+footer.credit{margin-top:30px;color:var(--muted);font-size:12px;text-align:center;}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div class="wrap">
+  <header class="top">
+    <div class="title-block">
+      <h1>Tarifrecht-Fragenwand</h1>
+      <p>WBL · 3. Lehrjahr · Tarifrecht — 5 Kategorien, 25 Fragen, Teamspiel. Irgendwo versteckt sich ein Doppel-Feld!</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge" id="progressBadge">0 / 25 gespielt</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="ghost" id="addTeamBtn">+ Team hinzufügen</button>
+    <button class="ghost" id="rankBtn">Rangliste anzeigen</button>
+    <button id="resetBtn">Neues Spiel</button>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <section class="teams-section">
+    <h2>Teams &amp; Punktestand</h2>
+    <div class="teams-grid" id="teamsGrid"></div>
+  </section>
+
+  <footer class="credit">WBL · 3. Lehrjahr · Tarifrecht · AM/VM und BL · Rechtsstand Dezember 2026</footer>
+</div>
+
+<!-- Question modal -->
+<div class="overlay" id="qOverlay" hidden>
+  <div class="modal" id="qModal">
+    <div class="cat-tag" id="qCat"></div>
+    <div class="value-tag" id="qVal"></div>
+    <div class="double-tag" id="qDouble" hidden>★ Doppel-Feld: doppelte Punkte!</div>
+    <div class="q-text" id="qText"></div>
+    <ol class="opt-list" id="qOpts" hidden></ol>
+    <div class="reveal-row">
+      <button class="primary" id="revealBtn">Antwort aufdecken</button>
+    </div>
+    <div class="a-box" id="aBox" hidden>
+      <strong>Antwort</strong>
+      <span id="aText"></span>
+    </div>
+    <div class="award-section" id="awardSection" hidden>
+      <h4>Punkte vergeben</h4>
+      <div class="award-grid" id="awardGrid"></div>
+    </div>
+    <div class="modal-close-row">
+      <button id="closeQBtn">Schließen (ohne Wertung)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ranking modal -->
+<div class="overlay" id="rankOverlay" hidden>
+  <div class="modal">
+    <h3 style="margin-top:0;color:var(--accent-2);">Abschluss-Ranking</h3>
+    <div class="rank-list" id="rankList"></div>
+    <div class="modal-close-row">
+      <button class="primary" id="closeRankBtn">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal (custom — replaces blocked native confirm()) -->
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="modal confirm-box">
+    <p id="confirmText">Bist du sicher?</p>
+    <div class="confirm-actions">
+      <button id="confirmYes" class="primary">Ja</button>
+      <button id="confirmNo">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var CATEGORIES = [
+  {
+    name: "Grundlagen",
+    questions: [
+      { value:100, q:"Wer sind die Tarifvertragsparteien (Tarifpartner)? Nenne beide Seiten.", a:"Auf der einen Seite die Gewerkschaften, auf der anderen Seite die Arbeitgeberverbände (im Handwerk die Innungen bzw. Landesinnungsverbände) oder ein einzelner Arbeitgeber." },
+      { value:200, q:"Was bedeutet „Tarifautonomie“?", a:"Gewerkschaften und Arbeitgeberseite handeln Löhne und Arbeitsbedingungen selbstständig aus. Der Staat mischt sich nicht ein und legt keine Tariflöhne fest." },
+      { value:300, q:"In welchem Gesetz steht das Grundrecht, auf dem die Tarifautonomie beruht?", opts:["Im Grundgesetz, Artikel 9 Absatz 3 (Koalitionsfreiheit)","Im Bürgerlichen Gesetzbuch, im Abschnitt über den Dienstvertrag","Im Betriebsverfassungsgesetz, im Abschnitt über den Betriebsrat","Im Arbeitszeitgesetz, im Abschnitt über Ruhepausen"], a:"Artikel 9 Absatz 3 Grundgesetz garantiert die Koalitionsfreiheit: Jede und jeder darf sich zu Vereinigungen wie Gewerkschaften zusammenschließen. Die Einzelheiten zu Tarifverträgen regelt das Tarifvertragsgesetz (TVG)." },
+      { value:400, q:"Wahr oder falsch? „Die Handwerkskammer schließt für die Bodenlegerbetriebe den Tarifvertrag mit der Gewerkschaft ab.“", a:"Falsch. Die Handwerkskammer ist eine Pflichtorganisation und schließt keine Tarifverträge. Tariffähig sind die Innungen und Innungsverbände, in denen Betriebe freiwillig Mitglied sind." },
+      { value:500, q:"Ungefähr wie viel Prozent der Beschäftigten in Deutschland sind Mitglied einer Gewerkschaft, und für ungefähr wie viel Prozent gilt ein Tarifvertrag?", opts:["Rund 15 % sind Mitglied, für rund die Hälfte gilt ein Tarifvertrag","Rund 50 % sind Mitglied, für rund 15 % gilt ein Tarifvertrag","Rund 30 % sind Mitglied, für fast alle gilt ein Tarifvertrag","Rund 5 % sind Mitglied, für rund 90 % gilt ein Tarifvertrag"], a:"Der gewerkschaftliche Organisationsgrad liegt bei etwa 15 %. Trotzdem arbeitet rund die Hälfte der Beschäftigten (2025: 49 %) in einem tarifgebundenen Betrieb, weil Arbeitgeber den Tarif oft für alle anwenden." }
+    ]
+  },
+  {
+    name: "Tarifvertragsarten",
+    questions: [
+      { value:100, q:"Was wird im Lohn- bzw. Entgelttarifvertrag geregelt?", a:"Die Höhe der Löhne, Gehälter und Ausbildungsvergütungen. Er hat meist eine kurze Laufzeit von etwa 1 bis 2 Jahren." },
+      { value:200, q:"Welcher Punkt steht NICHT im Manteltarifvertrag?", opts:["Urlaubsdauer","Kündigungsfristen","Höhe des Stundenlohns","Zuschläge für Nachtarbeit"], a:"Die Höhe des Stundenlohns steht im Lohn- bzw. Entgelttarifvertrag. Der Manteltarifvertrag regelt die allgemeinen Arbeitsbedingungen wie Arbeitszeit, Urlaub, Kündigungsfristen und Zuschläge und läuft meist mehrere Jahre." },
+      { value:300, q:"Was regelt ein Rahmentarifvertrag (Lohn- oder Entgeltrahmentarifvertrag)?", a:"Er legt die Lohn- bzw. Entgeltgruppen fest und beschreibt, welche Tätigkeiten und Qualifikationen in welche Gruppe gehören, z. B. Hilfskraft, Facharbeiterin, Vorarbeiter." },
+      { value:400, q:"Ein großes Kieswerk schließt direkt mit der Gewerkschaft einen eigenen Tarifvertrag ab, ohne Arbeitgeberverband. Wie heißt so ein Tarifvertrag?", opts:["Flächentarifvertrag","Firmen- bzw. Haustarifvertrag","Manteltarifvertrag","Allgemeinverbindlicher Tarifvertrag"], a:"Firmen- oder Haustarifvertrag: Er gilt nur für dieses eine Unternehmen. Ein Flächentarifvertrag gilt dagegen für eine ganze Branche in einer Region." },
+      { value:500, q:"Was ist eine „Öffnungsklausel“ in einem Tarifvertrag? Nenne ein Beispiel, wofür sie genutzt wird.", a:"Sie erlaubt Betrieben ausdrücklich, in bestimmten Punkten vom Tarifvertrag abzuweichen, z. B. per Betriebsvereinbarung. Beispiel: Ein Betrieb in wirtschaftlichen Schwierigkeiten darf eine Lohnerhöhung später auszahlen oder die Arbeitszeit vorübergehend absenken, um Arbeitsplätze zu sichern." }
+    ]
+  },
+  {
+    name: "Wer ist gebunden?",
+    questions: [
+      { value:100, q:"Wann ist ein Arbeitsverhältnis nach dem Tarifvertragsgesetz „tarifgebunden“?", a:"Wenn beide Seiten gebunden sind: Die beschäftigte Person ist Mitglied der Gewerkschaft und der Arbeitgeber ist Mitglied im Arbeitgeberverband bzw. in der Innung (oder hat selbst den Tarifvertrag abgeschlossen)." },
+      { value:200, q:"Was besagt das Günstigkeitsprinzip?", opts:["Vom Tarifvertrag darf nur zugunsten der Beschäftigten abgewichen werden","Es gilt immer die Regel, die für den Betrieb am günstigsten ist","Der Tarifvertrag gilt nur, wenn er für beide Seiten günstiger als das Gesetz ist","Bei Streit entscheidet das günstigste Angebot aus der Schlichtung"], a:"Schlechtere Bedingungen als im Tarifvertrag sind für tarifgebundene Beschäftigte unwirksam (Unabdingbarkeit). Bessere Bedingungen im Arbeitsvertrag, z. B. mehr Urlaub, sind erlaubt." },
+      { value:300, q:"Eine Bodenlegerin ist nicht in der Gewerkschaft, ihr Betrieb aber in der Innung. Im Arbeitsvertrag steht: „Es gelten die Tarifverträge für das Bodenlegerhandwerk in der jeweils gültigen Fassung.“ Bekommt sie den Tariflohn?", a:"Ja. Durch diese Bezugnahmeklausel im Arbeitsvertrag gilt der Tarifvertrag auch für sie, obwohl sie kein Gewerkschaftsmitglied ist. Viele tarifgebundene Betriebe behandeln so alle Beschäftigten gleich." },
+      { value:400, q:"Was bedeutet es, wenn ein Tarifvertrag für „allgemeinverbindlich“ erklärt wird, und wer erklärt ihn dazu?", a:"Er gilt dann für alle Arbeitgeber und Beschäftigten der Branche im Geltungsbereich, auch für Betriebe, die nicht im Verband sind, und für Nicht-Mitglieder. Die Erklärung macht das Bundesministerium für Arbeit und Soziales (bzw. ein Landesministerium) auf gemeinsamen Antrag der Tarifparteien, wenn ein öffentliches Interesse besteht (§ 5 TVG)." },
+      { value:500, q:"Der Tarifvertrag ist abgelaufen, ein neuer ist noch nicht abgeschlossen. Gelten die alten Regeln im Steinbruch weiter?", opts:["Ja, sie wirken nach, bis eine neue Abmachung sie ersetzt","Nein, ab dem ersten Tag nach Ablauf gilt nur noch das Gesetz","Nur für Beschäftigte, die länger als 6 Monate im Betrieb sind","Nur dann, wenn der Betriebsrat ausdrücklich zustimmt"], a:"Nachwirkung (§ 4 Abs. 5 TVG): Die Regeln gelten weiter, bis sie durch eine andere Abmachung ersetzt werden, z. B. einen neuen Tarifvertrag. Neue Beschäftigte, die erst in dieser Zeit eingestellt werden, sind allerdings nicht automatisch erfasst." }
+    ]
+  },
+  {
+    name: "Verhandlung & Arbeitskampf",
+    questions: [
+      { value:100, q:"Was bedeutet „Friedenspflicht“?", a:"Solange ein Tarifvertrag läuft, sind Streiks und Aussperrungen zu den darin geregelten Themen verboten. Erst nach Ablauf bzw. Kündigung des Tarifvertrags darf gestreikt werden." },
+      { value:200, q:"Was ist ein Warnstreik?", opts:["Ein kurzer Streik während der Verhandlungen, nach Ende der Friedenspflicht","Ein Streik, mit dem der Betriebsrat vor einer Kündigung warnt","Eine schriftliche Warnung der Gewerkschaft an den Arbeitgeber","Ein unbefristeter Streik nach einer gescheiterten Schlichtung"], a:"Ein zeitlich begrenzter Streik (oft einige Stunden oder ein Tag), mit dem die Gewerkschaft während laufender Verhandlungen Druck macht. Dafür ist keine Urabstimmung nötig, die Friedenspflicht muss aber abgelaufen sein." },
+      { value:300, q:"Bringe in die richtige Reihenfolge: Streik · Urabstimmung · Scheitern der Verhandlungen · Kündigung des Tarifvertrags · Schlichtung · zweite Urabstimmung · Verhandlungen", a:"1. Kündigung des Tarifvertrags → 2. Verhandlungen (ggf. mit Warnstreiks) → 3. Scheitern der Verhandlungen → 4. Schlichtung → 5. Urabstimmung → 6. Streik → 7. zweite Urabstimmung über das neue Ergebnis (danach neuer Tarifvertrag). Die Schlichtung ist nicht in jeder Branche vorgeschrieben." },
+      { value:400, q:"Wie viele Gewerkschaftsmitglieder müssen bei der Urabstimmung meist für einen unbefristeten Streik stimmen, und wie viele bei der zweiten Urabstimmung für die Annahme des Ergebnisses?", opts:["Meist mindestens 75 % für den Streik, mindestens 25 % für die Annahme","Meist mindestens 50 % für den Streik, mindestens 50 % für die Annahme","Meist mindestens 25 % für den Streik, mindestens 75 % für die Annahme","Meist mindestens 90 % für den Streik, mindestens 10 % für die Annahme"], a:"Nach den Satzungen der meisten Gewerkschaften: mindestens 75 % für den Streik. Für die Annahme des Ergebnisses reichen meist 25 %. Die Hürde zum Beenden ist bewusst niedrig." },
+      { value:500, q:"Was ist eine Aussperrung, und was bedeutet sie für den Lohn der Beschäftigten?", a:"Die Arbeitgeberseite schließt Beschäftigte von der Arbeit aus, als Antwort auf einen Streik. Ausgesperrte bekommen keinen Lohn. Gewerkschaftsmitglieder erhalten Unterstützung von ihrer Gewerkschaft. Aussperrungen sind in Deutschland nur als Abwehr und verhältnismäßig erlaubt und heute selten." }
+    ]
+  },
+  {
+    name: "Tarif im Betrieb",
+    questions: [
+      { value:100, q:"Welche Gewerkschaft ist für Bodenlegerbetriebe und für die Baustoff- bzw. Steine-und-Erden-Industrie in der Regel zuständig?", opts:["IG Metall","IG BAU (Bauen-Agrar-Umwelt)","ver.di","EVG"], a:"Die IG BAU (Industriegewerkschaft Bauen-Agrar-Umwelt). In einzelnen Bereichen der Steine-und-Erden-Industrie ist auch die IG BCE zuständig. Beide gehören zum Dachverband DGB." },
+      { value:200, q:"Wahr oder falsch? „Wer nicht in der Gewerkschaft ist, darf bei einem Streik nicht mitmachen.“", a:"Falsch. Auch Nicht-Mitglieder dürfen sich an einem rechtmäßigen Streik beteiligen. Sie bekommen in dieser Zeit aber keinen Lohn und kein Streikgeld, denn das zahlt die Gewerkschaft nur an ihre Mitglieder." },
+      { value:300, q:"Ein Azubi im Betonwerk fragt: „Darf ich beim Warnstreik mitmachen?“ Was antwortest du?", a:"Ja, wenn der Tarifvertrag, um den gestritten wird, auch die Ausbildungsvergütung regelt. Dann dürfen Azubis sich an Warnstreiks beteiligen. Während des Streiks gibt es keine Vergütung (Mitglieder erhalten Streikgeld)." },
+      { value:400, q:"Ein nicht tarifgebundener Bodenlegerbetrieb zahlt einem Azubi deutlich weniger als den Tarif. Ab wann ist die Ausbildungsvergütung nicht mehr „angemessen“?", opts:["Wenn sie mehr als 20 % unter dem einschlägigen Tarif liegt","Wenn sie mehr als 50 % unter dem einschlägigen Tarif liegt","Wenn sie überhaupt unter dem einschlägigen Tarif liegt","Nur wenn sie unter dem gesetzlichen Mindestlohn liegt"], a:"Nach § 17 BBiG ist sie in der Regel nicht mehr angemessen, wenn sie mehr als 20 % unter dem Tarif liegt. Außerdem darf sie nie unter der gesetzlichen Mindestausbildungsvergütung liegen (2026 im 1. Ausbildungsjahr 724 €). Der Mindestlohn gilt für Azubis nicht." },
+      { value:500, q:"Der Betriebsrat eines Kalksandsteinwerks möchte per Betriebsvereinbarung höhere Stundenlöhne festlegen, als der Tarifvertrag vorsieht. Geht das?", a:"In der Regel nein. Nach § 77 Abs. 3 BetrVG (Tarifvorrang) dürfen Löhne und Arbeitsbedingungen, die durch Tarifvertrag geregelt sind oder üblicherweise geregelt werden, nicht Inhalt einer Betriebsvereinbarung sein, außer der Tarifvertrag erlaubt es per Öffnungsklausel. Der Arbeitgeber kann aber freiwillig in den Arbeitsverträgen mehr zahlen (Günstigkeitsprinzip)." }
+    ]
+  }
+];
+
+var STORAGE_KEY = "tarifrecht-fragenwand-state-v1";
+
+var state = {
+  teams: [
+    { id: cryptoId(), name: "Team 1", score: 0 },
+    { id: cryptoId(), name: "Team 2", score: 0 }
+  ],
+  played: {}, // "catIdx-qIdx" -> true
+  doubleKey: randomKey()
+};
+
+function randomKey(){
+  // Doppel-Feld nur in den Reihen 200-500
+  return Math.floor(Math.random()*5) + '-' + (1 + Math.floor(Math.random()*4));
+}
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+function cryptoId(){
+  return 't' + Math.random().toString(36).slice(2,9);
+}
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var parsed = JSON.parse(raw);
+      if(parsed && parsed.teams && parsed.played){
+        state = parsed;
+        if(!state.doubleKey) state.doubleKey = randomKey();
+      }
+    }
+  }catch(e){ /* ignore, fall back to default state */ }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){ /* ignore */ }
+}
+
+// ---------- rendering ----------
+
+var boardEl = document.getElementById('board');
+var teamsGridEl = document.getElementById('teamsGrid');
+var progressBadge = document.getElementById('progressBadge');
+
+function render(){
+  renderBoard();
+  renderTeams();
+  renderProgress();
+  saveState();
+}
+
+function renderProgress(){
+  var total = 0, done = 0;
+  CATEGORIES.forEach(function(cat, ci){
+    cat.questions.forEach(function(q, qi){
+      total++;
+      if(state.played[ci+'-'+qi]) done++;
+    });
+  });
+  progressBadge.textContent = done + ' / ' + total + ' gespielt';
+}
+
+function renderBoard(){
+  boardEl.innerHTML = '';
+  CATEGORIES.forEach(function(cat){
+    var h = document.createElement('div');
+    h.className = 'cat-head';
+    h.textContent = cat.name;
+    boardEl.appendChild(h);
+  });
+  var maxRows = Math.max.apply(null, CATEGORIES.map(function(c){return c.questions.length;}));
+  for(let r=0;r<maxRows;r++){
+    CATEGORIES.forEach(function(cat, ci){
+      var q = cat.questions[r];
+      if(!q){
+        var spacer = document.createElement('div');
+        boardEl.appendChild(spacer);
+        return;
+      }
+      var btn = document.createElement('button');
+      btn.className = 'tile';
+      var key = ci+'-'+r;
+      var isDone = !!state.played[key];
+      btn.disabled = isDone;
+      btn.textContent = isDone ? '' : q.value;
+      btn.setAttribute('aria-label', cat.name + ' ' + q.value + ' Punkte');
+      btn.addEventListener('click', function(){ openQuestion(ci, r); });
+      boardEl.appendChild(btn);
+    });
+  }
+}
+
+function renderTeams(){
+  teamsGridEl.innerHTML = '';
+  state.teams.forEach(function(team){
+    var card = document.createElement('div');
+    card.className = 'team-card';
+
+    var nameRow = document.createElement('div');
+    nameRow.className = 'name-row';
+
+    var input = document.createElement('input');
+    input.className = 'team-name';
+    input.value = team.name;
+    input.maxLength = 24;
+    input.addEventListener('input', function(){
+      team.name = input.value;
+      saveState();
+    });
+    nameRow.appendChild(input);
+
+    if(state.teams.length > 2){
+      var rm = document.createElement('button');
+      rm.className = 'remove-btn';
+      rm.textContent = '✕';
+      rm.title = 'Team entfernen';
+      rm.addEventListener('click', function(){
+        askConfirm('Team „' + team.name + '“ wirklich entfernen?', function(){
+          state.teams = state.teams.filter(function(t){ return t.id !== team.id; });
+          render();
+        });
+      });
+      nameRow.appendChild(rm);
+    }
+
+    card.appendChild(nameRow);
+
+    var score = document.createElement('div');
+    score.className = 'score';
+    score.textContent = team.score;
+    card.appendChild(score);
+
+    teamsGridEl.appendChild(card);
+  });
+}
+
+// ---------- question modal ----------
+
+var qOverlay = document.getElementById('qOverlay');
+var qCat = document.getElementById('qCat');
+var qVal = document.getElementById('qVal');
+var qText = document.getElementById('qText');
+var qOpts = document.getElementById('qOpts');
+var qDouble = document.getElementById('qDouble');
+var revealBtn = document.getElementById('revealBtn');
+var aBox = document.getElementById('aBox');
+var aText = document.getElementById('aText');
+var awardSection = document.getElementById('awardSection');
+var awardGrid = document.getElementById('awardGrid');
+var closeQBtn = document.getElementById('closeQBtn');
+
+var currentQ = null; // {ci, qi}
+
+function openQuestion(ci, qi){
+  var cat = CATEGORIES[ci];
+  var q = cat.questions[qi];
+  currentQ = { ci: ci, qi: qi };
+  qCat.textContent = cat.name;
+  var isDouble = state.doubleKey === (ci+'-'+qi);
+  var pts = isDouble ? q.value*2 : q.value;
+  qVal.textContent = pts + ' Punkte';
+  qDouble.hidden = !isDouble;
+  qText.textContent = q.q;
+  aBox.hidden = true;
+  awardSection.hidden = true;
+  qOpts.innerHTML = '';
+  var answer = q.a;
+  if(q.opts){
+    // erste Option ist richtig; Reihenfolge wird bei jedem Öffnen neu gemischt
+    var order = shuffle(q.opts.map(function(t,i){ return {t:t, ok:i===0}; }));
+    order.forEach(function(o, i){
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = 'ABCD'.charAt(i);
+      var sp = document.createElement('span');
+      sp.textContent = o.t;
+      li.appendChild(b); li.appendChild(sp);
+      if(o.ok){ li.dataset.right = '1'; answer = 'Richtig ist ' + 'ABCD'.charAt(i) + '. ' + q.a; }
+      qOpts.appendChild(li);
+    });
+    qOpts.hidden = false;
+  } else {
+    qOpts.hidden = true;
+  }
+  aText.textContent = answer;
+  revealBtn.hidden = false;
+  buildAwardGrid(pts);
+  qOverlay.hidden = false;
+}
+
+function buildAwardGrid(value){
+  awardGrid.innerHTML = '';
+  state.teams.forEach(function(team){
+    var row = document.createElement('div');
+    row.className = 'award-row';
+
+    var name = document.createElement('div');
+    name.className = 'aname';
+    name.textContent = team.name;
+    row.appendChild(name);
+
+    var btns = document.createElement('div');
+    btns.className = 'abtns';
+
+    var plus = document.createElement('button');
+    plus.className = 'btn-plus';
+    plus.textContent = '+' + value;
+    plus.addEventListener('click', function(){
+      team.score += value;
+      markPlayedAndClose();
+    });
+
+    var minus = document.createElement('button');
+    minus.className = 'btn-minus';
+    minus.textContent = '−' + value;
+    minus.addEventListener('click', function(){
+      team.score -= value;
+      markPlayedAndClose();
+    });
+
+    btns.appendChild(plus);
+    btns.appendChild(minus);
+    row.appendChild(btns);
+    awardGrid.appendChild(row);
+  });
+}
+
+function markPlayedAndClose(){
+  if(currentQ){
+    state.played[currentQ.ci+'-'+currentQ.qi] = true;
+  }
+  qOverlay.hidden = true;
+  currentQ = null;
+  render();
+}
+
+revealBtn.addEventListener('click', function(){
+  aBox.hidden = false;
+  awardSection.hidden = false;
+  Array.prototype.forEach.call(qOpts.children, function(li){ if(li.dataset.right) li.classList.add('right'); });
+  revealBtn.hidden = true;
+});
+
+closeQBtn.addEventListener('click', function(){
+  // closing without awarding still marks the tile as played, so it can't be replayed
+  markPlayedAndClose();
+});
+
+// ---------- teams: add ----------
+
+document.getElementById('addTeamBtn').addEventListener('click', function(){
+  if(state.teams.length >= 6){
+    return;
+  }
+  state.teams.push({ id: cryptoId(), name: 'Team ' + (state.teams.length+1), score: 0 });
+  render();
+});
+
+// ---------- ranking ----------
+
+var rankOverlay = document.getElementById('rankOverlay');
+var rankList = document.getElementById('rankList');
+
+document.getElementById('rankBtn').addEventListener('click', showRanking);
+document.getElementById('closeRankBtn').addEventListener('click', function(){
+  rankOverlay.hidden = true;
+});
+
+function showRanking(){
+  var sorted = state.teams.slice().sort(function(a,b){ return b.score - a.score; });
+  rankList.innerHTML = '';
+  sorted.forEach(function(team, idx){
+    var row = document.createElement('div');
+    row.className = 'rank-row' + (idx === 0 ? ' gold' : '');
+    var place = document.createElement('div');
+    place.className = 'place';
+    place.textContent = (idx+1) + '.';
+    var name = document.createElement('div');
+    name.className = 'rname';
+    name.textContent = team.name;
+    var score = document.createElement('div');
+    score.className = 'rscore';
+    score.textContent = team.score + ' P.';
+    row.appendChild(place);
+    row.appendChild(name);
+    row.appendChild(score);
+    rankList.appendChild(row);
+  });
+  rankOverlay.hidden = false;
+}
+
+// ---------- custom confirm modal (native confirm() is blocked in the artifact frame) ----------
+
+var confirmOverlay = document.getElementById('confirmOverlay');
+var confirmText = document.getElementById('confirmText');
+var confirmYes = document.getElementById('confirmYes');
+var confirmNo = document.getElementById('confirmNo');
+var pendingConfirmAction = null;
+
+function askConfirm(message, onYes){
+  confirmText.textContent = message;
+  pendingConfirmAction = onYes;
+  confirmOverlay.hidden = false;
+}
+
+confirmYes.addEventListener('click', function(){
+  confirmOverlay.hidden = true;
+  var action = pendingConfirmAction;
+  pendingConfirmAction = null;
+  if(action) action();
+});
+
+confirmNo.addEventListener('click', function(){
+  confirmOverlay.hidden = true;
+  pendingConfirmAction = null;
+});
+
+// ---------- reset ----------
+
+document.getElementById('resetBtn').addEventListener('click', function(){
+  askConfirm('Neues Spiel starten? Punktestand und gespielte Fragen werden zurückgesetzt.', function(){
+    state = {
+      teams: [
+        { id: cryptoId(), name: "Team 1", score: 0 },
+        { id: cryptoId(), name: "Team 2", score: 0 }
+      ],
+      played: {},
+      doubleKey: randomKey()
+    };
+    render();
+  });
+});
+
+// ---------- boot ----------
+
+function start(){
+  loadState();
+  render();
+}
+
+if(window.claude && window.claude.hot){
+  window.claude.hot.snapshot(function(){ return state; });
+  window.claude.hot.ready ? window.claude.hot.ready(function(data){
+    if(data && data.teams && data.played){ state = data; }
+    render();
+  }) : start();
+} else {
+  start();
+}
+
+})();
+</script>
+
+</body>
+</html>
