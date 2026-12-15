@@ -57,6 +57,11 @@
   body.lm{ --acc:#23875a; --acc-soft:#dcf3e6; }
   body.lm .btn:not(.zweit){ background:#2e9e64; color:#fff; }
   body.lm .kopf{ background:#f1fbf5; }
+  .kurzinfo{ border:2px dashed #23875a; border-radius:12px; background:#fff; padding:6px 10px; font-size:14.5px; }
+  .kurzinfo summary{ cursor:pointer; font-weight:900; color:#23875a; }
+  .kurzinfo ul{ margin:6px 0 2px; padding-left:18px; }
+  .kurzinfo li{ margin:3px 0; line-height:1.35; }
+  .chip.zusatz{ background:#fff; margin-left:6px; }
   .thema .nr{ font-family:var(--hfont); font-size:30px; line-height:1; color:#23875a; }
   .themen{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:18px; }
   .thema{ padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
@@ -145,6 +150,7 @@
 <script src="wbl-pruefung/pool-1.js"></script>
 <script src="wbl-pruefung/pool-2.js"></script>
 <script src="wbl-pruefung/pool-3.js"></script>
+<script src="wbl-pruefung/pool-4.js"></script>
 <script src="wbl-pruefung/lastminute-bl.js"></script>
 <script>
 (function(){
@@ -159,9 +165,9 @@
   // Alle Aufgaben mit fester ID versehen
   var ALLE = [];
   POOL.forEach(function(t){ t.fragen.forEach(function(q, i){ q.id = t.id + '-' + i; q.thema = t; ALLE.push(q); }); });
-  // BL-Last-Minute: Originalfragen aus der Prüfungsvorbereitung I–VII, getrennt vom großen Pool
-  var LM = window.WBL_LASTMINUTE || [], LMALLE = [], LMRUNDE = 20;
-  LM.forEach(function(t){ t.titel = t.nr + ' · ' + t.titel; t.fragen.forEach(function(q, i){ q.id = t.id + '-' + i; q.thema = t; LMALLE.push(q); }); });
+  // BL-Last-Minute: alle Aufgaben aus dem BL-Aufgabenheft I–VII (+ Zusatzfragen), getrennt vom großen Pool
+  var LM = window.WBL_LASTMINUTE || [], LMALLE = [], LMRUNDE = 20, LMHEFT = 0;
+  LM.forEach(function(t){ t.titel = t.nr + ' · ' + t.titel; t.fragen.forEach(function(q, i){ q.id = t.id + '-' + i; q.thema = t; LMALLE.push(q); if (!q.zusatz) LMHEFT++; }); });
   function nachId(id){ var l = ALLE.concat(LMALLE); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   var heim = uebersicht;
 
@@ -193,7 +199,7 @@
       '<p>Ein Fragenpool mit ' + anzahl + ' Aufgaben zu ' + POOL.length + ' Prüfungsthemen. Bei jedem Durchgang werden die Fragen neu ausgewählt und gemischt, auch die Reihenfolge der Antworten.</p>' +
       '<p>Du hast so viel Zeit, wie du brauchst: Es gibt keinen Countdown, weiter geht es erst, wenn du klickst.</p></header>' +
       '<h2 class="abschnitt">So kannst du üben</h2><div class="modi">' +
-      (LM.length ? '<div class="modus sketch lastminute"><h3>BL-Last-Minute-Lernen<span class="lm-tag">BL</span></h3><p>Kurz vor der Prüfung: nur die ' + LMALLE.length + ' Fragen aus der Prüfungsvorbereitung I bis VII, nach Thema oder alle gemischt.</p><div class="knoepfe"><button class="btn" data-lm>Last-Minute starten</button></div></div>' : '') +
+      (LM.length ? '<div class="modus sketch lastminute"><h3>BL-Last-Minute-Lernen<span class="lm-tag">BL</span></h3><p>Kurz vor der Prüfung: alle Aufgaben aus dem BL-Aufgabenheft I bis VII (' + LMHEFT + ' Aufgaben, dazu ' + (LMALLE.length - LMHEFT) + ' Zusatzfragen) mit „Das Wichtigste in Kürze“, nach Thema oder alle gemischt.</p><div class="knoepfe"><button class="btn" data-lm>Last-Minute starten</button></div></div>' : '') +
       '<div class="modus sketch"><h3>Gemischt üben</h3><p>' + MIXRUNDE + ' zufällige Aufgaben aus allen Themen, mit Erklärung nach jeder Frage.</p><div class="knoepfe"><button class="btn" data-start="mix">Los geht’s</button></div></div>' +
       '<div class="modus sketch pruefung"><h3>Prüfungssimulation</h3><p>Wie in der Prüfung: ' + PRUEF_SC + ' Ankreuzaufgaben mit 5 Antworten und ' + PRUEF_OFFEN + ' offene Aufgaben aus allen Themen. Auswertung mit Punkten erst am Ende.</p><div class="knoepfe"><button class="btn" data-start="pruefung">Prüfung starten</button></div></div>' +
       '<div class="modus sketch"><h3>Fehlerkiste</h3><p>' + (fehler ? (fehler === 1 ? 'Hier wartet 1 Aufgabe' : 'Hier warten ' + fehler + ' Aufgaben') + ', die du noch nicht richtig hattest. Richtig beantwortet fliegen sie raus.' : 'Noch leer. Falsch beantwortete Aufgaben landen automatisch hier.') + '</p><div class="knoepfe"><button class="btn" data-start="fehler"' + (fehler ? '' : ' disabled') + '>Fehler üben</button></div></div>' +
@@ -222,12 +228,14 @@
     window.scrollTo(0, 0);
     var html = '<nav class="topnav"><button data-haupt>← Zum Prüfungstraining</button></nav>' +
       '<header class="kopf sketch"><p class="kicker">WBL · Bodenlegerinnen und Bodenleger</p><h1><span class="mark">BL-Last-Minute-Lernen</span></h1>' +
-      '<p>Hier stehen nur die Fragen aus der Prüfungsvorbereitung I bis VII, insgesamt ' + LMALLE.length + ' Aufgaben. Zahlen und Begriffe sind auf dem Stand von Dezember 2026.</p>' +
+      '<p>Hier stehen alle Aufgaben aus dem Aufgabenheft I bis VII (' + LMHEFT + ' Aufgaben, die Rechenaufgaben in Einzelschritten) und ' + (LMALLE.length - LMHEFT) + ' Zusatzfragen. Zahlen und Begriffe sind auf dem Stand von Dezember 2026.</p>' +
+      '<p>Tipp: Lies zuerst bei jedem Thema „Das Wichtigste in Kürze“, dann übe die Fragen.</p>' +
       '<div class="knoepfe"><button class="btn" data-start="lmmix">' + LMRUNDE + ' gemischte Fragen aus I bis VII</button><button class="btn zweit" data-start="lmalle">Alle ' + LMALLE.length + ' Fragen gemischt</button></div></header>' +
       '<h2 class="abschnitt">Nach Thema</h2><div class="themen">';
     LM.forEach(function(t){
       var s = standThema(t), n = t.fragen.length, p = Math.round(100 * s / n);
       html += '<div class="thema sketch"><span class="nr">' + esc(t.nr) + '</span><h3>' + esc(t.titel.replace(/^[IVX]+ · /, '')) + '</h3>' +
+        (t.kurz && t.kurz.length ? '<details class="kurzinfo"><summary>Das Wichtigste in Kürze</summary><ul>' + t.kurz.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></details>' : '') +
         '<div class="stand">Schon richtig: ' + s + ' von ' + n + '</div><div class="fortschritt" aria-hidden="true"><span style="width:' + p + '%"></span></div>' +
         '<div class="knoepfe"><button class="btn klein" data-start="lm" data-thema="' + t.id + '">Alle ' + n + ' Fragen</button></div></div>';
     });
@@ -278,7 +286,7 @@
       '<div class="panel-kopf"><h2>' + esc(runde.titel) + '</h2><span class="zaehler">Aufgabe ' + (i + 1) + ' von ' + n + '</span></div>' +
       '<div class="balken" aria-hidden="true"><span style="width:' + Math.round(100 * i / n) + '%"></span></div>';
   }
-  function metaZeile(q){ return '<div class="meta"><span class="chip">' + esc(q.thema.titel) + '</span><span class="format">' + FORMAT[q.t] + '</span></div>'; }
+  function metaZeile(q){ return '<div class="meta"><span class="chip">' + esc(q.thema.titel) + '</span>' + (q.zusatz ? '<span class="chip zusatz">Zusatzfrage</span>' : '') + '<span class="format">' + FORMAT[q.t] + '</span></div>'; }
   function scOptionen(it, zeigen){
     var q = it.q;
     return '<div class="optionen">' + it.reihe.map(function(k, pos){
