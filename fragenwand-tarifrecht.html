@@ -194,6 +194,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
   margin-bottom:20px;font-size:15px;line-height:1.5;color:var(--muted);
 }
 .modal .a-box strong{color:var(--good);display:block;margin-bottom:4px;font-family:'Oswald',sans-serif;letter-spacing:.03em;}
+#aText{white-space:pre-line;}
 .opt-list[hidden],.double-tag[hidden]{display:none!important;}
 .opt-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:8px;}
 .opt-list li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;line-height:1.4;display:flex;gap:10px;}
@@ -242,7 +243,7 @@ footer.credit{margin-top:30px;color:var(--muted);font-size:12px;text-align:cente
   <header class="top">
     <div class="title-block">
       <h1>Tarifrecht-Fragenwand</h1>
-      <p>WBL · 3. Lehrjahr · Tarifrecht — 5 Kategorien, 25 Fragen, Teamspiel. Irgendwo versteckt sich ein Doppel-Feld!</p>
+      <p>WBL · 3. Lehrjahr · Tarifrecht — nach den Lernkarteikarten „Tarifverträge“. 5 Kategorien, 25 Fragen, Teamspiel. Irgendwo versteckt sich ein Doppel-Feld!</p>
     </div>
     <div class="badge-row">
       <span class="badge" id="progressBadge">0 / 25 gespielt</span>
@@ -262,7 +263,7 @@ footer.credit{margin-top:30px;color:var(--muted);font-size:12px;text-align:cente
     <div class="teams-grid" id="teamsGrid"></div>
   </section>
 
-  <footer class="credit">WBL · 3. Lehrjahr · Tarifrecht · AM/VM und BL · Rechtsstand Dezember 2026</footer>
+  <footer class="credit">WBL · 3. Lehrjahr · Tarifrecht · AM/VM und BL</footer>
 </div>
 
 <!-- Question modal -->
@@ -320,56 +321,56 @@ var CATEGORIES = [
   {
     name: "Grundlagen",
     questions: [
-      { value:100, q:"Wer sind die Tarifvertragsparteien (Tarifpartner)? Nenne beide Seiten.", a:"Auf der einen Seite die Gewerkschaften, auf der anderen Seite die Arbeitgeberverbände (im Handwerk die Innungen bzw. Landesinnungsverbände) oder ein einzelner Arbeitgeber." },
-      { value:200, q:"Was bedeutet „Tarifautonomie“?", a:"Gewerkschaften und Arbeitgeberseite handeln Löhne und Arbeitsbedingungen selbstständig aus. Der Staat mischt sich nicht ein und legt keine Tariflöhne fest." },
-      { value:300, q:"In welchem Gesetz steht das Grundrecht, auf dem die Tarifautonomie beruht?", opts:["Im Grundgesetz, Artikel 9 Absatz 3 (Koalitionsfreiheit)","Im Bürgerlichen Gesetzbuch, im Abschnitt über den Dienstvertrag","Im Betriebsverfassungsgesetz, im Abschnitt über den Betriebsrat","Im Arbeitszeitgesetz, im Abschnitt über Ruhepausen"], a:"Artikel 9 Absatz 3 Grundgesetz garantiert die Koalitionsfreiheit: Jede und jeder darf sich zu Vereinigungen wie Gewerkschaften zusammenschließen. Die Einzelheiten zu Tarifverträgen regelt das Tarifvertragsgesetz (TVG)." },
-      { value:400, q:"Wahr oder falsch? „Die Handwerkskammer schließt für die Bodenlegerbetriebe den Tarifvertrag mit der Gewerkschaft ab.“", a:"Falsch. Die Handwerkskammer ist eine Pflichtorganisation und schließt keine Tarifverträge. Tariffähig sind die Innungen und Innungsverbände, in denen Betriebe freiwillig Mitglied sind." },
-      { value:500, q:"Ungefähr wie viel Prozent der Beschäftigten in Deutschland sind Mitglied einer Gewerkschaft, und für ungefähr wie viel Prozent gilt ein Tarifvertrag?", opts:["Rund 15 % sind Mitglied, für rund die Hälfte gilt ein Tarifvertrag","Rund 50 % sind Mitglied, für rund 15 % gilt ein Tarifvertrag","Rund 30 % sind Mitglied, für fast alle gilt ein Tarifvertrag","Rund 5 % sind Mitglied, für rund 90 % gilt ein Tarifvertrag"], a:"Der gewerkschaftliche Organisationsgrad liegt bei etwa 15 %. Trotzdem arbeitet rund die Hälfte der Beschäftigten (2025: 49 %) in einem tarifgebundenen Betrieb, weil Arbeitgeber den Tarif oft für alle anwenden." }
+      { value:100, q:"Wer vertritt in Tarifverhandlungen die Arbeitnehmerinnen und Arbeitnehmer, und wer die Arbeitgeberinnen und Arbeitgeber?", a:"Die Arbeitnehmerseite wird von den Gewerkschaften vertreten, die Arbeitgeberseite von den Arbeitgeberverbänden." },
+      { value:200, q:"Was ist ein Tarifvertrag?", opts:["Eine kollektivrechtliche Vereinbarung zwischen Gewerkschaft und Arbeitgeberverband","Ein Einzelarbeitsvertrag zwischen einem Betrieb und einer Arbeitnehmerin oder einem Arbeitnehmer","Ein Gesetz des Bundesministeriums für Arbeit und Soziales","Eine Abmachung zwischen Betriebsrat und Geschäftsleitung"], a:"Ein Tarifvertrag ist eine kollektivrechtliche Vereinbarung zwischen Gewerkschaft und Arbeitgeberverband." },
+      { value:300, q:"Was bedeutet Tarifautonomie? Und wo hat sie eine Grenze?", a:"Die Tarifpartner sind bei Tarifverhandlungen unabhängig, der Staat darf sich nicht einmischen. Die Grenze sind die Mindeststandards, die durch Gesetze festgelegt sind." },
+      { value:400, q:"Wo steht, dass man in Deutschland nicht gekündigt werden darf, weil man Gewerkschaftsmitglied ist?", opts:["Im Grundgesetz, Artikel 9, Absatz 3 (Vereinigungsfreiheit)","Im Grundgesetz, Artikel 1, Absatz 1 (Würde des Menschen ist unantastbar)","Im Tarifvertrag der jeweiligen Branche","Im Arbeitsvertrag jeder einzelnen Person"], a:"Rechtliche Grundlage ist die Vereinigungsfreiheit im Grundgesetz, Artikel 9, Absatz 3." },
+      { value:500, q:"Wer genau führt die Tarifverhandlungen?", opts:["Eine Tarifkommission","Der Betriebsrat des größten Betriebs der Branche","Ein unabhängiger Schlichter","Das Bundesministerium für Arbeit und Soziales"], a:"Die Tarifverhandlungen führt eine Tarifkommission. Der Schlichter kommt erst dazu, wenn die Verhandlungen gescheitert sind." }
+    ]
+  },
+  {
+    name: "Regeln im Tarifrecht",
+    questions: [
+      { value:100, q:"Wahr oder falsch? „Während der Laufzeit eines Tarifvertrags darf die Gewerkschaft jederzeit streiken.“", a:"Falsch. Es gilt die Friedenspflicht: Während der Laufzeit eines Tarifvertrags darf nicht gestreikt und nicht ausgesperrt werden." },
+      { value:200, q:"Wann MUSS ein Tarifvertrag gelten (Pflicht)?", opts:["Wenn beide organisiert sind: AN in der Gewerkschaft und AG im Arbeitgeberverband","Wenn die Arbeitnehmerin oder der Arbeitnehmer in der Gewerkschaft ist, egal ob der Betrieb im Verband ist","Wenn der Betrieb mehr als 10 Beschäftigte hat","Wenn der Betriebsrat dem Tarifvertrag zustimmt"], a:"Ein Tarifvertrag muss gelten, wenn BEIDE organisiert sind: die Arbeitnehmerin oder der Arbeitnehmer in der Gewerkschaft und der Arbeitgeber im Arbeitgeberverband." },
+      { value:300, q:"Was bedeutet das Prinzip der Unabdingbarkeit? Nenne auch die Ausnahme.", a:"Ein Einzelarbeitsvertrag darf die Tarifbedingungen nur verbessern, nicht verschlechtern. Ausnahme: eine Öffnungsklausel im Tarifvertrag." },
+      { value:400, q:"Was passiert, wenn das Bundesministerium für Arbeit und Soziales einen Tarifvertrag für „allgemeinverbindlich“ erklärt?", opts:["Er gilt dann für alle in der Branche, nicht nur für die „Organisierten“","Er gilt dann für alle Branchen und alle Betriebe in ganz Deutschland gleichzeitig","Er gilt nur noch für Betriebe mit Betriebsrat","Er darf ab dann nicht mehr verändert werden"], a:"Der Tarifvertrag gilt dann für alle in der Branche, nicht nur für die Organisierten." },
+      { value:500, q:"Warum ist ein Tarifvertrag eigentlich immer ein Kompromiss? Nenne dazu je zwei Ziele der Gewerkschaften und der Arbeitgeberverbände.", a:"Die Sozialpartner haben gegensätzliche Ziele, und beide müssen nachgeben. Achtung: Die Stärke der Seiten ist immer unterschiedlich!\nGewerkschaften wollen z. B. mehr Lohn, mehr Urlaub, weniger Arbeitszeit, mehr Sozialleistungen, mehr Mitbestimmung.\nArbeitgeberverbände wollen z. B. weniger Lohn, weniger Urlaub, mehr Arbeitszeit, weniger Sozialleistungen, weniger Mitbestimmung." }
     ]
   },
   {
     name: "Tarifvertragsarten",
     questions: [
-      { value:100, q:"Was wird im Lohn- bzw. Entgelttarifvertrag geregelt?", a:"Die Höhe der Löhne, Gehälter und Ausbildungsvergütungen. Er hat meist eine kurze Laufzeit von etwa 1 bis 2 Jahren." },
-      { value:200, q:"Welcher Punkt steht NICHT im Manteltarifvertrag?", opts:["Urlaubsdauer","Kündigungsfristen","Höhe des Stundenlohns","Zuschläge für Nachtarbeit"], a:"Die Höhe des Stundenlohns steht im Lohn- bzw. Entgelttarifvertrag. Der Manteltarifvertrag regelt die allgemeinen Arbeitsbedingungen wie Arbeitszeit, Urlaub, Kündigungsfristen und Zuschläge und läuft meist mehrere Jahre." },
-      { value:300, q:"Was regelt ein Rahmentarifvertrag (Lohn- oder Entgeltrahmentarifvertrag)?", a:"Er legt die Lohn- bzw. Entgeltgruppen fest und beschreibt, welche Tätigkeiten und Qualifikationen in welche Gruppe gehören, z. B. Hilfskraft, Facharbeiterin, Vorarbeiter." },
-      { value:400, q:"Ein großes Kieswerk schließt direkt mit der Gewerkschaft einen eigenen Tarifvertrag ab, ohne Arbeitgeberverband. Wie heißt so ein Tarifvertrag?", opts:["Flächentarifvertrag","Firmen- bzw. Haustarifvertrag","Manteltarifvertrag","Allgemeinverbindlicher Tarifvertrag"], a:"Firmen- oder Haustarifvertrag: Er gilt nur für dieses eine Unternehmen. Ein Flächentarifvertrag gilt dagegen für eine ganze Branche in einer Region." },
-      { value:500, q:"Was ist eine „Öffnungsklausel“ in einem Tarifvertrag? Nenne ein Beispiel, wofür sie genutzt wird.", a:"Sie erlaubt Betrieben ausdrücklich, in bestimmten Punkten vom Tarifvertrag abzuweichen, z. B. per Betriebsvereinbarung. Beispiel: Ein Betrieb in wirtschaftlichen Schwierigkeiten darf eine Lohnerhöhung später auszahlen oder die Arbeitszeit vorübergehend absenken, um Arbeitsplätze zu sichern." }
+      { value:100, q:"Warum gibt es verschiedene Arten von Tarifverträgen?", opts:["Damit nicht immer alles neu verhandelt werden muss","Weil jede Gewerkschaft für ihre Mitglieder eine eigene Vertragsart braucht","Damit der Staat die Tarifpartner besser kontrollieren kann","Weil jedes Bundesland eigene Regeln hat"], a:"Damit nicht immer ALLES neu verhandelt werden muss." },
+      { value:200, q:"Was wird in einem Lohn- und Gehaltstarifvertrag festgehalten?", opts:["Die genaue Höhe der einzelnen Lohn- und Gehaltsgruppen, ausgehend vom Ecklohn","Die allgemeinen Arbeitsbedingungen wie Urlaub, Arbeitszeit und weitere Regeln für alle Beschäftigten","Die Bereiche der Entlohnung, die länger unverändert bleiben","Die Regeln für die Urabstimmung vor einem Streik"], a:"Er enthält die genaue Höhe der einzelnen Lohn- und Gehaltsgruppen, ausgehend vom Ecklohn." },
+      { value:300, q:"Was wird in einem Mantel- oder Rahmentarifvertrag festgelegt, und wie lange läuft er ungefähr?", a:"Die allgemeinen Arbeitsbedingungen, z. B. Urlaub und Arbeitszeit. Laufzeit: 3 bis 4 Jahre." },
+      { value:400, q:"Was steht in einem Lohn- und Gehaltsrahmentarifvertrag?", opts:["Bereiche der Entlohnung, die länger unverändert bleiben","Die genaue Lohnhöhe der einzelnen Gruppen für das nächste Jahr","Die Dauer des Urlaubs und die Arbeitszeit","Die Mitglieder der Tarifkommission"], a:"Er regelt die Bereiche der Entlohnung, die länger unverändert bleiben." },
+      { value:500, q:"Der Lohn- und Gehaltstarifvertrag läuft viel kürzer als der Manteltarifvertrag. Wie lange ungefähr, und was ist ein Grund dafür?", a:"Ungefähr 1 Jahr (Manteltarifvertrag: 3 bis 4 Jahre). Ein Grund ist unter anderem die Inflation." }
     ]
   },
   {
-    name: "Wer ist gebunden?",
+    name: "Streikformen",
     questions: [
-      { value:100, q:"Wann ist ein Arbeitsverhältnis nach dem Tarifvertragsgesetz „tarifgebunden“?", a:"Wenn beide Seiten gebunden sind: Die beschäftigte Person ist Mitglied der Gewerkschaft und der Arbeitgeber ist Mitglied im Arbeitgeberverband bzw. in der Innung (oder hat selbst den Tarifvertrag abgeschlossen)." },
-      { value:200, q:"Was besagt das Günstigkeitsprinzip?", opts:["Vom Tarifvertrag darf nur zugunsten der Beschäftigten abgewichen werden","Es gilt immer die Regel, die für den Betrieb am günstigsten ist","Der Tarifvertrag gilt nur, wenn er für beide Seiten günstiger als das Gesetz ist","Bei Streit entscheidet das günstigste Angebot aus der Schlichtung"], a:"Schlechtere Bedingungen als im Tarifvertrag sind für tarifgebundene Beschäftigte unwirksam (Unabdingbarkeit). Bessere Bedingungen im Arbeitsvertrag, z. B. mehr Urlaub, sind erlaubt." },
-      { value:300, q:"Eine Bodenlegerin ist nicht in der Gewerkschaft, ihr Betrieb aber in der Innung. Im Arbeitsvertrag steht: „Es gelten die Tarifverträge für das Bodenlegerhandwerk in der jeweils gültigen Fassung.“ Bekommt sie den Tariflohn?", a:"Ja. Durch diese Bezugnahmeklausel im Arbeitsvertrag gilt der Tarifvertrag auch für sie, obwohl sie kein Gewerkschaftsmitglied ist. Viele tarifgebundene Betriebe behandeln so alle Beschäftigten gleich." },
-      { value:400, q:"Was bedeutet es, wenn ein Tarifvertrag für „allgemeinverbindlich“ erklärt wird, und wer erklärt ihn dazu?", a:"Er gilt dann für alle Arbeitgeber und Beschäftigten der Branche im Geltungsbereich, auch für Betriebe, die nicht im Verband sind, und für Nicht-Mitglieder. Die Erklärung macht das Bundesministerium für Arbeit und Soziales (bzw. ein Landesministerium) auf gemeinsamen Antrag der Tarifparteien, wenn ein öffentliches Interesse besteht (§ 5 TVG)." },
-      { value:500, q:"Der Tarifvertrag ist abgelaufen, ein neuer ist noch nicht abgeschlossen. Gelten die alten Regeln im Steinbruch weiter?", opts:["Ja, sie wirken nach, bis eine neue Abmachung sie ersetzt","Nein, ab dem ersten Tag nach Ablauf gilt nur noch das Gesetz","Nur für Beschäftigte, die länger als 6 Monate im Betrieb sind","Nur dann, wenn der Betriebsrat ausdrücklich zustimmt"], a:"Nachwirkung (§ 4 Abs. 5 TVG): Die Regeln gelten weiter, bis sie durch eine andere Abmachung ersetzt werden, z. B. einen neuen Tarifvertrag. Neue Beschäftigte, die erst in dieser Zeit eingestellt werden, sind allerdings nicht automatisch erfasst." }
+      { value:100, q:"Was ist ein Warnstreik?", opts:["Eine Drohung: Die Streikbereitschaft wird kurz gezeigt (wenige Minuten oder Stunden)","Ein Streik ohne Genehmigung der Gewerkschaft, der bis zur Einigung weiterläuft","Ein Streik, bei dem die gesamte Wirtschaft streikt","Ein Streik einer anderen Gewerkschaft aus Solidarität"], a:"Eine Drohung: Die Streikbereitschaft wird kurz gezeigt (wenige Minuten oder Stunden)." },
+      { value:200, q:"Wie nennt man einen Streik ohne Genehmigung der Gewerkschaft, und was kann er für die Beschäftigten bedeuten?", a:"Einen wilden Streik. Wichtig: Er ist ein Grund für eine fristlose Kündigung." },
+      { value:300, q:"Eine andere Gewerkschaft streikt mit, um die Streikenden zu unterstützen. Wie heißt das?", opts:["Sympathiestreik","Schwerpunktstreik","Totaler Streik","Generalstreik"], a:"Sympathiestreik: Eine andere Gewerkschaft streikt aus Solidarität mit." },
+      { value:400, q:"Was ist ein Schwerpunktstreik, und warum nutzen Gewerkschaften ihn?", a:"Nur die wichtigsten Betriebe bzw. die wichtigste Branche streiken. Das spart Streikgeld, muss aber strategisch eingesetzt werden." },
+      { value:500, q:"Erkläre den Unterschied zwischen einem Generalstreik und einem „totalen Streik“.", a:"Beim Generalstreik streikt die gesamte Wirtschaft, es geht um politische Ziele. Beim totalen Streik wird ein gesamter Wirtschaftszweig bestreikt." }
     ]
   },
   {
-    name: "Verhandlung & Arbeitskampf",
+    name: "Arbeitskampf",
     questions: [
-      { value:100, q:"Was bedeutet „Friedenspflicht“?", a:"Solange ein Tarifvertrag läuft, sind Streiks und Aussperrungen zu den darin geregelten Themen verboten. Erst nach Ablauf bzw. Kündigung des Tarifvertrags darf gestreikt werden." },
-      { value:200, q:"Was ist ein Warnstreik?", opts:["Ein kurzer Streik während der Verhandlungen, nach Ende der Friedenspflicht","Ein Streik, mit dem der Betriebsrat vor einer Kündigung warnt","Eine schriftliche Warnung der Gewerkschaft an den Arbeitgeber","Ein unbefristeter Streik nach einer gescheiterten Schlichtung"], a:"Ein zeitlich begrenzter Streik (oft einige Stunden oder ein Tag), mit dem die Gewerkschaft während laufender Verhandlungen Druck macht. Dafür ist keine Urabstimmung nötig, die Friedenspflicht muss aber abgelaufen sein." },
-      { value:300, q:"Bringe in die richtige Reihenfolge: Streik · Urabstimmung · Scheitern der Verhandlungen · Kündigung des Tarifvertrags · Schlichtung · zweite Urabstimmung · Verhandlungen", a:"1. Kündigung des Tarifvertrags → 2. Verhandlungen (ggf. mit Warnstreiks) → 3. Scheitern der Verhandlungen → 4. Schlichtung → 5. Urabstimmung → 6. Streik → 7. zweite Urabstimmung über das neue Ergebnis (danach neuer Tarifvertrag). Die Schlichtung ist nicht in jeder Branche vorgeschrieben." },
-      { value:400, q:"Wie viele Gewerkschaftsmitglieder müssen bei der Urabstimmung meist für einen unbefristeten Streik stimmen, und wie viele bei der zweiten Urabstimmung für die Annahme des Ergebnisses?", opts:["Meist mindestens 75 % für den Streik, mindestens 25 % für die Annahme","Meist mindestens 50 % für den Streik, mindestens 50 % für die Annahme","Meist mindestens 25 % für den Streik, mindestens 75 % für die Annahme","Meist mindestens 90 % für den Streik, mindestens 10 % für die Annahme"], a:"Nach den Satzungen der meisten Gewerkschaften: mindestens 75 % für den Streik. Für die Annahme des Ergebnisses reichen meist 25 %. Die Hürde zum Beenden ist bewusst niedrig." },
-      { value:500, q:"Was ist eine Aussperrung, und was bedeutet sie für den Lohn der Beschäftigten?", a:"Die Arbeitgeberseite schließt Beschäftigte von der Arbeit aus, als Antwort auf einen Streik. Ausgesperrte bekommen keinen Lohn. Gewerkschaftsmitglieder erhalten Unterstützung von ihrer Gewerkschaft. Aussperrungen sind in Deutschland nur als Abwehr und verhältnismäßig erlaubt und heute selten." }
-    ]
-  },
-  {
-    name: "Tarif im Betrieb",
-    questions: [
-      { value:100, q:"Welche Gewerkschaft ist für Bodenlegerbetriebe und für die Baustoff- bzw. Steine-und-Erden-Industrie in der Regel zuständig?", opts:["IG Metall","IG BAU (Bauen-Agrar-Umwelt)","ver.di","EVG"], a:"Die IG BAU (Industriegewerkschaft Bauen-Agrar-Umwelt). In einzelnen Bereichen der Steine-und-Erden-Industrie ist auch die IG BCE zuständig. Beide gehören zum Dachverband DGB." },
-      { value:200, q:"Wahr oder falsch? „Wer nicht in der Gewerkschaft ist, darf bei einem Streik nicht mitmachen.“", a:"Falsch. Auch Nicht-Mitglieder dürfen sich an einem rechtmäßigen Streik beteiligen. Sie bekommen in dieser Zeit aber keinen Lohn und kein Streikgeld, denn das zahlt die Gewerkschaft nur an ihre Mitglieder." },
-      { value:300, q:"Ein Azubi im Betonwerk fragt: „Darf ich beim Warnstreik mitmachen?“ Was antwortest du?", a:"Ja, wenn der Tarifvertrag, um den gestritten wird, auch die Ausbildungsvergütung regelt. Dann dürfen Azubis sich an Warnstreiks beteiligen. Während des Streiks gibt es keine Vergütung (Mitglieder erhalten Streikgeld)." },
-      { value:400, q:"Ein nicht tarifgebundener Bodenlegerbetrieb zahlt einem Azubi deutlich weniger als den Tarif. Ab wann ist die Ausbildungsvergütung nicht mehr „angemessen“?", opts:["Wenn sie mehr als 20 % unter dem einschlägigen Tarif liegt","Wenn sie mehr als 50 % unter dem einschlägigen Tarif liegt","Wenn sie überhaupt unter dem einschlägigen Tarif liegt","Nur wenn sie unter dem gesetzlichen Mindestlohn liegt"], a:"Nach § 17 BBiG ist sie in der Regel nicht mehr angemessen, wenn sie mehr als 20 % unter dem Tarif liegt. Außerdem darf sie nie unter der gesetzlichen Mindestausbildungsvergütung liegen (2026 im 1. Ausbildungsjahr 724 €). Der Mindestlohn gilt für Azubis nicht." },
-      { value:500, q:"Der Betriebsrat eines Kalksandsteinwerks möchte per Betriebsvereinbarung höhere Stundenlöhne festlegen, als der Tarifvertrag vorsieht. Geht das?", a:"In der Regel nein. Nach § 77 Abs. 3 BetrVG (Tarifvorrang) dürfen Löhne und Arbeitsbedingungen, die durch Tarifvertrag geregelt sind oder üblicherweise geregelt werden, nicht Inhalt einer Betriebsvereinbarung sein, außer der Tarifvertrag erlaubt es per Öffnungsklausel. Der Arbeitgeber kann aber freiwillig in den Arbeitsverträgen mehr zahlen (Günstigkeitsprinzip)." }
+      { value:100, q:"Nenne das Arbeitskampfmittel der Gewerkschaften und das der Arbeitgeberverbände. Was bedeutet das zweite für die Beschäftigten?", a:"Gewerkschaften: der Streik. Arbeitgeberverbände: die Aussperrung. Bei der Aussperrung können die Beschäftigten nicht arbeiten und bekommen folglich auch keinen Lohn." },
+      { value:200, q:"Wie nennt man die Abstimmung darüber, ob gestreikt werden soll?", opts:["Urabstimmung","Betriebsversammlung","Schlichtung","Tarifkommission"], a:"Urabstimmung." },
+      { value:300, q:"Ab wie viel Prozent gibt es bei der Urabstimmung einen Streik, und ab wie viel Prozent ist der Streik zu Ende?", opts:["Streik: mehr als 75 % dafür. Streikende: mehr als 25 % dagegen","Streik: mehr als 50 % dafür. Streikende: mehr als 50 % dagegen","Streik: mehr als 25 % dafür. Streikende: mehr als 75 % dagegen","Streik: mehr als 90 % dafür. Streikende: mehr als 10 % dagegen"], a:"Mehr als 75 % dafür bedeutet Streik. Mehr als 25 % dagegen bedeutet Streikende." },
+      { value:400, q:"Die Tarifverhandlungen werden für gescheitert erklärt. Wer wird jetzt hinzugezogen?", opts:["Ein unabhängiger Schlichter im Schlichtungsverfahren","Das Bundesministerium für Arbeit und Soziales","Die Tarifkommission der Gewerkschaft","Der Betriebsrat jedes betroffenen Betriebs"], a:"Ein unabhängiger Schlichter im Schlichtungsverfahren." },
+      { value:500, q:"Welche volkswirtschaftlichen Auswirkungen haben Arbeitskampfmaßnahmen? Nenne drei.", a:"Zum Beispiel: Die Volkswirtschaft wird geschwächt. Auch Zulieferer sind betroffen. Verbraucher haben eine schlechtere Güterversorgung. Ausfallende Arbeitstage sind schlecht für die Konjunktur, das BIP sinkt. Staat und Sozialversicherungen verlieren Einnahmen. Unternehmensverluste bedeuten weniger Konkurrenzfähigkeit. Gewerkschaften müssen Streikgeld zahlen. Arbeitnehmer haben weniger Geld." }
     ]
   }
 ];
 
-var STORAGE_KEY = "tarifrecht-fragenwand-state-v1";
+var STORAGE_KEY = "tarifrecht-fragenwand-state-v2";
 
 var state = {
   teams: [
